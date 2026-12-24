@@ -72,4 +72,4 @@ jobs:
           else
             git commit -m "Sync HTML portal pages and 28 Social Science MP4 videos from Google Drive"
             git push
-          finame: Sync TN10 Videos from Google Drive
+          fi
