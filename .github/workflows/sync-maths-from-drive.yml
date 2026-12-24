@@ -1,0 +1,72 @@
+name: Sync TN10 Maths Videos from Google Drive
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-maths-from-drive.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-maths:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install gdown
+        run: pip install --quiet gdown
+
+      - name: Download updated home portal, Maths player HTML, and 26 Maths MP4s
+        run: |
+          mkdir -p maths
+          gdown 1AR1mJraXxV710Cl5blqqwcMWyxIA6-Uw -O index.html
+          gdown 1x5QgyRN61zFjqRAr1uym0zcyEbx2cKvE -O maths/index.html
+          python3 - <<'EOF'
+          import subprocess
+          files = {
+              "00.mp4": "1u2hzLUg4BJfK1ldXq0J3O-XBo07MwpDu",
+              "01a.mp4": "1fz7kjfZrH9SoeOMX_C7HsXNYe6xcJ15F",
+              "01b.mp4": "1y8NftC73qQ9TsNOuzdSj4xICa3tpwHiG",
+              "01c.mp4": "12dBb7mUff8YeUrp1qUZL1nfAKCblZAZe",
+              "02a.mp4": "1N-i-DYgka5CAMFLaxW3vl2U3eKrntLwS",
+              "02b.mp4": "1p0MnQzkRPruu0kG0Tj77-Tbos3cAjZEJ",
+              "02c.mp4": "1Bzq1ZP8ey5WoqN3JcpUuhtjoTH3fqcn6",
+              "03a.mp4": "1QFso1_vT5pFeQlVMHzmeWCjCkj_Cq4JF",
+              "03b.mp4": "1cP5mdSQYuyDAM1yRWpIZIU_aBqv2K_7i",
+              "03c.mp4": "1ppI0dMPCyocsxtOhny-6UxYn1eJw91Ba",
+              "03d.mp4": "1-PbZbeBmBBTgaznJ4XHZ78iRRIx0gRmi",
+              "04a.mp4": "1y9vKfVyl5DancldI0ONIIdsd216bQjid",
+              "04b.mp4": "1hB51ly40CsAg_L3gUtCaFQV1xEe3_-CJ",
+              "04c.mp4": "1JgJaLoFmLybtgTGq7QfE4ZIQWVVweksm",
+              "05a.mp4": "1PFQbmvfDkZ5VbKn5r3hSIWUd8EjNEVpj",
+              "05b.mp4": "14OVIi9T1Rpw_aSyFeTpWLd2vf6ajfDy9",
+              "05c.mp4": "1F5SIdOFNftQwkQI0iKWudbvp-grgO2ML",
+              "06a.mp4": "1rrlTDRS6mDMd91UNCcPGPhJDM20_PCpa",
+              "06b.mp4": "10SyBmDYEGup5sri7211WWwru-SOscghw",
+              "06c.mp4": "1lDHUPm9FJcIenMRCBT4_PWIhz-5NidRN",
+              "07a.mp4": "13Njg-q2ZS0l8eVl-EybWAmYKAJ8g6JZh",
+              "07b.mp4": "1tBEFXinSalVDfB-0M0ypsm8S9b4gu0MN",
+              "07c.mp4": "1ru-AArl6uzYia0kQufzwQpdRf0z2q5ot",
+              "08a.mp4": "1N7eW91YIZySmrweyUNXdrOS7VP93cXh0",
+              "08b.mp4": "1YiBDcwIRCq1-SBxtTzUCTBIQt_kKujso",
+              "08c.mp4": "1g3y4OkvN72JFbhuyOw4ayXyUUtgmrYrK",
+          }
+          for name, fid in files.items():
+              out = f"maths/{name}"
+              subprocess.run(["gdown", fid, "-O", out], check=True)
+          EOF
+          ls -lh index.html maths/
+
+      - name: Commit and push synced Maths files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html maths/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Add Mathematics (26 videos) and update home portal"
+            git push
+          fi
