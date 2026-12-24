@@ -1,0 +1,39 @@
+name: Sync TN10 HTML Pages Only
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-html.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install gdown
+        run: pip install --quiet gdown
+
+      - name: Download updated HTML pages with private view counter
+        run: |
+          mkdir -p social-science maths
+          gdown 1wQsj_7MnJJMg_RgdO_CVlbywIQ_AELHs -O index.html
+          gdown 1-Lx2Akfl43r2pVKPVUpXQ7jvWGCH1Tzc -O social-science/index.html
+          gdown 1S82P92HhllxSu2SJk3OVh2wDUsFoHc-U -O maths/index.html
+          ls -lh index.html social-science/index.html maths/index.html
+
+      - name: Commit and push updated HTML pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html social-science/index.html maths/index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Add invisible private view and city counter to all 3 HTML pages"
+            git push
+          fi
