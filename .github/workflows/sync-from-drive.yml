@@ -21,8 +21,8 @@ jobs:
       - name: Download HTML portal pages and 28 Social Science MP4s
         run: |
           mkdir -p social-science
-          gdown --id 1OxmhwTXv6cO0hI8ZJrDtBn_6nP8L6Knl -O index.html
-          gdown --id 1ewl3QtnkEaqSC9r3wfxfHouN_9qb-3MS -O social-science/index.html
+          gdown 1OxmhwTXv6cO0hI8ZJrDtBn_6nP8L6Knl -O index.html
+          gdown 1ewl3QtnkEaqSC9r3wfxfHouN_9qb-3MS -O social-science/index.html
           python3 - <<'EOF'
           import subprocess
           files = {
@@ -57,7 +57,7 @@ jobs:
           }
           for name, fid in files.items():
               out = f"social-science/{name}"
-              subprocess.run(["gdown", "--id", fid, "-O", out], check=True)
+              subprocess.run(["gdown", fid, "-O", out], check=True)
           EOF
           rm -f social-science/.gitkeep
           ls -lh index.html social-science/
