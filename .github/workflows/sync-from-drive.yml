@@ -1,0 +1,75 @@
+name: Sync TN10 Videos from Google Drive
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-from-drive.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install gdown
+        run: pip install --quiet gdown
+
+      - name: Download HTML portal pages and 28 Social Science MP4s
+        run: |
+          mkdir -p social-science
+          gdown --id 1OxmhwTXv6cO0hI8ZJrDtBn_6nP8L6Knl -O index.html
+          gdown --id 1ewl3QtnkEaqSC9r3wfxfHouN_9qb-3MS -O social-science/index.html
+          python3 - <<'EOF'
+          import subprocess
+          files = {
+              "00.mp4": "1C4HIKElEx9_EBkLz9qysFDnuwLtT7ZZb",
+              "01.mp4": "1brydctb9cncjRMXgVcDkavwVZD_0EXK0",
+              "02.mp4": "1O7JtO7F-xV7GMTLhDbhVP3G82SQmP74H",
+              "03.mp4": "11nP1_5C2zZPY3-xyRRYHkRPjbY8HJrvl",
+              "04.mp4": "1i1SBowmkH1EcNWjHTC-69baV4Rkch8dc",
+              "05.mp4": "1HYzrnFunxDWbiyU_higFxuTCzOLH4NAa",
+              "06.mp4": "1uxfWB_2zSRlQjBcYT8Wfc_KwmhZSCzLb",
+              "07.mp4": "1P8Na84rQuFn-Ck_HiykpKEHz8UbhR6ai",
+              "08.mp4": "15D3YIrqFT6umArDgsN5qQxhQiXBNtr6C",
+              "09.mp4": "136m-bb33gGetggmUhmMq0MYZmzUl8Uo5",
+              "10.mp4": "1ldZVd0FRglsDybvVmP2moZzoRO6VfCZU",
+              "11.mp4": "147RvrgpDrLiwAGIcMWQ7dCGVdBt4X2KI",
+              "12.mp4": "1zC6pyC_9sRpucvWVwmNN8MG5tNAJ--pv",
+              "13.mp4": "1vOQUfKk1WNE5K9H-8iDTV4oDUXZj4IUZ",
+              "14.mp4": "1naYQBXU7Qc66MPXCZES3pOFj4fw2v7nE",
+              "15.mp4": "1mux9APGXXITj5ujdQLSDM2074KACQaQ6",
+              "16.mp4": "1_wYKpy0kYRj8S75tGENmi-Fv7RTprFyr",
+              "17.mp4": "1ztZ_-O9Pg1-ZrYrr87wrWoLxFxOsZgjd",
+              "18.mp4": "16jNb8pY2xPjoMl7hRPvYWJ-6P38ZhEAl",
+              "19.mp4": "19vaN9i8qicK034AcWtwa_IRWNzhP0Puy",
+              "20.mp4": "1b7YeSqFtPzSIq9w_sk5_grAAd-7DSWWH",
+              "21.mp4": "1Hs0QnYjnl5MUjRTm_OjBD5KQUL-u12aU",
+              "22.mp4": "1zXIlIyHkZUDokVqoaWqhv5FvG6Q3IlxL",
+              "23.mp4": "1pH87Hk9yC70aogjXShScB0a6f45AdNh0",
+              "24.mp4": "1L2SORyTDtALebrqnxPLVnquezciCl_4H",
+              "25.mp4": "1zvjIg4Pc5Cm9vN_aYKQVJL8spehvKsZK",
+              "26.mp4": "1BxVrg6fYxcec3cWAZA-JsFM9tfotHbs2",
+              "27.mp4": "11fOO6OTTIWPGgVEOTemqn9cKVSVh9uud",
+          }
+          for name, fid in files.items():
+              out = f"social-science/{name}"
+              subprocess.run(["gdown", "--id", fid, "-O", out], check=True)
+          EOF
+          rm -f social-science/.gitkeep
+          ls -lh index.html social-science/
+
+      - name: Commit and push synced files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html social-science/
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Sync HTML portal pages and 28 Social Science MP4 videos from Google Drive"
+            git push
+          finame: Sync TN10 Videos from Google Drive
