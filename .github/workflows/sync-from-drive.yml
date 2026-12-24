@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p social-science
           gdown 1OxmhwTXv6cO0hI8ZJrDtBn_6nP8L6Knl -O index.html
-          gdown 1ewl3QtnkEaqSC9r3wfxfHouN_9qb-3MS -O social-science/index.html
+          gdown 1mCc73xHPbsGa5G9OoxoZ2peCs5s3-3fF -O social-science/index.html
           python3 - <<'EOF'
           import subprocess
           files = {
