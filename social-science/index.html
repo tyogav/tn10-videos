@@ -628,6 +628,28 @@
       else if (e.key === "ArrowLeft" && !drawer.classList.contains("open") && currentIdx > 0) loadVideo(currentIdx - 1, true);
     });
 
+    
+    const STATS_URL = "https://script.google.com/macros/s/AKfycbzJUk5scLOggaxyv4vKZP3g2UanOjq2wKCOWKy0PqYon-JpW4v7Rh_3q7rjFxGt6axJ/exec";
+    const _playedKeys = new Set();
+    function sendStat(key, type, label, city) {
+      const p = new URLSearchParams({ key, type, label, city: city || "" });
+      fetch(STATS_URL + "?" + p.toString(), { mode: "no-cors", keepalive: true }).catch(() => {});
+    }
+    fetch("https://get.geojs.io/v1/ip/geo.json")
+      .then(r => r.json())
+      .then(d => {
+        const c = [d.city, d.region].filter(Boolean).join(", ");
+        sendStat("social-science", "Page", "Social Science Player (social-science/)", c || d.country || "Unknown");
+      })
+      .catch(() => sendStat("social-science", "Page", "Social Science Player (social-science/)", "Unknown"));
+    player.addEventListener("play", () => {
+      const v = VIDEOS[currentIdx];
+      const vKey = "ss/" + v.id;
+      if (_playedKeys.has(vKey)) return;
+      _playedKeys.add(vKey);
+      sendStat(vKey, "Video", "SS " + v.id + " — " + v.title, "");
+    });
+
     renderTabs();
     loadVideo(0, false);
   </script>

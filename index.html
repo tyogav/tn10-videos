@@ -288,5 +288,21 @@
   <footer>
     தமிழ்நாடு மாநிலப் பாடத்திட்டம் • கற்றல் வடிவமைப்பு: யோகாவதி முத்து • சிறப்புக் கல்வியியல் பட்டதாரி ஆசிரியர் (IEDSS) • மாணவர்களின் கற்றலுக்காக உருவாக்கப்பட்ட தனிப்பட்ட, இலவச கல்வி முயற்சி.
   </footer>
+  <script>
+    (function () {
+      const ENDPOINT = "https://script.google.com/macros/s/AKfycbzJUk5scLOggaxyv4vKZP3g2UanOjq2wKCOWKy0PqYon-JpW4v7Rh_3q7rjFxGt6axJ/exec";
+      function sendHit(city) {
+        const p = new URLSearchParams({ key: "home", type: "Page", label: "Home Portal (index.html)", city: city || "" });
+        fetch(ENDPOINT + "?" + p.toString(), { mode: "no-cors", keepalive: true }).catch(() => {});
+      }
+      fetch("https://get.geojs.io/v1/ip/geo.json")
+        .then(r => r.json())
+        .then(d => {
+          const c = [d.city, d.region].filter(Boolean).join(", ");
+          sendHit(c || d.country || "Unknown");
+        })
+        .catch(() => sendHit("Unknown"));
+    })();
+  </script>
 </body>
 </html>
