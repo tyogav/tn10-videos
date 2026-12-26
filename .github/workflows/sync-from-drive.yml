@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '.github/workflows/sync-from-drive.yml'
+  schedule:
+    - cron: '30 16 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,13 +26,10 @@ jobs:
           python3 - <<'EOF'
           import os, re, shutil, subprocess, tempfile
 
-          # Add new subjects here — just 1 line per Drive folder (set to "Anyone with the link")
           FOLDERS = {
               "social-science": "1u4XZ8QLsa1VUuTugtk4WUtAdmUTVLuDJ",
               "maths":          "15MSGqOgzEX-xJbv8nek4pzodnGsuWLWk",
               "science":        "1nsKj65yrlap22Fo2QTFLhNJFQKpFIXEV",
-              # "english":      "PASTE_ENGLISH_FOLDER_ID_HERE",
-              # "tamil":        "PASTE_TAMIL_FOLDER_ID_HERE",
           }
 
           for subj, fid in FOLDERS.items():
