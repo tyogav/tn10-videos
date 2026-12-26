@@ -18,58 +18,53 @@ jobs:
       - name: Install gdown
         run: pip install --quiet gdown
 
-      - name: Download HTML portal pages and 28 Social Science MP4s
+      - name: Auto-sync all subject folders from Google Drive
         run: |
-          mkdir -p social-science
           gdown 1pFNgqoYMyTzaG1F_r2d4COGRhiKQvNEF -O index.html
-          gdown 1mCc73xHPbsGa5G9OoxoZ2peCs5s3-3fF -O social-science/index.html
           python3 - <<'EOF'
-          import subprocess
-          files = {
-              "00.mp4": "1C4HIKElEx9_EBkLz9qysFDnuwLtT7ZZb",
-              "01.mp4": "1brydctb9cncjRMXgVcDkavwVZD_0EXK0",
-              "02.mp4": "1O7JtO7F-xV7GMTLhDbhVP3G82SQmP74H",
-              "03.mp4": "11nP1_5C2zZPY3-xyRRYHkRPjbY8HJrvl",
-              "04.mp4": "1i1SBowmkH1EcNWjHTC-69baV4Rkch8dc",
-              "05.mp4": "1HYzrnFunxDWbiyU_higFxuTCzOLH4NAa",
-              "06.mp4": "1uxfWB_2zSRlQjBcYT8Wfc_KwmhZSCzLb",
-              "07.mp4": "1P8Na84rQuFn-Ck_HiykpKEHz8UbhR6ai",
-              "08.mp4": "15D3YIrqFT6umArDgsN5qQxhQiXBNtr6C",
-              "09.mp4": "136m-bb33gGetggmUhmMq0MYZmzUl8Uo5",
-              "10.mp4": "1ldZVd0FRglsDybvVmP2moZzoRO6VfCZU",
-              "11.mp4": "147RvrgpDrLiwAGIcMWQ7dCGVdBt4X2KI",
-              "12.mp4": "1zC6pyC_9sRpucvWVwmNN8MG5tNAJ--pv",
-              "13.mp4": "1vOQUfKk1WNE5K9H-8iDTV4oDUXZj4IUZ",
-              "14.mp4": "1naYQBXU7Qc66MPXCZES3pOFj4fw2v7nE",
-              "15.mp4": "1mux9APGXXITj5ujdQLSDM2074KACQaQ6",
-              "16.mp4": "1_wYKpy0kYRj8S75tGENmi-Fv7RTprFyr",
-              "17.mp4": "1ztZ_-O9Pg1-ZrYrr87wrWoLxFxOsZgjd",
-              "18.mp4": "16jNb8pY2xPjoMl7hRPvYWJ-6P38ZhEAl",
-              "19.mp4": "19vaN9i8qicK034AcWtwa_IRWNzhP0Puy",
-              "20.mp4": "1b7YeSqFtPzSIq9w_sk5_grAAd-7DSWWH",
-              "21.mp4": "1Hs0QnYjnl5MUjRTm_OjBD5KQUL-u12aU",
-              "22.mp4": "1zXIlIyHkZUDokVqoaWqhv5FvG6Q3IlxL",
-              "23.mp4": "1pH87Hk9yC70aogjXShScB0a6f45AdNh0",
-              "24.mp4": "1L2SORyTDtALebrqnxPLVnquezciCl_4H",
-              "25.mp4": "1zvjIg4Pc5Cm9vN_aYKQVJL8spehvKsZK",
-              "26.mp4": "1BxVrg6fYxcec3cWAZA-JsFM9tfotHbs2",
-              "27.mp4": "11fOO6OTTIWPGgVEOTemqn9cKVSVh9uud",
+          import os, re, shutil, subprocess, tempfile
+
+          # Add new subjects here — just 1 line per Drive folder (set to "Anyone with the link")
+          FOLDERS = {
+              "social-science": "1u4XZ8QLsa1VUuTugtk4WUtAdmUTVLuDJ",
+              "maths":          "15MSGqOgzEX-xJbv8nek4pzodnGsuWLWk",
+              "science":        "1nsKj65yrlap22Fo2QTFLhNJFQKpFIXEV",
+              # "english":      "PASTE_ENGLISH_FOLDER_ID_HERE",
+              # "tamil":        "PASTE_TAMIL_FOLDER_ID_HERE",
           }
-          for name, fid in files.items():
-              out = f"social-science/{name}"
-              subprocess.run(["gdown", fid, "-O", out], check=True)
+
+          for subj, fid in FOLDERS.items():
+              print(f"=== Syncing {subj} ({fid}) ===")
+              os.makedirs(subj, exist_ok=True)
+              with tempfile.TemporaryDirectory() as tmp:
+                  subprocess.run(
+                      ["gdown", "--folder", f"https://drive.google.com/drive/folders/{fid}", "-O", tmp, "--remaining-ok"],
+                      check=False,
+                  )
+                  for root, _, files in os.walk(tmp):
+                      for fn in files:
+                          if fn.startswith("DELETABLE"):
+                              continue
+                          src = os.path.join(root, fn)
+                          if fn.lower() == "index.html":
+                              shutil.copy2(src, os.path.join(subj, "index.html"))
+                          elif fn.lower().endswith(".mp4"):
+                              m = re.match(r'^(\d{2})\b', fn)
+                              if m:
+                                  dst = os.path.join(subj, f"{m.group(1)}.mp4")
+                                  shutil.copy2(src, dst)
+              print(f"  {subj}/ ->", sorted(os.listdir(subj)))
           EOF
-          rm -f social-science/.gitkeep
-          ls -lh index.html social-science/
+          rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep
 
       - name: Commit and push synced files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html social-science/
+          git add -A
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Sync HTML portal pages and 28 Social Science MP4 videos from Google Drive"
+            git commit -m "Auto-sync subject folders and players from Google Drive"
             git push
           fi
