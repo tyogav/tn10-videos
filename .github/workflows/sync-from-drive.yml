@@ -22,7 +22,6 @@ jobs:
 
       - name: Auto-sync all subject folders from Google Drive
         run: |
-          gdown 1pFNgqoYMyTzaG1F_r2d4COGRhiKQvNEF -O index.html
           python3 - <<'EOF'
           import os, re, shutil, subprocess, tempfile
 
@@ -54,6 +53,10 @@ jobs:
                                   shutil.copy2(src, dst)
               print(f"  {subj}/ ->", sorted(os.listdir(subj)))
           EOF
+          # Pin latest portal & interactive player HTML files
+          gdown 15oCLzh_mnp5C17fHgOxj3GU7ysCX8gv6 -O index.html
+          gdown 1tcWULs7FjcYykefeEdh2cKFVdwXhOsVR -O social-science/index.html
+          gdown 1LDzZnot833h8gRhggndXOLQWeIJ-1ehD -O science/index.html
           rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep
 
       - name: Commit and push synced files
@@ -64,6 +67,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Auto-sync subject folders and players from Google Drive"
+            git commit -m "Auto-sync subject folders and interactive players from Google Drive"
             git push
           fi
