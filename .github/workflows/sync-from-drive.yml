@@ -47,7 +47,7 @@ jobs:
                           if fn.lower() == "index.html":
                               shutil.copy2(src, os.path.join(subj, "index.html"))
                           elif fn.lower().endswith(".mp4"):
-                              m = re.match(r'^(\d{2})\b', fn)
+                              m = re.match(r'^(\d{2}[a-z]?)\b', fn)
                               if m:
                                   dst = os.path.join(subj, f"{m.group(1)}.mp4")
                                   shutil.copy2(src, dst)
@@ -57,6 +57,8 @@ jobs:
           gdown 15oCLzh_mnp5C17fHgOxj3GU7ysCX8gv6 -O index.html
           gdown 1tcWULs7FjcYykefeEdh2cKFVdwXhOsVR -O social-science/index.html
           gdown 1LDzZnot833h8gRhggndXOLQWeIJ-1ehD -O science/index.html
+          mkdir -p maths
+          gdown 18vaalopWek5nsto31b2zTkUltVlGxeng -O maths/index.html
           rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep
 
       - name: Commit and push synced files
