@@ -58,7 +58,7 @@ jobs:
           gdown 1tcWULs7FjcYykefeEdh2cKFVdwXhOsVR -O social-science/index.html
           gdown 1LDzZnot833h8gRhggndXOLQWeIJ-1ehD -O science/index.html
           mkdir -p maths
-          gdown 18vaalopWek5nsto31b2zTkUltVlGxeng -O maths/index.html
+          gdown 12-m7Erbgt3PXJffyhPJz0h4S378Vqghb -O maths/index.html
           rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep
 
       - name: Commit and push synced files
