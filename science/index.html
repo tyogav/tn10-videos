@@ -543,6 +543,26 @@
     .ptitle { font-size: 0.9rem; font-weight: 700; line-height: 1.35; word-break: break-word; }
     .psub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
+    /* Keep quiz overlay comfortable inside fullscreen .video-shell AND full viewport on mobile */
+    .video-shell:fullscreen, .video-shell:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+    @media (max-width: 640px) {
+      .quiz-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 80 !important;
+        padding: 16px !important;
+        background: rgba(7, 11, 17, 0.94) !important;
+      }
+      .quiz-glass {
+        max-height: 92dvh !important;
+      }
+    }
+
     /* ===== MOBILE PHONE (<= 600px) ===== */
     @media (max-width: 600px) {
       .brand-title { display: none; }
@@ -799,7 +819,7 @@
         const key = `${v.id}_${cp.id}`;
         if (doneCps.has(key)) continue;
         const ct = getCpTime(cp);
-        if (ct > 0 && t >= ct && t < ct + 1.8) {
+        if (ct > 0 && t >= ct && t < ct + 2.5) {
           openCheckpoint(cp);
           break;
         }
@@ -811,6 +831,14 @@
       activeCp = cp;
       quizStep = 0;
       player.pause();
+      // If only <video> is fullscreen (not .video-shell), exit so quiz overlay is visible
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl === player && (document.exitFullscreen || document.webkitExitFullscreen)) {
+        try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+      }
+      if (player.webkitDisplayingFullscreen && player.webkitExitFullscreen) {
+        try { player.webkitExitFullscreen(); } catch (e) {}
+      }
       quizOverlay.classList.add("show");
       renderQuizStep();
     }
@@ -922,10 +950,19 @@
     document.getElementById("nextBtn").addEventListener("click", () => {
       if (currentIdx < VIDEOS.length - 1) loadVideo(currentIdx + 1, true);
     });
+    const videoShell = document.querySelector(".video-shell");
     document.getElementById("fsBtn").addEventListener("click", () => {
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-      else if (player.requestFullscreen) player.requestFullscreen().catch(() => {});
-      else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen();
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document).catch(() => {});
+      } else if (videoShell.requestFullscreen) {
+        videoShell.requestFullscreen().catch(() => {
+          if (player.requestFullscreen) player.requestFullscreen().catch(() => {});
+        });
+      } else if (videoShell.webkitRequestFullscreen) {
+        videoShell.webkitRequestFullscreen();
+      } else if (player.webkitEnterFullscreen) {
+        player.webkitEnterFullscreen();
+      }
     });
     document.getElementById("openListBtn").addEventListener("click", () => setDrawer(true));
     document.getElementById("closeListBtn").addEventListener("click", () => setDrawer(false));
