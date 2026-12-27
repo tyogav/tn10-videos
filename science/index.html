@@ -3,108 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>பத்தாம் வகுப்பு அறிவியல் — 1-மதிப்பெண் வீடியோக்கள்</title>
+  <title>பத்தாம் வகுப்பு — அறிவியல் | 1-மதிப்பெண் வீடியோக்கள்</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f14;
-      --surface: #131922;
-      --surface-hover: #1b2430;
-      --border: #243040;
-      --ink: #f8fafc;
+      --bg: #070b11;
+      --surface: #111827;
+      --surface-2: #1a2333;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #2dd4bf;
-      --accent-dark: #0f766e;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --amber: #f59e0b;
-      --done: #4ade80;
+      --accent: #34d399;
+      --accent-dark: #047857;
+      --accent-soft: rgba(52, 211, 153, 0.14);
+      --accent-border: rgba(52, 211, 153, 0.45);
+      --gold: #fbbf24;
+      --ok: #34d399;
+      --err: #fb7185;
+      --focus: #fbbf24;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      height: 100%;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       font-family: 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-
-    body {
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      min-height: 100dvh;
     }
 
-    /* Ultra-slim top bar (matches social-science-index.html) */
+    /* Unmistakable TV remote / keyboard focus ring */
+    button:focus-visible, a:focus-visible, .pitem:focus-visible {
+      outline: 3px solid var(--focus) !important;
+      outline-offset: 2px !important;
+      box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.22);
+    }
+
+    /* ===== TOP BAR (Flexible & Zero Overlap) ===== */
     .topbar {
-      height: 54px;
-      padding: 0 clamp(12px, 3vw, 28px);
+      width: 100%;
+      background: rgba(11, 17, 27, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: clamp(8px, 1.2vw, 14px) clamp(12px, 2.5vw, 32px);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: rgba(11, 15, 20, 0.96);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      flex-shrink: 0;
+      gap: 8px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
     }
-
-    .topbar-left {
+    .topbar-left, .topbar-right {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px 10px;
       min-width: 0;
+      max-width: 100%;
     }
-
     .back-link {
-      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-      transition: color 0.15s, background 0.15s;
-    }
-    .back-link:hover, .back-link:focus-visible {
-      color: var(--ink);
+      color: var(--text);
       background: var(--surface);
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+      font-weight: 700;
+      white-space: nowrap;
+      min-height: 40px;
+      transition: background 0.15s, border-color 0.15s;
     }
+    .back-link:hover { background: var(--surface-2); border-color: var(--accent-border); }
 
     .brand-title {
-      font-size: clamp(0.88rem, 1.9vw, 1.02rem);
-      font-weight: 700;
-      color: var(--ink);
+      font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+      font-weight: 800;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
     }
 
     .quiz-toggle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(45, 212, 191, 0.12);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
       cursor: pointer;
+      font-family: inherit;
+      font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      min-height: 40px;
       white-space: nowrap;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1.5px solid #34d399;
+      color: #6ee7b7;
       transition: all 0.15s;
     }
     .quiz-toggle.off {
@@ -116,57 +123,54 @@
     .list-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
+      gap: 8px;
       cursor: pointer;
+      font-family: inherit;
+      font-size: clamp(0.78rem, 1.05vw, 0.92rem);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      min-height: 40px;
       white-space: nowrap;
-      transition: background 0.15s, border-color 0.15s;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      transition: all 0.15s;
     }
-    .list-btn:hover, .list-btn:focus-visible {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      outline: none;
-    }
+    .list-btn:hover { background: var(--surface-2); border-color: var(--accent-border); }
     .list-badge {
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 1px 7px;
+      border: 1px solid var(--accent-border);
+      padding: 2px 8px;
       border-radius: 999px;
+      font-size: 0.78em;
+      font-weight: 800;
     }
 
-    /* Cinema main stage */
+    /* ===== MAIN STAGE ===== */
     .stage {
       flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(10px, 2vw, 24px) clamp(10px, 2.5vw, 32px) clamp(14px, 2vw, 26px);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(10px, 2vw, 22px) clamp(10px, 3vw, 28px) clamp(12px, 2vw, 20px);
-      gap: 12px;
-      width: 100%;
+      gap: clamp(10px, 1.4vw, 16px);
     }
 
     .video-shell {
       position: relative;
       width: 100%;
-      max-width: 1120px;
+      max-width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
-      border-radius: 14px;
+      border-radius: clamp(10px, 1.2vw, 18px);
       overflow: hidden;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
     }
-
     video {
       width: 100%;
       height: 100%;
@@ -175,393 +179,385 @@
       background: #000;
     }
 
-    /* Subtle checkpoint progress strip right below video frame */
+    /* Checkpoint rail */
     .cp-rail {
-      width: 100%;
-      max-width: 1120px;
       display: flex;
-      align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
-      padding: 0 2px;
-    }
-    .cp-rail-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
+      gap: 8px;
+      align-items: center;
     }
     .cp-chip {
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: var(--surface);
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 999px;
-      padding: 3px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
+      font-family: inherit;
+      font-size: clamp(0.75rem, 0.95vw, 0.86rem);
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
       transition: all 0.15s;
+      min-height: 36px;
     }
-    .cp-chip:hover {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: var(--amber);
-    }
+    .cp-chip:hover { background: rgba(251, 191, 36, 0.12); border-color: var(--gold); }
     .cp-chip.done {
-      color: var(--done);
-      border-color: rgba(74, 222, 128, 0.5);
-      background: rgba(74, 222, 128, 0.1);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      background: rgba(52, 211, 153, 0.10);
     }
 
-    /* Dark-Glass H5P Interactive Quiz Overlay */
+    /* ===== NOW PLAYING + NAV BAR ===== */
+    .now-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: clamp(10px, 1.2vw, 16px);
+      padding: clamp(12px, 1.5vw, 18px) clamp(14px, 2vw, 22px);
+    }
+    .now-info {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+    .now-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .now-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.92em;
+      font-weight: 700;
+    }
+    .now-title {
+      font-size: clamp(0.98rem, 1.45vw, 1.28rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+    .nav-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+    .nav-btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: clamp(0.84rem, 1.05vw, 0.96rem);
+      font-weight: 700;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nav-btn:hover:not(:disabled) { border-color: var(--accent-border); background: #222e42; }
+    .nav-btn.primary {
+      background: var(--accent-dark);
+      border-color: var(--accent-border);
+      color: #fff;
+    }
+    .nav-btn.primary:hover:not(:disabled) { filter: brightness(1.12); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* ===== QUIZ OVERLAY ===== */
     .quiz-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(8, 12, 18, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: clamp(12px, 2.5vw, 24px);
+      padding: clamp(10px, 2vw, 24px);
+      background: rgba(7, 11, 17, 0.88);
+      backdrop-filter: blur(10px);
       z-index: 30;
+      overflow-y: auto;
     }
-    .quiz-overlay.show {
-      display: flex;
-      animation: fadeUp 0.2s ease;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    .quiz-overlay.show { display: flex; }
     .quiz-glass {
       width: 100%;
       max-width: 680px;
       max-height: 100%;
       overflow-y: auto;
-      background: rgba(19, 25, 34, 0.96);
-      border: 1.5px solid rgba(45, 212, 191, 0.55);
+      background: #0f172a;
+      border: 1.5px solid var(--accent-border);
       border-radius: 18px;
-      padding: clamp(16px, 3vw, 24px);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      padding: clamp(14px, 2.2vw, 24px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
     }
     .qg-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      margin-bottom: 12px;
     }
     .qg-badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      font-size: 0.78rem;
-      font-weight: 800;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
       padding: 4px 12px;
       border-radius: 999px;
-    }
-    .qg-step {
       font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
+      font-weight: 800;
     }
+    .qg-step { font-size: 0.86rem; font-weight: 700; color: var(--muted); }
     .qg-q {
-      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+      font-size: clamp(0.96rem, 1.4vw, 1.18rem);
       font-weight: 700;
       line-height: 1.48;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 4px solid var(--accent);
-      padding: 13px 16px;
-      border-radius: 12px;
+      margin-bottom: 14px;
+      color: var(--text);
     }
-    .qg-q sub, .qg-opt sub { font-size: 0.74em; vertical-align: sub; }
-    .qg-q sup, .qg-opt sup { font-size: 0.74em; vertical-align: super; }
-
-    .qg-opts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .qg-opts { display: flex; flex-direction: column; gap: 10px; }
     .qg-opt {
-      font-family: inherit;
-      font-size: clamp(0.95rem, 2.1vw, 1.12rem);
-      font-weight: 700;
-      padding: 14px 12px;
-      border-radius: 13px;
-      border: 2px solid var(--border);
-      background: #1a2330;
-      color: var(--ink);
-      cursor: pointer;
-      line-height: 1.35;
-      transition: all 0.14s ease;
-      text-align: center;
-      min-height: 56px;
-    }
-    .qg-opt:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: rgba(45, 212, 191, 0.12);
-    }
-    .qg-opt.ok {
-      border-color: var(--done);
-      background: rgba(74, 222, 128, 0.18);
-      color: #dcfce7;
-    }
-    .qg-opt.retry {
-      border-color: var(--amber);
-      background: rgba(245, 158, 11, 0.16);
-      color: #fef3c7;
-    }
-    .qg-opt:disabled { cursor: default; }
-
-    .qg-fb {
-      display: none;
-      font-size: 0.94rem;
-      font-weight: 700;
-      padding: 9px 13px;
-      border-radius: 10px;
-    }
-    .qg-fb.ok {
-      display: block;
-      background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      color: #bbf7d0;
-    }
-    .qg-fb.retry {
-      display: block;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-    }
-
-    .qg-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .qg-skip {
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .qg-skip:hover { color: var(--ink); border-color: var(--muted); }
-    .qg-next {
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 800;
-      background: var(--accent-dark);
-      color: #fff;
-      border: 1px solid var(--accent);
-      padding: 9px 18px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .qg-next:hover { background: #115e59; }
-
-    /* Minimal meta row below video */
-    .now-bar {
       width: 100%;
-      max-width: 1120px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .now-info { min-width: 0; flex: 1; }
-    .now-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-    .now-pill {
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-    .now-title {
-      font-size: clamp(0.95rem, 2vw, 1.18rem);
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .nav-btns {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .nav-btn {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
+      text-align: left;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s, border-color 0.15s;
+      font-family: inherit;
+      font-size: clamp(0.9rem, 1.25vw, 1.05rem);
+      font-weight: 700;
+      line-height: 1.4;
+      padding: 12px 16px;
+      min-height: 48px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      transition: all 0.15s;
     }
-    .nav-btn:hover:not(:disabled), .nav-btn:focus-visible {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      outline: none;
+    .qg-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-2); }
+    .qg-opt.correct { background: rgba(16, 185, 129, 0.22); border-color: #34d399; color: #d1fae5; }
+    .qg-opt.wrong { background: rgba(244, 63, 94, 0.18); border-color: #fb7185; color: #ffe4e6; }
+    .qg-fb {
+      margin-top: 12px;
+      font-size: clamp(0.88rem, 1.15vw, 1rem);
+      font-weight: 700;
+      line-height: 1.45;
+      min-height: 1.4em;
     }
-    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .nav-btn.primary { background: var(--accent-dark); border-color: var(--accent-dark); }
-    .nav-btn.primary:hover:not(:disabled) { background: #115e59; }
+    .qg-fb.ok { color: #6ee7b7; }
+    .qg-fb.bad { color: #fda4af; }
+    .qg-foot {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .qg-next, .qg-skip {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .qg-next { background: var(--accent-dark); border-color: var(--accent-border); color: #fff; }
+    .qg-skip { background: var(--surface); color: var(--muted); }
 
-    /* Minimal footer credit */
+    /* Inline Matrix support for Maths */
+    .mtx {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      border-left: 2px solid #94a3b8;
+      border-right: 2px solid #94a3b8;
+      border-radius: 6px;
+      padding: 2px 6px;
+      margin: 0 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      line-height: 1.25;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .mtx table { border-collapse: collapse; }
+    .mtx td { padding: 1px 6px; text-align: center; }
+
+    /* ===== FOOTER CREDIT ===== */
     .credit-line {
+      width: 100%;
       text-align: center;
-      font-size: 0.74rem;
-      color: #64748b;
-      padding: 8px 16px 14px;
+      padding: 12px 16px;
+      font-size: clamp(0.72rem, 0.95vw, 0.84rem);
+      color: var(--muted);
+      line-height: 1.5;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      word-break: break-word;
     }
 
-    /* Slide-out Drawer */
+    /* ===== DRAWER ===== */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 40;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
     }
-    .backdrop.open { opacity: 1; pointer-events: auto; }
-
+    .backdrop.open { display: block; }
     .drawer {
       position: fixed;
-      top: 0; right: 0;
-      width: min(400px, 92vw);
-      height: 100dvh;
-      background: var(--surface);
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(400px, 100vw);
+      max-width: 100vw;
+      background: #0c1320;
       border-left: 1px solid var(--border);
-      transform: translateX(100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 50;
+      z-index: 60;
       display: flex;
       flex-direction: column;
-      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.55);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
     }
     .drawer.open { transform: translateX(0); }
-
     .drawer-head {
       padding: 14px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 12px;
     }
-    .drawer-title { font-size: 1rem; font-weight: 800; color: var(--ink); }
-    .drawer-sub { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .drawer-title { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+    .drawer-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
     .close-btn {
-      width: 34px; height: 34px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      font-size: 1.15rem;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
     }
-    .close-btn:hover { color: var(--ink); background: var(--surface-hover); }
-
     .tabs {
       display: flex;
       gap: 6px;
       padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
       overflow-x: auto;
+      border-bottom: 1px solid var(--border);
       scrollbar-width: none;
+      flex-shrink: 0;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-
+    .tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
     .plist {
       flex: 1;
       overflow-y: auto;
-      padding: 8px;
+      padding: 10px 12px 24px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
     }
     .pitem {
       width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 11px;
-      border-radius: 11px;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--ink);
-      font-family: inherit;
       text-align: left;
       cursor: pointer;
-      transition: background 0.14s, border-color 0.14s;
-    }
-    .pitem:hover { background: var(--surface-hover); }
-    .pitem.active { background: var(--accent-soft); border-color: rgba(45, 212, 191, 0.45); }
-
-    .pnum {
-      width: 30px; height: 30px;
-      border-radius: 8px;
-      background: #0b0f14;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      min-height: 56px;
+      border-radius: 12px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+      color: var(--text);
+      transition: all 0.14s;
     }
-    .pitem.active .pnum { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
-    .pitem.done .pnum { color: var(--done); border-color: rgba(74, 222, 128, 0.5); }
+    .pitem:hover { background: var(--surface-2); border-color: var(--accent-border); }
+    .pitem.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .pnum {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .pitem.done .pnum {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: #34d399;
+      color: #6ee7b7;
+    }
     .pmeta { min-width: 0; flex: 1; }
-    .ptitle { font-size: 0.86rem; font-weight: 700; line-height: 1.3; }
-    .psubj { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
-    .pscore { font-size: 0.74rem; font-weight: 800; color: var(--done); flex-shrink: 0; }
+    .ptitle { font-size: 0.9rem; font-weight: 700; line-height: 1.35; word-break: break-word; }
+    .psub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
-    @media (max-width: 640px) {
-      .qg-opts { grid-template-columns: 1fr; }
-      .brand-title { font-size: 0.85rem; }
-      .back-link { padding: 5px 6px; font-size: 0.8rem; }
-      .quiz-toggle { font-size: 0.72rem; padding: 5px 9px; }
+    /* ===== MOBILE PHONE (<= 600px) ===== */
+    @media (max-width: 600px) {
+      .brand-title { display: none; }
+      .topbar-right { margin-left: auto; }
+      .now-bar { flex-direction: column; align-items: stretch; }
+      .nav-btns { width: 100%; }
+      .nav-btns .nav-btn { flex: 1 1 auto; }
+      #fsBtn { flex: 0 0 46px; padding: 10px; }
+    }
+
+    /* ===== SMART TV / LARGE DISPLAY (>= 1400px) ===== */
+    @media (min-width: 1400px) {
+      .stage { max-width: 1360px; padding: 26px 48px; }
+      .topbar { padding: 14px 48px; }
+      .drawer { width: 460px; }
     }
   </style>
 </head>
@@ -572,7 +568,7 @@
       <div class="brand-title">பத்தாம் வகுப்பு அறிவியல்</div>
     </div>
     <div class="topbar-right">
-      <button class="quiz-toggle" id="quizToggleBtn" type="button">● வினாடி வினா: ஆன்</button>
+      <button class="quiz-toggle" id="quizToggleBtn" type="button" title="ஊடாடும் வினாக்களை ஆன் அல்லது ஆஃப் செய்யவும்">● வினாடி வினா: ஆன்</button>
       <button class="list-btn" id="openListBtn" type="button">
         பாடங்கள் <span class="list-badge" id="listCount">0 / 23</span>
       </button>
@@ -583,7 +579,7 @@
     <div class="video-shell">
       <video id="player" controls playsinline preload="metadata"></video>
 
-      <div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true">
+      <div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-label="நினைவுச் சோதனை">
         <div class="quiz-glass">
           <div class="qg-top">
             <span class="qg-badge" id="qgBadge">நினைவுச் சோதனை</span>
@@ -604,12 +600,12 @@
           <span class="now-pill" id="nowSubj">அறிமுகம்</span>
           <span id="nowNum">00 / 23</span>
         </div>
-        <div class="now-title" id="nowTitle">அறிமுக வீடியோ — எப்படிப் பார்ப்பது?</div>
+        <div class="now-title" id="nowTitle">தொடர் அறிமுகம் — படிக்கும் முறை</div>
       </div>
       <div class="nav-btns">
         <button class="nav-btn" id="prevBtn" type="button">← முந்தையது</button>
         <button class="nav-btn primary" id="nextBtn" type="button">அடுத்தது →</button>
-        <button class="nav-btn" id="fsBtn" type="button" title="முழுத்திரை (F)">⛶</button>
+        <button class="nav-btn" id="fsBtn" type="button" title="முழுத்திரை (F)" aria-label="முழுத்திரை">⛶</button>
       </div>
     </div>
   </main>
@@ -635,84 +631,58 @@
     const VIDEOS = [{"id": "00", "num": 0, "subj": "அறிமுகம்", "title": "அறிமுக வீடியோ — எப்படிப் பார்ப்பது?", "file": "00.mp4", "dur": 119.67, "questions": [], "checkpoints": []}, {"id": "01", "num": 1, "subj": "இயற்பியல்", "title": "பாடம் 01: இயக்க விதிகள்", "file": "01.mp4", "dur": 373.03, "questions": [{"num": 1, "q": "கீழ்கண்டவற்றுள் நிலைமம் எதனைச் சார்ந்தது?", "ans": "பொருளின் நிறை", "d": "98 × 10⁴ டைன்"}, {"num": 2, "q": "கணத்தாக்கு கீழ்கண்டவற்றுள் எதற்குச் சமமானது?", "ans": "உந்த மாற்றம்", "d": "98 × 10⁴ டைன்"}, {"num": 3, "q": "கீழ்கண்டவற்றில் நியூட்டனின் மூன்றாம் விதி எங்கு பயன்படுகிறது?", "ans": "ஓய்வு நிலையில் உள்ள பொருளில் மற்றும் இயக்க நிலையில் உள்ள பொருளில் (இ: அ மற்றும் ஆ)", "d": "300% அதிகரிக்கும்"}, {"num": 4, "q": "உந்த மதிப்பை y அச்சிலும் காலத்தினை x அச்சிலும் கொண்டு ஒரு வரைபடம் வரையப்படுகிறது. இவ்வரைபடச் சாய்வின் மதிப்பு?", "ans": "விசை", "d": "M"}, {"num": 5, "q": "விசையின் சுழற்சி விளைவு கீழ்காணும் எந்த விளையாட்டில் பயன்படுகிறது?", "ans": "சைக்கிள் பந்தயம்", "d": "பொருளின் நிறை"}, {"num": 6, "q": "புவியீர்ப்பு முடுக்கம் g-யின் அலகு மீ.வினாடி⁻² ஆகும். இது கீழ்காண் அலகுகளில் எதற்கு சமமாகும்?", "ans": "நியூட்டன் கிலோகிராம்⁻¹ (N kg⁻¹)", "d": "பொருளின் நிறை"}, {"num": 7, "q": "ஒரு கிலோகிராம் எடை என்பது ______க்கு சமமாகும்?", "ans": "98 × 10⁴ டைன்", "d": "பொருளின் நிறை"}, {"num": 8, "q": "புவியில் M நிறை கொண்ட பொருளொன்று புவியின் ஆரத்தில் பாதியளவு ஆரம் கொண்ட கோள் ஒன்றிற்கு எடுத்துச் செல்லப்படுகிறது. அங்கு அதன் நிறை மதிப்பு?", "ans": "M", "d": "உந்த மாற்றம்"}, {"num": 9, "q": "நிறை மதிப்பு மாறாமல் புவியானது தனது ஆரத்தில் 50% சுருங்கினால் புவியில் பொருட்களின் எடையானது?", "ans": "300% அதிகரிக்கும்", "d": "98 × 10⁴ டைன்"}, {"num": 10, "q": "ராக்கெட் ஏவுதலில் ______ விதிகள் பயன்படுத்தப்படுகிறது?", "ans": "நியூட்டனின் மூன்றாம் விதி மற்றும் நேர்கோட்டு உந்த மாறாக் கோட்பாடு (ஈ: அ மற்றும் இ)", "d": "ஓய்வு நிலையில் உள்ள பொருளில் மற்றும் இயக்க நிலையில் உள்ள பொருளில் (இ: அ மற்றும் ஆ)"}], "checkpoints": [{"id": 0, "time": 87.12, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 165.75, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 297.68, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–10", "qIdx": [6, 7, 8, 9], "isFinal": false}, {"id": 3, "time": 371.83, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 9], "isFinal": true}]}, {"id": "02", "num": 2, "subj": "இயற்பியல்", "title": "பாடம் 02: ஒளியியல்", "file": "02.mp4", "dur": 398.54, "questions": [{"num": 1, "q": "A, B, C, D என்ற நான்கு பொருள்களின் ஒளி விலகல் எண்கள் முறையே 1.31, 1.43, 1.33, 2.4 எனில், ஒளியின் திசைவேகம் பெருமமாக உள்ள பொருள் எது?", "ans": "பொருள் A", "d": "-0.25 மீ"}, {"num": 2, "q": "பொருளின் அளவிற்கு சமமான, தலைகீழான மெய்ப்பிம்பம் கிடைக்க, பொருள் வைக்கப்பட வேண்டிய தொலைவு?", "ans": "2f", "d": "-0.25 மீ"}, {"num": 3, "q": "மின் விளக்கு ஒன்று குவிலென்சின் முதன்மைக் குவியத்தில் வைக்கப்பட்டுள்ளது. குவிலென்சானது எத்தகைய கற்றைகளை உருவாக்கும்?", "ans": "இணைக் கற்றைகளை உருவாக்கும்", "d": "இரு குவிய லென்சு"}, {"num": 4, "q": "குவிலென்சின் உருப்பெருக்கமானது எப்போதும் ______ மதிப்புடையது?", "ans": "நேர்க்குறி (அ) எதிர்க்குறி", "d": "இணைக் கற்றைகளை உருவாக்கும்"}, {"num": 5, "q": "ஒரு குவிலென்சானது மிகச்சிறிய மெய்ப்பிம்பத்தை முதன்மைக் குவியத்தில் உருவாக்கினால், பொருள் வைக்கப்பட்ட இடம்?", "ans": "ஈறிலாத் தொலைவு", "d": "பொருள் A"}, {"num": 6, "q": "ஒரு லென்சின் திறன் -4D எனில், அதன் குவியத் தொலைவு?", "ans": "-0.25 மீ", "d": "ஈறிலாத் தொலைவு"}, {"num": 7, "q": "கிட்டப்பார்வை குறைபாடு உடைய கண்ணில், பொருளின் பிம்பமானது ______ தோன்றுவிக்கப்படுகிறது?", "ans": "விழித்திரைக்கு முன்பாக", "d": "இணைக் கற்றைகளை உருவாக்கும்"}, {"num": 8, "q": "விழி ஏற்பமைவுத் திறன் குறைபாட்டைச் சரி செய்ய உதவுவது?", "ans": "இரு குவிய லென்சு", "d": "விழித்திரைக்கு முன்பாக"}, {"num": 9, "q": "சொல் அகராதியில் உள்ள சிறிய எழுத்துகளைப் படிப்பதற்கு உகந்த லென்சு எது?", "ans": "5 செ.மீ குவிய தூரம் கொண்ட குவிலென்சு", "d": "விழித்திரைக்கு முன்பாக"}, {"num": 10, "q": "ஒரு முப்பட்டகத்தின் வழியே செல்லும் நீலம், பச்சை மற்றும் சிவப்பு நிறங்களின் திசைவேகங்கள் V<sub>B</sub>, V<sub>G</sub>, V<sub>R</sub> எனில் சரியான சமன்பாடு?", "ans": "V<sub>B</sub> &lt; V<sub>G</sub> &lt; V<sub>R</sub>", "d": "5 செ.மீ குவிய தூரம் கொண்ட குவிலென்சு"}], "checkpoints": [{"id": 0, "time": 125.11, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 206.56, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 323.18, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–10", "qIdx": [6, 7, 8, 9], "isFinal": false}, {"id": 3, "time": 397.34, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 9], "isFinal": true}]}, {"id": "03", "num": 3, "subj": "இயற்பியல்", "title": "பாடம் 03: வெப்ப இயற்பியல்", "file": "03.mp4", "dur": 257.39, "questions": [{"num": 1, "q": "பொது வாயு மாறிலியின் மதிப்பு என்ன?", "ans": "8.31 J மோல்⁻¹ K⁻¹", "d": "A ← B, A ← C, B ← C"}, {"num": 2, "q": "ஒரு பொருளை வெப்பப்படுத்தினாலோ அல்லது குளிர்வித்தாலோ அப்பொருளின் நிறையில் ஏற்படும் மாற்றம்?", "ans": "சுழி (மாற்றம் இல்லை)", "d": "8.31 J மோல்⁻¹ K⁻¹"}, {"num": 3, "q": "ஒரு பொருளை வெப்பப்படுத்தும்போது ஏற்படும் நீள்வெப்ப விரிவு எந்த அச்சு வழியாக நடைபெறும்?", "ans": "X அல்லது –X, அல்லது Y அல்லது –Y (ஈ: அ அல்லது ஆ)", "d": "A ← B, A ← C, B ← C"}, {"num": 4, "q": "மூலக்கூறுகளின் சராசரி ______ வெப்பநிலை ஆகும்?", "ans": "மொத்த ஆற்றல் மற்றும் நிலை ஆற்றலுக்கிடையேயான வேறுபாடு", "d": "X அல்லது –X, அல்லது Y அல்லது –Y (ஈ: அ அல்லது ஆ)"}, {"num": 5, "q": "கொடுக்கப்பட்டுள்ள படத்தில் வெப்ப ஆற்றல் பரவும் திசைகள் எவை?", "ans": "A ← B, A ← C, B ← C", "d": "8.31 J மோல்⁻¹ K⁻¹"}], "checkpoints": [{"id": 0, "time": 87.83, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 1, "time": 190.48, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 2, "time": 256.19, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 1, 2, 3, 4], "isFinal": true}]}, {"id": "04", "num": 4, "subj": "இயற்பியல்", "title": "பாடம் 04: மின்னோட்டவியல்", "file": "04.mp4", "dur": 157.62, "questions": [{"num": 1, "q": "கீழ்க்கண்டவற்றுள் எது சரியானது?", "ans": "மின்னூட்டம் பாயும் வீதம் மின்னோட்டம்", "d": "மின் ஆற்றல்"}, {"num": 2, "q": "மின்தடையின் SI அலகு என்ன?", "ans": "ஓம் (Ω)", "d": "மின்னூட்டம் பாயும் வீதம் மின்னோட்டம்"}, {"num": 3, "q": "ஒரு எளிய மின்சுற்றில் சாவியை மூடியவுடன் மின்விளக்கு ஒளிர்வது ஏன்?", "ans": "சாவி மூடியிருக்கும் போது மின்சுற்றின் சுற்றுப்பாதையை மூடி விடுகிறது", "d": "ஓம் (Ω)"}, {"num": 4, "q": "கிலோ வாட் மணி என்பது எதனுடைய அலகு?", "ans": "மின் ஆற்றல்", "d": "ஓம் (Ω)"}], "checkpoints": [{"id": 0, "time": 64.41, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 1, "time": 115.89, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–4", "qIdx": [2, 3], "isFinal": false}, {"id": 2, "time": 156.42, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 1, 2, 3], "isFinal": true}]}, {"id": "05", "num": 5, "subj": "இயற்பியல்", "title": "பாடம் 05: ஒலியியல்", "file": "05.mp4", "dur": 335.82, "questions": [{"num": 1, "q": "ஒலி அலைகள் காற்றில் பரவும் போது அதன் துகள்கள் எவ்வாறு அதிர்வுறும்?", "ans": "அலையின் திசையில் அதிர்வுறும்", "d": "330 மீவி⁻¹ (மாற்றம் இல்லை)"}, {"num": 2, "q": "வாயு ஊடகத்தில் ஒலியின் திசைவேகம் 330 மீவி⁻¹. வெப்பநிலை மாறிலியாக இருக்கும் போது, அழுத்தம் 4 மடங்கு உயர்த்தப்பட்டால் திசைவேகம்?", "ans": "330 மீவி⁻¹ (மாற்றம் இல்லை)", "d": "330 × √2 மீவி⁻¹"}, {"num": 3, "q": "மனிதனால் உணரக்கூடிய செவியுணர் ஒலியின் அதிர்வெண் என்ன?", "ans": "20 kHz", "d": "330 × √2 மீவி⁻¹"}, {"num": 4, "q": "காற்றில் ஒலியின் திசைவேகம் 330 மீவி⁻¹. அதன் வெப்பநிலை இரட்டிப்பாக்கப்பட்டு, அழுத்தம் பாதியானால் திசைவேகம்?", "ans": "330 × √2 மீவி⁻¹", "d": "எதுவுமில்லை (ஈ)"}, {"num": 5, "q": "1.25 × 10⁴ Hz அதிர்வெண் உடைய ஒலி 344 மீவி⁻¹ வேகத்தில் பரவுகிறது எனில், அதன் அலை நீளம்?", "ans": "0.02752 மீ", "d": "330 × √2 மீவி⁻¹"}, {"num": 6, "q": "ஒரு ஒலி அலையானது எதிரொலிக்கப்பட்டு மீண்டும் அதே ஊடகத்தில் பரவும்போது எது மாற்றமடையும்?", "ans": "எதுவுமில்லை (ஈ)", "d": "20 kHz"}, {"num": 7, "q": "ஒரு கோளின் வளிமண்டலத்தில் ஒலியின் திசைவேகம் 500 மீவி⁻¹ எனில் எதிரொலி கேட்க குறைந்தபட்சத் தொலைவு?", "ans": "25 மீ", "d": "20 kHz"}], "checkpoints": [{"id": 0, "time": 92.47, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 1, "time": 158.47, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–4", "qIdx": [2, 3], "isFinal": false}, {"id": 2, "time": 271.45, "label": "நினைவுச் சோதனை 3", "sub": "வினா 5–7", "qIdx": [4, 5, 6], "isFinal": false}, {"id": 3, "time": 334.62, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 3, 6], "isFinal": true}]}, {"id": "06", "num": 6, "subj": "இயற்பியல்", "title": "பாடம் 06: அணுக்கரு இயற்பியல்", "file": "06.mp4", "dur": 397.8, "questions": [{"num": 1, "q": "மனிதனால் உருவாக்கப்பட்ட கதிரியக்கம் எவ்வாறு அழைக்கப்படுகிறது?", "ans": "தூண்டப்பட்ட கதிரியக்கம் &amp; செயற்கைக் கதிரியக்கம் (ஈ: அ மற்றும் இ)", "d": "தொடர்வினை &amp; உலையில் கட்டுப்படுத்தப்பட்ட தொடர்வினை (ஆ: (i) மற்றும் (ii) சரி)"}, {"num": 2, "q": "கதிரியக்கத்தின் அலகு எது?", "ans": "ராண்ட்ஜன், கியூரி, பெக்கொரல் (ஈ: இவை அனைத்தும்)", "d": "மரபியல் குறைபாடுகளை உண்டாக்கும்"}, {"num": 3, "q": "செயற்கைக் கதிரியக்கத்தினைக் கண்டறிந்தவர் யார்?", "ans": "ஐரின் கியூரி", "d": "ரேடியோ கோபால்ட்"}, {"num": 4, "q": "கீழ்க்கண்ட எந்த வினையில் சேய் உட்கருவின் நிறை எண் மாறாமல் இருக்கும்?", "ans": "β-சிதைவு மற்றும் γ-சிதைவு (ஆ: (ii) மற்றும் (iii) சரி)", "d": "ராண்ட்ஜன், கியூரி, பெக்கொரல் (ஈ: இவை அனைத்தும்)"}, {"num": 5, "q": "புற்றுநோய் சிகிச்சையில் பயன்படும் கதிரியக்க ஐசோடோப்பு எது?", "ans": "ரேடியோ கோபால்ட்", "d": "ஐரின் கியூரி"}, {"num": 6, "q": "காமாக் கதிர்கள் அபாயகரமானவை. காரணம் அவை ______", "ans": "மரபியல் குறைபாடுகளை உண்டாக்கும்", "d": "அணுக்கரு இணைவு"}, {"num": 7, "q": "காமாக் கதிரியக்கத்திலிருந்து நம்மைப் பாதுகாக்க ______ உறைகள் பயன்படுகின்றன?", "ans": "காரீயம்", "d": "8, 4"}, {"num": 8, "q": "கீழ்க்கண்ட எந்தக் கூற்றுகள் சரியானவை?", "ans": "α அயனியாக்கும் திறன் அதிகம் &amp; γ ஊடுருவுத்திறன் அதிகம் (ஈ: (iii) மற்றும் (iv) சரி)", "d": "தூண்டப்பட்ட கதிரியக்கம் &amp; செயற்கைக் கதிரியக்கம் (ஈ: அ மற்றும் இ)"}, {"num": 9, "q": "புரோட்டான்-புரோட்டான் தொடர்வினைக்கு எடுத்துக்காட்டு?", "ans": "அணுக்கரு இணைவு", "d": "கல்பாக்கம்"}, {"num": 10, "q": "<sub>6</sub>X<sup>12</sup> → α சிதைவு → <sub>Z</sub>Y<sup>A</sup> எனில் A மற்றும் Z மதிப்பு?", "ans": "8, 4", "d": "காரீயம்"}, {"num": 11, "q": "காமினி அணுக்கரு உலை அமைந்துள்ள இடம் எது?", "ans": "கல்பாக்கம்", "d": "காரீயம்"}, {"num": 12, "q": "அணுக்கரு உலை &amp; அணுகுண்டு தொடர்பான சரியான கூற்றுகள் எவை?", "ans": "தொடர்வினை &amp; உலையில் கட்டுப்படுத்தப்பட்ட தொடர்வினை (ஆ: (i) மற்றும் (ii) சரி)", "d": "β-சிதைவு மற்றும் γ-சிதைவு (ஆ: (ii) மற்றும் (iii) சரி)"}], "checkpoints": [{"id": 0, "time": 90.3, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 159.04, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 232.34, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–9", "qIdx": [6, 7, 8], "isFinal": false}, {"id": 3, "time": 313.15, "label": "நினைவுச் சோதனை 4", "sub": "வினா 10–12", "qIdx": [9, 10, 11], "isFinal": false}, {"id": 4, "time": 396.6, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 6, 11], "isFinal": true}]}, {"id": "07", "num": 7, "subj": "வேதியியல்", "title": "பாடம் 07: அணுக்களும் மூலக்கூறுகளும்", "file": "07.mp4", "dur": 318.15, "questions": [{"num": 1, "q": "கீழ்க்கண்டவற்றுள் எது குறைந்த நிறையைக் கொண்டது?", "ans": "1 ஹீலியம் அணு", "d": "2.24 லிட்டர்"}, {"num": 2, "q": "கீழ்க்கண்டவற்றுள் எது மூவணு மூலக்கூறு?", "ans": "கார்பன் டை ஆக்சைடு", "d": "2.24 லிட்டர்"}, {"num": 3, "q": "திட்ட வெப்ப அழுத்த நிலையில் 4.4 கி CO<sub>2</sub>-ன் பருமன்?", "ans": "2.24 லிட்டர்", "d": "1 ஹீலியம் அணு"}, {"num": 4, "q": "1 மோல் நைட்ரஜன் அணுவின் நிறை என்ன?", "ans": "14 கி", "d": "32 கி"}, {"num": 5, "q": "1 amu என்பது என்ன?", "ans": "ஒரு C-12 ன் அணுநிறையில் 1/12 பங்கின் நிறை", "d": "கார்பன் டை ஆக்சைடு"}, {"num": 6, "q": "கீழ்க்கண்டவற்றுள் தவறான கூற்று எது?", "ans": "ஒரு மோல் ஹைட்ரஜன் வாயுவானது அவகாட்ரோ எண்ணிக்கையிலான அணுக்களைக் கொண்டது", "d": "கார்பன் டை ஆக்சைடு"}, {"num": 7, "q": "திட்ட வெப்ப அழுத்த நிலையில் 1 மோல் ஈரணு மூலக்கூறு வாயுவின் பருமன்?", "ans": "22.4 லிட்டர்", "d": "2.24 லிட்டர்"}, {"num": 8, "q": "<sub>20</sub>Ca<sup>40</sup> தனிமத்தின் உட்கருவில் உள்ளவை?", "ans": "20 புரோட்டான், 20 நியூட்ரான்", "d": "ஒரு C-12 ன் அணுநிறையில் 1/12 பங்கின் நிறை"}, {"num": 9, "q": "ஆக்சிஜனின் கிராம் மூலக்கூறு நிறை என்ன?", "ans": "32 கி", "d": "22.4 லிட்டர்"}, {"num": 10, "q": "1 மோல் எந்த ஒரு பொருளும் ______ மூலக்கூறுகளைக் கொண்டிருக்கும்?", "ans": "6.023 × 10²³", "d": "2.24 லிட்டர்"}], "checkpoints": [{"id": 0, "time": 73.25, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 147.08, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 240.92, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–10", "qIdx": [6, 7, 8, 9], "isFinal": false}, {"id": 3, "time": 316.95, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 9], "isFinal": true}]}, {"id": "08", "num": 8, "subj": "வேதியியல்", "title": "பாடம் 08: தனிமங்களின் ஆவர்த்தன வகைப்பாடு", "file": "08.mp4", "dur": 280.93, "questions": [{"num": 1, "q": "ஆவர்த்தன அட்டவணையில் உள்ள தொடர்கள் மற்றும் தொகுதிகள் எண்ணிக்கை?", "ans": "7, 18", "d": "17வது"}, {"num": 2, "q": "நவீன ஆவர்த்தன விதியின் அடிப்படை எது?", "ans": "அணு எண்", "d": "17வது"}, {"num": 3, "q": "ஹேலஜன் குடும்பம் எந்தத் தொகுதியைச் சேர்ந்தது?", "ans": "17வது", "d": "நாகமுலாமிடல்"}, {"num": 4, "q": "______ என்பது ஆவர்த்தன பண்பு?", "ans": "எலக்ட்ரான் கவர்தன்மை", "d": "ஆக்ஸிஜன் ஒடுக்கி"}, {"num": 5, "q": "துருவின் வாய்ப்பாடு என்ன?", "ans": "Fe<sub>2</sub>O<sub>3</sub> · xH<sub>2</sub>O", "d": "எலக்ட்ரான் கவர்தன்மை"}, {"num": 6, "q": "அலுமினோ வெப்ப வினையில், அலுமினியத்தின் பங்கு?", "ans": "ஆக்ஸிஜன் ஒடுக்கி", "d": "He (ஹீலியம்)"}, {"num": 7, "q": "மெல்லிய படலமாகத் துத்தநாகப் படிவை பிற உலோகத்தின் மீது பூசும் நிகழ்வு?", "ans": "நாகமுலாமிடல்", "d": "He (ஹீலியம்)"}, {"num": 8, "q": "எந்த மந்த வாயு வெளிப்புற ஆற்றல் மட்டத்தில் 2 எலக்ட்ரான்களைக் கொண்டது?", "ans": "He (ஹீலியம்)", "d": "Hg (பாதரசம்)"}, {"num": 9, "q": "நியான் வாயுவின் எலக்ட்ரான் நாட்டம் பூஜ்ஜியம் ஆகக் காரணம்?", "ans": "எலக்ட்ரானின் உறுதியான கட்டமைப்பு", "d": "ஆக்ஸிஜன் ஒடுக்கி"}, {"num": 10, "q": "இரசக்கலவை உருவாக்கலில் தேவைப்படும் முக்கியமான உலோகம்?", "ans": "Hg (பாதரசம்)", "d": "நாகமுலாமிடல்"}], "checkpoints": [{"id": 0, "time": 75.09, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 136.0, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 221.61, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–10", "qIdx": [6, 7, 8, 9], "isFinal": false}, {"id": 3, "time": 279.73, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 9], "isFinal": true}]}, {"id": "09", "num": 9, "subj": "வேதியியல்", "title": "பாடம் 09: கரைசல்கள்", "file": "09.mp4", "dur": 287.09, "questions": [{"num": 1, "q": "நீரில் கரைக்கப்பட்ட உப்புக் கரைசல் என்பது ஒரு ______ கலவை?", "ans": "ஒரு படித்தான", "d": "அதிகரிக்கிறது"}, {"num": 2, "q": "இருமடிக் கரைசலில் உள்ள கூறுகளின் எண்ணிக்கை?", "ans": "2", "d": "11 கி"}, {"num": 3, "q": "கீழ்க்கண்டவற்றுள் எது சர்வக் கரைப்பான் எனப்படுவது?", "ans": "நீர்", "d": "ஒரு படித்தான"}, {"num": 4, "q": "குறிப்பிட்ட வெப்பநிலையில் மேலும் கரைபொருளைக் கரைக்க முடியாத கரைசல்?", "ans": "தெவிட்டிய கரைசல்", "d": "அதிகரிக்கிறது"}, {"num": 5, "q": "நீரற்ற கரைசலை அடையாளம் காண்க.", "ans": "கார்பன்-டை-சல்பைடில் கரைக்கப்பட்ட சல்பர்", "d": "ஈரம் மீது அதிக நாட்டம்"}, {"num": 6, "q": "அழுத்தத்தை அதிகரிக்கும்போது நீர்மத்தில் வாயுவின் கரைதிறன்?", "ans": "அதிகரிக்கிறது", "d": "தெவிட்டிய கரைசல்"}, {"num": 7, "q": "100 கி நீரில் NaCl கரைதிறன் 36 கி. 25 கி உள்ளது. மேலும் எவ்வளவு உப்பு சேர்க்க வேண்டும்?", "ans": "11 கி", "d": "நீர்"}, {"num": 8, "q": "25% ஆல்கஹால் கரைசல் என்பது என்ன?", "ans": "75 மி.லி நீரில் 25 மி.லி ஆல்கஹால்", "d": "ஈரம் மீது அதிக நாட்டம்"}, {"num": 9, "q": "ஈரம் உறிஞ்சிக் கரையும் சேர்மங்கள் உருவாகக் காரணம்?", "ans": "ஈரம் மீது அதிக நாட்டம்", "d": "சிலிக்கா ஜெல்"}, {"num": 10, "q": "கீழ்க்கண்டவற்றுள் எது ஈரம் உறிஞ்சும் சேர்மம்?", "ans": "சிலிக்கா ஜெல்", "d": "அதிகரிக்கிறது"}], "checkpoints": [{"id": 0, "time": 63.95, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 128.73, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 221.34, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–10", "qIdx": [6, 7, 8, 9], "isFinal": false}, {"id": 3, "time": 285.89, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 9], "isFinal": true}]}, {"id": "10", "num": 10, "subj": "வேதியியல்", "title": "பாடம் 10: வேதிவினைகளின் வகைகள்", "file": "10.mp4", "dur": 380.83, "questions": [{"num": 1, "q": "H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2HCl(g) என்பது எவ்வகை வினை?", "ans": "சேர்க்கை வினை", "d": "வீழ்படிவாதல் வினை"}, {"num": 2, "q": "ஒளிச்சிதைவு என்பது எதனால் நடைபெறும் சிதைவு வினையாகும்?", "ans": "ஒளி", "d": "வீழ்படிவாதல் வினை"}, {"num": 3, "q": "C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g) எவ்வகை வினையாக வகைப்படுத்தப்படுகிறது?", "ans": "சேர்க்கை, எரிதல் &amp; மீளா வினை (ஈ: (i), (ii) மற்றும் (iv))", "d": "Zn மற்றும் Mg (ஈ: (i) மற்றும் (iv))"}, {"num": 4, "q": "Na<sub>2</sub>SO<sub>4</sub>(aq) + BaCl<sub>2</sub>(aq) → BaSO<sub>4</sub>(s)↓ + 2NaCl(aq) எவ்வகை வினை?", "ans": "வீழ்படிவாதல் வினை", "d": "அதிக புறப்பரப்பளவு"}, {"num": 5, "q": "வேதிச் சமநிலை பற்றிய சரியான கூற்றுகள் எவை?", "ans": "இயக்கத்தன்மை, வினைவேகம் சமம், மீளா வினைகள் அடைவதில்லை (அ: (i), (ii) மற்றும் (iii))", "d": "2CO(g) + O<sub>2</sub>(g) → 2CO<sub>2</sub>(g)"}, {"num": 6, "q": "X(s) + 2HCl(aq) → XCl<sub>2</sub>(aq) + H<sub>2</sub>(g) வினையில் X என்பது எவற்றைக் குறிக்கும்?", "ans": "Zn மற்றும் Mg (ஈ: (i) மற்றும் (iv))", "d": "1 × 10<sup>−11</sup> M"}, {"num": 7, "q": "பின்வருவனவற்றுள் எது “தனிமம் + தனிமம் → சேர்மம்” வகை அல்ல?", "ans": "2CO(g) + O<sub>2</sub>(g) → 2CO<sub>2</sub>(g)", "d": "Zn மற்றும் Mg (ஈ: (i) மற்றும் (iv))"}, {"num": 8, "q": "பின்வருவனவற்றுள் எது வீழ்படிவாதல் வினையைக் குறிக்கிறது?", "ans": "A(aq) + B(aq) → C(s)↓ + D(aq)", "d": "1 × 10<sup>−11</sup> M"}, {"num": 9, "q": "ஒரு கரைசலின் pH மதிப்பு 3 எனில், அதன் (OH<sup>−</sup>) அயனி செறிவு என்ன?", "ans": "1 × 10<sup>−11</sup> M", "d": "A(aq) + B(aq) → C(s)↓ + D(aq)"}, {"num": 10, "q": "தூளாக்கப்பட்ட CaCO<sub>3</sub>, கட்டியான CaCO<sub>3</sub> விட தீவிரமாக வினைபுரியக் காரணம்?", "ans": "அதிக புறப்பரப்பளவு", "d": "வீழ்படிவாதல் வினை"}], "checkpoints": [{"id": 0, "time": 91.98, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 188.93, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 302.6, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–10", "qIdx": [6, 7, 8, 9], "isFinal": false}, {"id": 3, "time": 379.63, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 9], "isFinal": true}]}, {"id": "11", "num": 11, "subj": "வேதியியல்", "title": "பாடம் 11: கார்பனும் அதன் சேர்மங்களும்", "file": "11.mp4", "dur": 269.99, "questions": [{"num": 1, "q": "திறந்த சங்கிலித்தொடர் கரிம சேர்மத்தின் மூலக்கூறு வாய்பாடு C<sub>3</sub>H<sub>6</sub>. அதன் வகை?", "ans": "அல்கீன்", "d": "ஆல்கஹால்"}, {"num": 2, "q": "IUPAC பெயர் 3-மெத்தில் பியூட்டன்-1-ஆல். இது எந்த வகைச் சேர்மம்?", "ans": "ஆல்கஹால்", "d": "95.5%"}, {"num": 3, "q": "IUPAC பெயரிடுதலின் படி ஆல்டிஹைடுக்காகச் சேர்க்கப்படும் இரண்டாம் நிலை பின்னொட்டு?", "ans": "அல்", "d": "அல்கீன்"}, {"num": 4, "q": "பின்வரும் படி வரிசை சேர்மங்களில் தொடர்ச்சியாக வரும் இணை எது?", "ans": "C<sub>3</sub>H<sub>8</sub> மற்றும் C<sub>4</sub>H<sub>10</sub>", "d": "நீண்ட சங்கிலி அமைப்பைப் பெற்ற கொழுப்பு அமிலத்தின் சோடியம் உப்பு"}, {"num": 5, "q": "C<sub>2</sub>H<sub>5</sub>OH + 3O<sub>2</sub> → 2CO<sub>2</sub> + 3H<sub>2</sub>O என்பது எவ்வகை வினை?", "ans": "எத்தனால் எரிதல்", "d": "ஆல்கஹால்"}, {"num": 6, "q": "எரிசாராயம் என்பது ஒரு நீர்மக் கரைசல். இதிலுள்ள எத்தனாலின் சதவீதம்?", "ans": "95.5%", "d": "அல்"}, {"num": 7, "q": "கீழ்க்கண்டவற்றுள் எது மயக்கமூட்டியாகப் பயன்படுகிறது?", "ans": "ஈதர்", "d": "அல்"}, {"num": 8, "q": "TFM என்பது சோப்பின் எந்தப் பகுதிப் பொருளைக் குறிக்கிறது?", "ans": "கொழுப்பு அமிலம்", "d": "ஆல்கஹால்"}, {"num": 9, "q": "கீழ்க்கண்டவற்றுள் டிடர்ஜெண்ட்டைப் பற்றிய தவறான கூற்று எது?", "ans": "நீண்ட சங்கிலி அமைப்பைப் பெற்ற கொழுப்பு அமிலத்தின் சோடியம் உப்பு", "d": "கொழுப்பு அமிலம்"}], "checkpoints": [{"id": 0, "time": 82.25, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 156.6, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 216.18, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–9", "qIdx": [6, 7, 8], "isFinal": false}, {"id": 3, "time": 268.79, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 4, 8], "isFinal": true}]}, {"id": "12", "num": 12, "subj": "உயிரியல்", "title": "பாடம் 12: தாவர உள்ளமைப்பியல் மற்றும் தாவர செயலியல்", "file": "12.mp4", "dur": 165.9, "questions": [{"num": 1, "q": "காஸ்பேரியன் பட்டைகள் வேரின் எந்தப் பகுதியில் காணப்படுகின்றன?", "ans": "அகத்தோல்", "d": "தண்டு"}, {"num": 2, "q": "உள்நோக்கிய சைலம் என்பது எதன் சிறப்புப் பண்பாகும்?", "ans": "தண்டு", "d": "ஒன்றிணைந்தவை"}, {"num": 3, "q": "சைலமும் புளோயமும் ஒரே ஆரத்தில் அருகருகே அமைந்து காணப்படுவது?", "ans": "ஒன்றிணைந்தவை", "d": "தண்டு"}, {"num": 4, "q": "காற்றில்லா சுவாசத்தின் மூலம் உருவாவது என்ன?", "ans": "எத்தில் ஆல்கஹால்", "d": "ஒன்றிணைந்தவை"}, {"num": 5, "q": "கிரப் சுழற்சி எங்கு நடைபெறுகிறது?", "ans": "மைட்டோகாண்ட்ரியாவின் உட்பகுதி (ஸ்ட்ரோமா)", "d": "எத்தில் ஆல்கஹால்"}, {"num": 6, "q": "ஒளிச்சேர்க்கையின் போது எந்த நிலையில் ஆக்ஸிஜன் உற்பத்தியாகிறது?", "ans": "நீர் மூலக்கூறுகள் பிளக்கப்படும் போது", "d": "ஒன்றிணைந்தவை"}], "checkpoints": [{"id": 0, "time": 72.99, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 132.13, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 164.7, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 3, 5], "isFinal": true}]}, {"id": "13", "num": 13, "subj": "உயிரியல்", "title": "பாடம் 13: உயிரினங்களின் அமைப்பு நிலைகள்", "file": "13.mp4", "dur": 187.48, "questions": [{"num": 1, "q": "அட்டையின் இடப்பெயர்ச்சி எதன் மூலம் நடைபெறுகிறது?", "ans": "தசைகளின் சுருக்கம் மற்றும் நீள்தல்", "d": "மெட்டாமியர்கள் (சோமைட்டுகள்)"}, {"num": 2, "q": "அட்டையின் உடற்கண்டங்கள் எவ்வாறு அழைக்கப்படுகின்றன?", "ans": "மெட்டாமியர்கள் (சோமைட்டுகள்)", "d": "வெப்ப இரத்த விலங்குகள்"}, {"num": 3, "q": "அட்டையின் தொண்டைப்புற நரம்புத்திரள் எந்த உறுப்பு மண்டலத்தின் ஒரு பகுதி?", "ans": "நரம்பு மண்டலம்", "d": "வெப்ப இரத்த விலங்குகள்"}, {"num": 4, "q": "அட்டையின் மூளை எதற்கு மேலே உள்ளது?", "ans": "தொண்டை", "d": "விவிபேரஸ்"}, {"num": 5, "q": "அட்டையின் உடலில் உள்ள கண்டங்களின் எண்ணிக்கை என்ன?", "ans": "33", "d": "விவிபேரஸ்"}, {"num": 6, "q": "பாலூட்டிகள் எவ்வகை விலங்குகள்?", "ans": "வெப்ப இரத்த விலங்குகள்", "d": "தசைகளின் சுருக்கம் மற்றும் நீள்தல்"}, {"num": 7, "q": "இளம் உயிரிகளைப் பிரசவிக்கும் விலங்குகள் எவை?", "ans": "விவிபேரஸ்", "d": "தொண்டை"}], "checkpoints": [{"id": 0, "time": 58.16, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 1, "time": 91.94, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–4", "qIdx": [2, 3], "isFinal": false}, {"id": 2, "time": 142.18, "label": "நினைவுச் சோதனை 3", "sub": "வினா 5–7", "qIdx": [4, 5, 6], "isFinal": false}, {"id": 3, "time": 186.28, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 3, 6], "isFinal": true}]}, {"id": "14", "num": 14, "subj": "உயிரியல்", "title": "பாடம் 14: தாவரங்களின் கடத்துதல் மற்றும் விலங்குகளின் சுற்றோட்டம்", "file": "14.mp4", "dur": 416.52, "questions": [{"num": 1, "q": "ஆற்றல் சார்ந்த கடத்துதலில் (செயல்மிகு கடத்துதல்) என்ன நடைபெறுகிறது?", "ans": "செறிவு குறைவு → அதிகம், ஆற்றல் செலவு, மேல்நோக்கிக் கடத்துதல் (ஈ: இவை அனைத்தும்)", "d": "எண்டோகார்டியம், எபிகார்டியம், மையோகார்டியம் (ஈ: மேற்கூறியவை அனைத்தும்)"}, {"num": 2, "q": "வேரின் மூலம் உறிஞ்சப்பட்ட நீரானது தாவரத்தின் மேற்பகுதிக்கு எதன் மூலம் கடத்தப்படுகிறது?", "ans": "சைலம்", "d": "SA-கணு"}, {"num": 3, "q": "நீராவிப்போக்கின் பொழுது வெளியேற்றப்படுவது?", "ans": "நீர்", "d": "'O' வகை"}, {"num": 4, "q": "வேர்த் தூவிகளானது ஒரு ______?", "ans": "புறத்தோலின் நீட்சி & ஒரு செல் அமைப்பு (ஈ: ஆ மற்றும் இ)", "d": "இரத்தம் = பிளாஸ்மா + RBC + WBC + இரத்தத் தட்டுகள்"}, {"num": 5, "q": "கீழ்க்கண்ட எந்த நிகழ்ச்சிக்கு ஆற்றல் தேவை?", "ans": "செயல் மிகு கடத்துதல் (ஆற்றல் சார் கடத்துதல்)", "d": "இரத்தம் = பிளாஸ்மா + RBC + WBC + இரத்தத் தட்டுகள்"}, {"num": 6, "q": "மனித இதயத்தின் சுவர் எதனால் ஆனது?", "ans": "எண்டோகார்டியம், எபிகார்டியம், மையோகார்டியம் (ஈ: மேற்கூறியவை அனைத்தும்)", "d": "இரத்தம் = பிளாஸ்மா + RBC + WBC + இரத்தத் தட்டுகள்"}, {"num": 7, "q": "இரத்த ஓட்டத்தின் சரியான வரிசை எது?", "ans": "ஏட்ரியம் → வெண்ட்ரிக்கிள் → தமனி → சிரை", "d": "செயல் மிகு கடத்துதல் (ஆற்றல் சார் கடத்துதல்)"}, {"num": 8, "q": "விபத்து காரணமாக 'O' இரத்த வகை கொண்டவருக்கு எந்த இரத்த வகை செலுத்தப்படும்?", "ans": "'O' வகை", "d": "சைலம்"}, {"num": 9, "q": "இதயத்தின் இதயம் என அழைக்கப்படுவது?", "ans": "SA-கணு", "d": "நீர்"}, {"num": 10, "q": "இரத்தத்தின் இயைபு தொடர்பாக சரியானது எது?", "ans": "இரத்தம் = பிளாஸ்மா + RBC + WBC + இரத்தத் தட்டுகள்", "d": "புறத்தோலின் நீட்சி & ஒரு செல் அமைப்பு (ஈ: ஆ மற்றும் இ)"}], "checkpoints": [{"id": 0, "time": 110.58, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 216.0, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 338.59, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–10", "qIdx": [6, 7, 8, 9], "isFinal": false}, {"id": 3, "time": 415.32, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 9], "isFinal": true}]}, {"id": "15", "num": 15, "subj": "உயிரியல்", "title": "பாடம் 15: நரம்பு மண்டலம்", "file": "15.mp4", "dur": 428.08, "questions": [{"num": 1, "q": "இருமுனை நியூரான்கள் காணப்படும் இடம்?", "ans": "கண் விழித்திரை", "d": "டியூரா மேட்டர்"}, {"num": 2, "q": "பார்த்தல், கேட்டல், நினைவுத்திறன், பேசுதல், அறிவுக்கூர்மை, சிந்தித்தல்?", "ans": "மூளை", "d": "முகுளம்"}, {"num": 3, "q": "அனிச்சைச் செயலின் போது அனிச்சை வில்லை உருவாக்குபவை?", "ans": "உணர்வேற்பி, தண்டுவடம், தசைகள்", "d": "கண் விழித்திரை"}, {"num": 4, "q": "டென்ட்ரான்கள் செல் உடலத்தை _____, ஆக்சான்கள் செல் உடலத்திலிருந்து _____?", "ans": "நோக்கி / வெளியே", "d": "கண் விழித்திரை"}, {"num": 5, "q": "மூளை உறைகளுள் வெளிப்புறமாக காணப்படும் உறை?", "ans": "டியூரா மேட்டர்", "d": "கார்பஸ் கலோசம்"}, {"num": 6, "q": "_____ இணை மூளை நரம்புகளும் _____ இணை தண்டுவட நரம்புகளும்?", "ans": "12, 31", "d": "ஆக்சான்கள்"}, {"num": 7, "q": "மைய நரம்பு மண்டலத்திலிருந்து தசை நார்களுக்குத் தூண்டல்களைக் கடத்தும் நியூரான்கள்?", "ans": "வெளிச்செல் நரம்பு செல்கள்", "d": "உணர்வேற்பி, தண்டுவடம், தசைகள்"}, {"num": 8, "q": "மூளையின் இரு புற பக்கவாட்டு கதுப்புகளையும் இணைக்கும் நரம்புப்பகுதி?", "ans": "கார்பஸ் கலோசம்", "d": "டியூரா மேட்டர்"}, {"num": 9, "q": "ரேன்வீர் கணுக்கள் காணப்படும் இடம்?", "ans": "ஆக்சான்கள்", "d": "முகுளம்"}, {"num": 10, "q": "வாந்தியெடுத்தலைக் கட்டுப்படுத்தும் மையம்?", "ans": "முகுளம்", "d": "12, 31"}, {"num": 11, "q": "நரம்புச் செல்களில் காணப்படாதது?", "ans": "சார்கோலெம்மா", "d": "டியூரா மேட்டர்"}, {"num": 12, "q": "உடல் வெப்பநிலை, நீர்ச்சமநிலை, பசி கட்டுப்பாடு இழந்தால் பாதிப்படைந்த பகுதி?", "ans": "ஹைபோதலாமஸ்", "d": "முகுளம்"}], "checkpoints": [{"id": 0, "time": 93.23, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 198.36, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 274.08, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–9", "qIdx": [6, 7, 8], "isFinal": false}, {"id": 3, "time": 344.03, "label": "நினைவுச் சோதனை 4", "sub": "வினா 10–12", "qIdx": [9, 10, 11], "isFinal": false}, {"id": 4, "time": 426.88, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 6, 11], "isFinal": true}]}, {"id": "16", "num": 16, "subj": "உயிரியல்", "title": "பாடம் 16: தாவர மற்றும் விலங்கு ஹார்மோன்கள்", "file": "16.mp4", "dur": 291.66, "questions": [{"num": 1, "q": "ஜிப்ரல்லின்களின் முக்கிய விளைவு?", "ans": "குட்டைத் தாவரங்களை நீட்சி அடையச் செய்வது", "d": "பிட்யூட்டரியின் முன் கதுப்பு"}, {"num": 2, "q": "நுனி ஆதிக்கத்தின் மீது நேர் விளைவை உருவாக்கும் ஹார்மோன்?", "ans": "ஆக்சின்", "d": "கணையம்"}, {"num": 3, "q": "எந்த ஹார்மோன் இயற்கையாக தாவரங்களில் காணப்படவில்லை?", "ans": "2, 4-D", "d": "F.W. வெண்ட்"}, {"num": 4, "q": "அவினா முளைக்குருத்து உறை ஆய்வு மேற்கொண்டவர்?", "ans": "F.W. வெண்ட்", "d": "ஜிப்ரல்லின்கள்"}, {"num": 5, "q": "கரும்பில் சர்க்கரையின் அளவை அதிகரிக்க தெளிக்கப்படுவது?", "ans": "ஜிப்ரல்லின்கள்", "d": "உமிழ்நீர் சுரப்பி"}, {"num": 6, "q": "LH ஐ சுரப்பது?", "ans": "பிட்யூட்டரியின் முன் கதுப்பு", "d": "குட்டைத் தாவரங்களை நீட்சி அடையச் செய்வது"}, {"num": 7, "q": "நாளமுள்ளச் சுரப்பியை அடையாளம் காணவும்.", "ans": "உமிழ்நீர் சுரப்பி", "d": "பிட்யூட்டரி சுரப்பி"}, {"num": 8, "q": "நாளமுள்ளதாகவும் நாளமில்லா சுரப்பியாகவும் செயல்படுவது?", "ans": "கணையம்", "d": "ஆக்சின்"}, {"num": 9, "q": "தலைமைச் சுரப்பி எனக் கருதப்படுவது?", "ans": "பிட்யூட்டரி சுரப்பி", "d": "F.W. வெண்ட்"}], "checkpoints": [{"id": 0, "time": 93.87, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 162.93, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 226.16, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–9", "qIdx": [6, 7, 8], "isFinal": false}, {"id": 3, "time": 290.46, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 4, 8], "isFinal": true}]}, {"id": "17", "num": 17, "subj": "உயிரியல்", "title": "பாடம் 17: தாவரங்கள் மற்றும் விலங்குகளில் இனப்பெருக்கம்", "file": "17.mp4", "dur": 358.42, "questions": [{"num": 1, "q": "இலைகள் மூலம் இனப்பெருக்கம் செய்யும் தாவரம்?", "ans": "பிரையோஃபில்லம்", "d": "உற்பத்தி செல்"}, {"num": 2, "q": "மொட்டுவிடுதல் மூலம் இனப்பெருக்கம் செய்யும் உயிரினம்?", "ans": "ஈஸ்ட்", "d": "எபிடிடைமிஸ்"}, {"num": 3, "q": "சின்கேமியின் விளைவால் உருவாவது?", "ans": "சைகோட் (கருமுட்டை)", "d": "உற்பத்தி செல்"}, {"num": 4, "q": "மலரின் இன்றியமையாத பாகங்கள்?", "ans": "மகரந்தத்தாள் வட்டம், சூலக வட்டம்", "d": "பெரிய இறகு போன்ற சூல்முடி"}, {"num": 5, "q": "காற்றின் மூலம் மகரந்தச்சேர்க்கை நடைபெறும் மலர்களின் பண்பு?", "ans": "பெரிய இறகு போன்ற சூல்முடி", "d": "சைகோட் (கருமுட்டை)"}, {"num": 6, "q": "மூடிய விதையுடைய தாவரங்களில் ஆண் கேமீட் உருவாகும் செல்?", "ans": "உற்பத்தி செல்", "d": "செர்டோலி செல்கள்"}, {"num": 7, "q": "இனச்செல் (கேமீட்டுகள்) பற்றிய சரியான கூற்று?", "ans": "இவை பால் உறுப்புகளிலிருந்து உருவாகின்றன", "d": "மகரந்தத்தாள் வட்டம், சூலக வட்டம்"}, {"num": 8, "q": "விந்துவை சேமிக்கும் அடர்த்தியான சுருண்ட தனித்த நாளம்?", "ans": "எபிடிடைமிஸ்", "d": "உற்பத்தி செல்"}, {"num": 9, "q": "விந்து உருவாக்கத்திற்கு ஊட்டமளிக்கும் பெரிய நீட்சியடைந்த செல்கள்?", "ans": "செர்டோலி செல்கள்", "d": "உற்பத்தி செல்"}, {"num": 10, "q": "ஈஸ்ட்ரோஜனை உற்பத்தி செய்வது?", "ans": "கிராஃபியன் பாலிக்கிள்கள்", "d": "பெரிய இறகு போன்ற சூல்முடி"}, {"num": 11, "q": "கீழ்க்கண்டவற்றுள் எது IUCD?", "ans": "காப்பர்-டி", "d": "உற்பத்தி செல்"}], "checkpoints": [{"id": 0, "time": 86.66, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 166.69, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 244.96, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–9", "qIdx": [6, 7, 8], "isFinal": false}, {"id": 3, "time": 287.31, "label": "நினைவுச் சோதனை 4", "sub": "வினா 10–11", "qIdx": [9, 10], "isFinal": false}, {"id": 4, "time": 357.22, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 10], "isFinal": true}]}, {"id": "18", "num": 18, "subj": "உயிரியல்", "title": "பாடம் 18: மரபியல்", "file": "18.mp4", "dur": 299.38, "questions": [{"num": 1, "q": "மெண்டலின் கருத்துப்படி அல்லீல்கள் பெற்றிருக்கும் பண்பு?", "ans": "பண்புகளை நிர்ணயிப்பது", "d": "சார்பின்றி ஒதுங்குதல்"}, {"num": 2, "q": "எந்நிகழ்ச்சியின் காரணமாக 9:3:3:1 உருவாகிறது?", "ans": "சார்பின்றி ஒதுங்குதல்", "d": "மெட்டா சென்ட்ரிக்"}, {"num": 3, "q": "ஸ்பின்டில் நார்கள் குரோமோசோமுடன் இணையும் பகுதி?", "ans": "சென்ட்ரோமியர்", "d": "மெட்டா சென்ட்ரிக்"}, {"num": 4, "q": "சென்ட்ரோமியர் மையத்தில் காணப்படுவது?", "ans": "மெட்டா சென்ட்ரிக்", "d": "சர்க்கரை பாஸ்பேட்"}, {"num": 5, "q": "டி.என்.ஏ வின் முதுகெலும்பாக உள்ளது?", "ans": "சர்க்கரை பாஸ்பேட்", "d": "டி.என்.ஏ. லிகேஸ்"}, {"num": 6, "q": "ஒகசாகி துண்டுகளை ஒன்றாக இணைப்பது?", "ans": "டி.என்.ஏ. லிகேஸ்", "d": "அன்யூ பிளாய்டி"}, {"num": 7, "q": "மனிதனில் காணப்படும் குரோமோசோம்களின் எண்ணிக்கை?", "ans": "22 ஜோடி ஆட்டோசோம்கள் + 1 ஜோடி அல்லோசோம்கள்", "d": "பண்புகளை நிர்ணயிப்பது"}, {"num": 8, "q": "பன்மய நிலையில் ஒன்று அல்லது அதற்கு மேற்பட்ட குரோமோசோம்களை இழத்தல்?", "ans": "அன்யூ பிளாய்டி", "d": "டி.என்.ஏ. லிகேஸ்"}], "checkpoints": [{"id": 0, "time": 89.78, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 159.14, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 222.79, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–8", "qIdx": [6, 7], "isFinal": false}, {"id": 3, "time": 298.18, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 4, 7], "isFinal": true}]}, {"id": "19", "num": 19, "subj": "உயிரியல்", "title": "பாடம் 19: உயிரின் தோற்றமும் பரிணாமமும்", "file": "19.mp4", "dur": 209.09, "questions": [{"num": 1, "q": "உயிர்வழித் தோற்ற விதியின் கூற்றுப்படி எது சரி?", "ans": "தனி உயிரி வரலாறு தொகுதி வரலாற்றை மீண்டும் கொண்டுள்ளது", "d": "ஜீன் பாப்டிஸ்ட் லாமார்க்"}, {"num": 2, "q": "“பயன்பாடு மற்றும் பயன்படுத்தாமை” கோட்பாட்டை முன்மொழிந்தவர்?", "ans": "ஜீன் பாப்டிஸ்ட் லாமார்க்", "d": "ரேடியோ கார்பன் முறை"}, {"num": 3, "q": "எது தொல்பொருள் வல்லுநர்களின் ஆய்விற்குப் பயன்படுகிறது?", "ans": "தொல் உயிரியல் சான்றுகள்", "d": "J.W. கார்ஸ் பெர்கர்"}, {"num": 4, "q": "தொல் உயிர்ப் படிவங்களின் காலத்தை அறிய உதவும் சிறந்த முறை?", "ans": "ரேடியோ கார்பன் முறை", "d": "J.W. கார்ஸ் பெர்கர்"}, {"num": 5, "q": "வட்டார இன தாவரவியல் சொல்லை அறிமுகப்படுத்தியவர்?", "ans": "J.W. கார்ஸ் பெர்கர்", "d": "தொல் உயிரியல் சான்றுகள்"}], "checkpoints": [{"id": 0, "time": 78.9, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 1, "time": 156.2, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 2, "time": 207.89, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 1, 2, 3, 4], "isFinal": true}]}, {"id": "20", "num": 20, "subj": "உயிரியல்", "title": "பாடம் 20: இனக்கலப்பு மற்றும் உயிரித்தொழில்நுட்பவியல்", "file": "20.mp4", "dur": 434.25, "questions": [{"num": 1, "q": "ஓர் அனுபவமற்ற விவசாயி பயிர் மேம்பாட்டிற்குப் பின்பற்றும் முறை?", "ans": "கூட்டுத் தேர்வு முறை", "d": "n = 21 மற்றும் x = 7"}, {"num": 2, "q": "பூசா கோமல் என்பது எதன் நோய் எதிர்ப்புத் திறன் பெற்ற ரகம்?", "ans": "தட்டைப்பயிறு", "d": "கூட்டுத் தேர்வு முறை"}, {"num": 3, "q": "துரு நோய்க்கு எதிர்ப்புத் தன்மை பெற்ற ஹிம்கிரி என்பது எதன் ரகம்?", "ans": "கோதுமை", "d": "கூட்டுத் தேர்வு முறை"}, {"num": 4, "q": "50வது பிறந்த நாளைக் கொண்டாடிய அதிசய அரிசி?", "ans": "IR 8", "d": "கோதுமை"}, {"num": 5, "q": "உயிர்த்தொழில் நுட்பத்தால் உருவாக்கப்பட்ட எப்பொருள் பயன்படுகிறது?", "ans": "உயிரின நொதி & வாழும் உயிரினங்கள் (ஈ: அ மற்றும் ஆ)", "d": "அயல் ஜீன் & மரபுப் பண்பு மாற்றம் செய்யப்பட்டவை (ஈ: அ மற்றும் ஆ)"}, {"num": 6, "q": "DNA வை வெட்டப் பயன்படும் நொதி?", "ans": "ரெஸ்ட்ரிக்ஸன் எண்டோநியூக்ளியேஸ்", "d": "n = 21 மற்றும் x = 7"}, {"num": 7, "q": "rDNA என்பது ______?", "ans": "ஊர்தி DNA + விரும்பத்தக்க DNA-வின் சேர்க்கை", "d": "உயிரின நொதி & வாழும் உயிரினங்கள் (ஈ: அ மற்றும் ஆ)"}, {"num": 8, "q": "DNA விரல்ரேகை தொழில்நுட்பம் எவ்வரிசையை அடிப்படையாகக் கொண்டது?", "ans": "மீண்டும் மீண்டும் வரும் தொடர்", "d": "கூட்டுத் தேர்வு முறை"}, {"num": 9, "q": "மாற்றம் செய்யப்பட்ட உள்ளார்ந்த அல்லது அயல் ஜீனைப் பெற்ற உயிரினங்கள்?", "ans": "அயல் ஜீன் & மரபுப் பண்பு மாற்றம் செய்யப்பட்டவை (ஈ: அ மற்றும் ஆ)", "d": "ரெஸ்ட்ரிக்ஸன் எண்டோநியூக்ளியேஸ்"}, {"num": 10, "q": "ஹெக்சாபிளாய்டி கோதுமையில் (2n=6x=42), n மற்றும் x மதிப்புகள்?", "ans": "n = 21 மற்றும் x = 7", "d": "கூட்டுத் தேர்வு முறை"}], "checkpoints": [{"id": 0, "time": 95.37, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 201.88, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 348.25, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–10", "qIdx": [6, 7, 8, 9], "isFinal": false}, {"id": 3, "time": 433.05, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 9], "isFinal": true}]}, {"id": "21", "num": 21, "subj": "உயிரியல்", "title": "பாடம் 21: உடல் நலம் மற்றும் நோய்கள்", "file": "21.mp4", "dur": 338.99, "questions": [{"num": 1, "q": "புகையிலைப் பழக்கம் அட்ரினலின் சுரப்பைத் தூண்டக் காரணமான காரணி?", "ans": "நிக்கோட்டின்", "d": "கார்சினோமா"}, {"num": 2, "q": "உலக புகையிலை எதிர்ப்பு தினம் எப்போது?", "ans": "மே 31", "d": "கார்சினோமா"}, {"num": 3, "q": "புற்றுநோய் செல்கள் கதிர்வீச்சினால் சுலபமாக அழிக்கப்படக் காரணம்?", "ans": "துரித செல்பிரிதல் தன்மை கொண்டவை", "d": "டயாபடீஸ் மெல்லிடஸ்"}, {"num": 4, "q": "நிணநீர் முடிச்சுகள் & மண்ணீரலைத் தாக்கும் புற்றுநோய் வகை?", "ans": "லிம்போமா", "d": "கார்சினோமா"}, {"num": 5, "q": "அளவுக்கு மிஞ்சிய மதுப்பழக்கத்தினால் உருவாவது?", "ans": "கல்லீரல் சிதைவு", "d": "டயாபடீஸ் மெல்லிடஸ்"}, {"num": 6, "q": "இதயக்குழல் இதயநோய் ஏற்படக் காரணம்?", "ans": "இதயத் தசைகளுக்கு போதிய இரத்தம் செல்லாமை", "d": "டயாபடீஸ் மெல்லிடஸ்"}, {"num": 7, "q": "எபிதீலியல் செல்லில் புற்றுநோய் உருவாவதற்குப் பெயர்?", "ans": "கார்சினோமா", "d": "நிக்கோட்டின்"}, {"num": 8, "q": "மெட்டாஸ்டாசிஸ் எதனுடன் தொடர்புடையது?", "ans": "வீரியமிக்க கட்டி (மாலிக்னன்ட்)", "d": "இதயத் தசைகளுக்கு போதிய இரத்தம் செல்லாமை"}, {"num": 9, "q": "பாலிபேஜியா என்ற நிலை எதில் காணப்படுகிறது?", "ans": "டயாபடீஸ் மெல்லிடஸ்", "d": "நிக்கோட்டின்"}, {"num": 10, "q": "மது அருந்தியவுடன் உடலில் முதலில் பாதிக்கப்படும் பகுதி?", "ans": "மைய நரம்பு மண்டலம்", "d": "டயாபடீஸ் மெல்லிடஸ்"}], "checkpoints": [{"id": 0, "time": 91.57, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 166.54, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 264.56, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–10", "qIdx": [6, 7, 8, 9], "isFinal": false}, {"id": 3, "time": 337.79, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 5, 9], "isFinal": true}]}, {"id": "22", "num": 22, "subj": "உயிரியல்", "title": "பாடம் 22: சுற்றுச்சூழல் மேலாண்மை", "file": "22.mp4", "dur": 502.57, "questions": [{"num": 1, "q": "எது/எவை புதைபடிவ எரிபொருட்கள்? (i) தார் (ii) கரி (iii) பெட்ரோலியம்", "ans": "கரி மற்றும் பெட்ரோலியம் (இ: (ii) மற்றும் (iii))", "d": "காற்றாலையின் இறக்கைகள் மின்மோட்டார் மூலம் இயக்கப்படுகின்றன"}, {"num": 2, "q": "கழிவுகளை மேலாண்மை செய்ய எவற்றினைப் பயன்படுத்துவீர்?", "ans": "குறைத்தல், மறு பயன்பாடு, மறு சுழற்சி (ஈ: மேலே உள்ளவை அனைத்தும்)", "d": "CO, SO<sub>2</sub> மற்றும் NO<sub>x</sub> (ஈ: (i), (ii) மற்றும் (iii))"}, {"num": 3, "q": "வாகனப் புகையில் உள்ள வாயுக்கள்? (i) CO (ii) SO<sub>2</sub> (iii) NO<sub>x</sub>", "ans": "CO, SO<sub>2</sub> மற்றும் NO<sub>x</sub> (ஈ: (i), (ii) மற்றும் (iii))", "d": "காற்றாலையின் இறக்கைகள் மின்மோட்டார் மூலம் இயக்கப்படுகின்றன"}, {"num": 4, "q": "மண்ணரிப்பைத் தடுக்கப் பயன்படுவது?", "ans": "காடுகள் / மரம் வளர்ப்பு", "d": "அதிகமான மழைப்பொழிவு உள்ள இடம்"}, {"num": 5, "q": "புதுப்பிக்கத்தக்க ஆற்றல் மூலம் எது?", "ans": "மரங்கள்", "d": "நீர் ஆற்றல்"}, {"num": 6, "q": "மண்ணரிப்பு அதிகமாகக் காணப்படும் இடம்?", "ans": "அதிகமான மழைப்பொழிவு உள்ள இடம்", "d": "பூமி வெப்பமாதல்"}, {"num": 7, "q": "கீழுள்ளவற்றுள் தீர்ந்து போகாத வளம்?", "ans": "காற்றாற்றல்", "d": "நீர் ஆற்றல்"}, {"num": 8, "q": "கிராமங்களில் கிடைக்கும் பொதுவான ஆற்றல் மூலம்?", "ans": "மரக்கட்டைகள் & விலங்குகளின் கழிவு", "d": "காடுகள் / மரம் வளர்ப்பு"}, {"num": 9, "q": "பசுமை இல்ல விளைவு எனக் குறிப்பிடப்படுவது?", "ans": "பூமி வெப்பமாதல்", "d": "காடுகள் / மரம் வளர்ப்பு"}, {"num": 10, "q": "மிக மலிவான தீர்ந்து போகாத வர்த்தக ஆற்றல் மூலம்?", "ans": "நீர் ஆற்றல்", "d": "காற்றாற்றல்"}, {"num": 11, "q": "புவி வெப்பமாதலால் ஏற்படக்கூடிய விளைவு?", "ans": "கடல் மட்டம் உயர்வு, பனி உருகுதல், தீவு மூழ்குதல் (ஈ: மேலே கூறிய அனைத்தும்)", "d": "குறைத்தல், மறு பயன்பாடு, மறு சுழற்சி (ஈ: மேலே உள்ளவை அனைத்தும்)"}, {"num": 12, "q": "காற்றாற்றல் குறித்த தவறான கூற்று எது?", "ans": "காற்றாலையின் இறக்கைகள் மின்மோட்டார் மூலம் இயக்கப்படுகின்றன", "d": "CO, SO<sub>2</sub> மற்றும் NO<sub>x</sub> (ஈ: (i), (ii) மற்றும் (iii))"}], "checkpoints": [{"id": 0, "time": 152.92, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–3", "qIdx": [0, 1, 2], "isFinal": false}, {"id": 1, "time": 227.43, "label": "நினைவுச் சோதனை 2", "sub": "வினா 4–6", "qIdx": [3, 4, 5], "isFinal": false}, {"id": 2, "time": 299.79, "label": "நினைவுச் சோதனை 3", "sub": "வினா 7–9", "qIdx": [6, 7, 8], "isFinal": false}, {"id": 3, "time": 403.6, "label": "நினைவுச் சோதனை 4", "sub": "வினா 10–12", "qIdx": [9, 10, 11], "isFinal": false}, {"id": 4, "time": 501.37, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 6, 11], "isFinal": true}]}, {"id": "23", "num": 23, "subj": "காட்சித் தொடர்பு", "title": "பாடம் 23: காட்சித் தொடர்பு", "file": "23.mp4", "dur": 173.01, "questions": [{"num": 1, "q": "அசைவூட்டும் காணொளிகளை உருவாக்கப் பயன்படும் மென்பொருள்?", "ans": "Scratch", "d": "Block menu"}, {"num": 2, "q": "பல கோப்புகள் சேமிக்கப்படும் இடம்?", "ans": "கோப்புத் தொகுப்பு", "d": "Script area"}, {"num": 3, "q": "நிரல் (script) உருவாக்கப் பயன்படுவது?", "ans": "Script area", "d": "Scratch"}, {"num": 4, "q": "நிரலாக்கத்தைத் தொகுக்கப் பயன்படுவது?", "ans": "Script editor", "d": "Script area"}, {"num": 5, "q": "பிளாக்குகளை (Block) உருவாக்கப் பயன்படுவது?", "ans": "Block menu", "d": "Scratch"}], "checkpoints": [{"id": 0, "time": 56.91, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 1, "time": 121.13, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 2, "time": 171.81, "label": "இறுதி நினைவுச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 1, 2, 3, 4], "isFinal": true}]}];
     const FB_AUDIO = {"ok1": "data:audio/mpeg;base64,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", "ok2": "data:audio/mpeg;base64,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9eTVB9zdHU0x2Eg1VZlCR/geBAGY2EJe3i1X1PY8AcGhzH7Gz/Vd/joJlQgGf+IEf//esP//+XfyakyJ2uT3qmBogojv//NExAsUkWbYAY9gAAfDEqmpkKagYNaUnf+2TTJYplklrWwhGRu5AJhWEc/PnhDN17Lihi94yYDE1Vv3OifDE6zaNVTplIhUv/ykXOod6vHN//6qKmABHGQALbMBWpcs//NExAsSaTrmX8wYAFz8RwqEx4B5VdbGt+2da+W6pka/C16UQMigGh4rCkFLQ9u9LXqQ8GTar9548zYRJI2IF0MKIXLG+zVOEU7A7QA7aw3QJo6cE87EpMLGQHE563u9//NExBQRSSrRp0woADO7Rq7NGmS5ilQ10To5QKJBMwspaOpeZ76lQSOo4O////WpQSHubWp6yywgBhg+07SqRYAEuw2AdIBdsCMTAAQ4AFmyJqnVYPMDICxDBMGEs7Qh//NExCEaynq+X49QAPLWgpCEjOHxFxYJDxoUHw+IfRhbE8nNIgkhdE2YaxJckMIJx04Vvxu/x6ab6Hf/qSf1O/6nkinsfI5x9TjuqmkKUvou8fnnPwqKVROwJE2tJg1I//NExAgRcU6Zvc0oApuZzETUIcdo8SVosij/7JQtNEfmMrCQFApXc3/ejGc0wpK3xo0CtAMGjiP2qZ0yijqAEKlX18WGHokCiZalCoIOTezBUbF0dh88MMGmUS6tFf/1//NExBUSgVp1nGgQ5PzckDRYkR1mFn52riXW7D8QxQkCaHsSXDaz0a5Q6I3be+vxYwPCoCU8C5oBMUBgNAhpw8+RF9HXFgNhGxpshEx+g0C8iNeY25MnlVWUUAjCnTpd//NExB4RUR5UEkhEdBNrM6QQZBKCwaOgV4Wcde7U2duDLDP0LBW6oGZUwVLD2CYRNLAVetVQqlcKBIPitZBHEfqP7+T5ogLM1I65tptYuYZaLxc+ACIwGRA16lC4rBIJ//NExCsQQLpICmDEcIxCHC7KU7KPez9jUfTNMS+7TkfQfUt4EY4KDGR6rjqZsdUvlFy6lWOGDIHFjjB6A+9jyCGLAKw4sgJxrz4HWVVLhMwHS79E/On3B3/c+vo1Pf1u//NExD0RCGpIDEvGCEv3rTsMZsYqBmRKlYyEIKmxLNAIPDgqdj4Skd+SlZ7RCZ2dyzyVkq4llac7WW8kV0MLVjEfLOj539bv++oAJEmNSPsAYswbhUUEj6hXi/W2/4sz//NExEsNEC5EFGDGIFijb/i/8WF//1M//9TOKUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExGkJOBHRvDBGAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV", "retry": "data:audio/mpeg;base64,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", "done": "data:audio/mpeg;base64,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gWJP2FreWUq1+q+hJTqSWCsBUQjsUFFKvzLquxywsad////+42IBQgOYad7ZepQFFqy9oClkWpCYhywhn4xBkt9MRzl8COFBfXqhkXdSYALC//NExG0SYSLeTHlQyArbIBB6rb9DeNQ2QBDhhswFFew8v//OJPBAHXf////qCJUXZs06UYy3ZV3aK4SRrphQgW91B0DVvFmAPxNKao/nuwUY8VZgChr3wIh2/UHj6t0A//NExHYSeY7nGmrKkA3mL5BPob7/+3qGf0////9F////L6i+DuSrZWypgDXuruUawiigslAtcCuL+ZTjXGpTx9m6TRUMDAwBUscsNgPwMF+/fv1ePJzowGgyHXedgciY//NExH8SMqrydmrFBhy9CJLoC4XHZ4+ErdCX3+d9vduhVv/////f//5n0O6MNjnnliRzYSb/RX4gv1DFADpiAVwBjP444AAkH5gc078csJmoqsFvQXPu93UauSrLL/8o//NExIkZIr7SdIvOXcFnKhpTGMYz8rG1YSflKaUqgKONzfM//r8paqJCxf////9Tf//KxvMaZzB57sIuiWoGkZ7DRFUAJOFR/nuUCgUMIB8DAvIJArGJGYNCMQCqoELo//NExHcWkrKpt1koAOYNSgNWYo0TKllcUDkKKHm7pqWta1miA9CURKH3VxjjBgUQLQPCuv2TxoCeBcBPA5ATj//EqBWA3AbY4xgwkH//5BHOFULo5xtEbJcT////90C+//NExG8hwyKqPZpoA26iXSNCmTByDL/////1R6EozrNyUZM0D2AwJBpdJUqRm83SaSAIgNSxVT2k6vRuV+hc+UOTPrflF/zp4jrpvH4UGUpDTeKgmWvGukBAWfsPuhRI//NExDshIpLmX5hYAtyWg0NCZCzz6z9SmD5D6QSaXxL7ZcdUX66ixQ6D69PhsTbP/zpMeh/7uZWY1maHDv///3//XzyVj4xdQ2pcRBUXwIr44KG4UME10t/uZqM7vrMK//NExAkU6aMqf89QAlr1bUJB/Rvup1I238jK/WsNSQZf+UBwlbIAaTmNPFQl8YCyS+TPi4gfoTm8jGT9X+d1c3nj9tQWwEkdXIG//2bPnc7nS4Efb9m/SsqvoiHeaxgv//NExAgUSYcCdMLLBlLLN6RcGjSWk+YWaLJ3O9bpB+Mj7Qts+X2+vAovRZc0PA1dcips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"};
     const SUBJS = ["அனைத்தும்", "அறிமுகம்", "இயற்பியல்", "வேதியியல்", "உயிரியல்", "காட்சித் தொடர்பு"];
+    const TOTAL_MAIN = 23;
+    const QUIZ_KEY = "sci10_quiz_on";
+    const DONE_KEY = "sci10_done_v1";
 
     const player = document.getElementById("player");
-    const drawer = document.getElementById("drawer");
-    const backdrop = document.getElementById("backdrop");
-    const tabsEl = document.getElementById("tabs");
-    const plistEl = document.getElementById("plist");
-    const listCount = document.getElementById("listCount");
-    const quizToggleBtn = document.getElementById("quizToggleBtn");
+    const cpRail = document.getElementById("cpRail");
     const quizOverlay = document.getElementById("quizOverlay");
     const qgBadge = document.getElementById("qgBadge");
     const qgStep = document.getElementById("qgStep");
     const qgContent = document.getElementById("qgContent");
     const qgFb = document.getElementById("qgFb");
     const qgFoot = document.getElementById("qgFoot");
-    const cpRail = document.getElementById("cpRail");
+    const quizToggleBtn = document.getElementById("quizToggleBtn");
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("backdrop");
+    const tabsEl = document.getElementById("tabs");
+    const plistEl = document.getElementById("plist");
+    const listCount = document.getElementById("listCount");
 
     let currentIdx = 0;
-    let activeSubj = "அனைத்தும்";
+    let activeTab = "அனைத்தும்";
     let quizEnabled = true;
-    let doneMap = {};
-    let triggeredCps = new Set();
+    let doneVideos = new Set();
     let doneCps = new Set();
-    let lastTime = 0;
     let activeCp = null;
     let quizStep = 0;
-    let missedCurrent = false;
-    let chScores = {};
+    let fbPlayer = null;
     let okFlip = 0;
 
-    try { doneMap = JSON.parse(localStorage.getItem("sci10_done_v1") || "{}"); } catch (e) { doneMap = {}; }
     try {
-      const savedQ = localStorage.getItem("sci10_quiz_on");
+      const savedQ = localStorage.getItem(QUIZ_KEY);
       if (savedQ === "0") quizEnabled = false;
+      const savedD = JSON.parse(localStorage.getItem(DONE_KEY) || "[]");
+      if (Array.isArray(savedD)) doneVideos = new Set(savedD);
     } catch (e) {}
 
-    function saveDone() {
-      try { localStorage.setItem("sci10_done_v1", JSON.stringify(doneMap)); } catch (e) {}
-      updateCount();
+    function playFb(kind) {
+      const src = FB_AUDIO[kind];
+      if (!src) return;
+      try {
+        if (fbPlayer) { fbPlayer.pause(); fbPlayer.currentTime = 0; }
+        fbPlayer = new Audio(src);
+        fbPlayer.play().catch(() => {});
+      } catch (e) {}
     }
-    function updateCount() {
-      let c = 0;
-      for (const v of VIDEOS) {
-        if (v.num > 0 && doneMap[v.id]) c++;
+
+    function getCpTime(cp) {
+      if (typeof cp.time === "number" && !isNaN(cp.time)) return cp.time;
+      if (typeof cp.frac === "number" && player.duration && isFinite(player.duration)) {
+        return Math.max(1, player.duration * cp.frac);
       }
-      listCount.textContent = `${c} / 23`;
-    }
-    function fmtTime(s) {
-      s = Math.max(0, s || 0);
-      const m = Math.floor(s / 60);
-      const sec = Math.floor(s % 60);
-      return `${m}:${sec.toString().padStart(2, "0")}`;
-    }
-
-    function playChime() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = ctx.currentTime;
-        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
-        o1.type = "sine"; o2.type = "sine";
-        o1.frequency.setValueAtTime(523.25, now);
-        o2.frequency.setValueAtTime(783.99, now);
-        g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.14, now + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-        o1.connect(g); o2.connect(g); g.connect(ctx.destination);
-        o1.start(now); o2.start(now); o1.stop(now + 0.5); o2.stop(now + 0.5);
-      } catch (e) {}
-    }
-
-    let fbAudioEl = new Audio();
-    function playVoice(key) {
-      try {
-        const src = FB_AUDIO[key];
-        if (!src) return;
-        fbAudioEl.pause();
-        fbAudioEl = new Audio(src);
-        fbAudioEl.play().catch(() => {});
-      } catch (e) {}
+      return Number(cp.fallbackSec || 0);
     }
 
     function setQuizToggleUi() {
@@ -721,25 +691,35 @@
     }
     quizToggleBtn.addEventListener("click", () => {
       quizEnabled = !quizEnabled;
-      try { localStorage.setItem("sci10_quiz_on", quizEnabled ? "1" : "0"); } catch (e) {}
+      try { localStorage.setItem(QUIZ_KEY, quizEnabled ? "1" : "0"); } catch (e) {}
       setQuizToggleUi();
       renderCpRail();
     });
 
+    function updateCount() {
+      let c = 0;
+      doneVideos.forEach((id) => { if (id !== "00") c++; });
+      listCount.textContent = `${c} / ${TOTAL_MAIN}`;
+    }
+
     function setDrawer(open) {
       drawer.classList.toggle("open", open);
       backdrop.classList.toggle("open", open);
+      if (open) {
+        renderList();
+        document.getElementById("closeListBtn").focus();
+      }
     }
 
     function renderTabs() {
       tabsEl.innerHTML = "";
       SUBJS.forEach((s) => {
         const b = document.createElement("button");
-        b.className = "tab" + (s === activeSubj ? " active" : "");
         b.type = "button";
+        b.className = "tab" + (s === activeTab ? " active" : "");
         b.textContent = s;
         b.addEventListener("click", () => {
-          activeSubj = s;
+          activeTab = s;
           renderTabs();
           renderList();
         });
@@ -749,20 +729,15 @@
 
     function renderList() {
       plistEl.innerHTML = "";
-      VIDEOS.forEach((v, idx) => {
-        if (activeSubj !== "அனைத்தும்" && v.subj !== activeSubj) return;
-        const done = !!doneMap[v.id];
+      const list = activeTab === "அனைத்தும்" ? VIDEOS : VIDEOS.filter((v) => v.subj === activeTab);
+      list.forEach((v) => {
+        const idx = VIDEOS.indexOf(v);
         const btn = document.createElement("button");
-        btn.className = "pitem" + (idx === currentIdx ? " active" : "") + (done ? " done" : "");
         btn.type = "button";
-        const scoreStr = doneMap[v.id] && doneMap[v.id].score ? `★ ${doneMap[v.id].score}` : (done ? "✓" : "");
-        btn.innerHTML = `
-          <div class="pnum">${done ? "✓" : v.id}</div>
-          <div class="pmeta">
-            <div class="ptitle">${v.title}</div>
-            <div class="psubj">${v.subj}${v.questions.length ? ` • ${v.questions.length} வினாக்கள்` : ""}</div>
-          </div>
-          <div class="pscore">${scoreStr}</div>`;
+        btn.className = "pitem" + (idx === currentIdx ? " active" : "") + (doneVideos.has(v.id) ? " done" : "");
+        const qc = (v.questions || []).length;
+        const subText = qc > 0 ? `${v.subj} • ${qc} வினாக்கள்` : `${v.subj}`;
+        btn.innerHTML = `<div class="pnum">${doneVideos.has(v.id) ? "✓" : v.id}</div><div class="pmeta"><div class="ptitle">${v.title}</div><div class="psub">${subText}</div></div>`;
         btn.addEventListener("click", () => {
           loadVideo(idx, true);
           setDrawer(false);
@@ -779,213 +754,165 @@
         return;
       }
       cpRail.style.display = "flex";
-      cpRail.innerHTML = `<span class="cp-rail-label">நினைவுச் சோதனை நிறுத்தங்கள்:</span>`;
+      cpRail.innerHTML = "";
       v.checkpoints.forEach((cp) => {
+        const key = `${v.id}_${cp.id}`;
         const b = document.createElement("button");
-        b.className = "cp-chip" + (doneCps.has(cp.id) ? " done" : "");
         b.type = "button";
-        b.textContent = `${doneCps.has(cp.id) ? "✓ " : "★ "}${cp.sub} (${fmtTime(cp.time)})`;
-        b.addEventListener("click", () => {
-          player.currentTime = cp.time;
-          lastTime = cp.time;
-          openCheckpoint(cp);
-        });
+        b.className = "cp-chip" + (doneCps.has(key) ? " done" : "");
+        b.textContent = `${doneCps.has(key) ? "✓ " : "★ "}${cp.label}`;
+        b.addEventListener("click", () => openCheckpoint(cp));
         cpRail.appendChild(b);
       });
     }
 
-    function loadVideo(idx, autoPlay) {
-      currentIdx = idx;
+    function loadVideo(idx, autoplay) {
+      currentIdx = Math.max(0, Math.min(VIDEOS.length - 1, idx));
       const v = VIDEOS[currentIdx];
-      triggeredCps = new Set();
-      doneCps = new Set();
-      chScores = {};
-      lastTime = 0;
       quizOverlay.classList.remove("show");
       activeCp = null;
-
-      player.src = encodeURIComponent(v.file);
-      if (autoPlay) player.play().catch(() => {});
-
+      player.src = v.file;
+      player.load();
       document.getElementById("nowSubj").textContent = v.subj;
-      document.getElementById("nowNum").textContent = `${v.id} / 23`;
+      document.getElementById("nowNum").textContent = `${v.id} / ${TOTAL_MAIN}`;
       document.getElementById("nowTitle").textContent = v.title;
       document.getElementById("prevBtn").disabled = currentIdx === 0;
       document.getElementById("nextBtn").disabled = currentIdx === VIDEOS.length - 1;
-      document.title = `${v.title} — அறிவியல்`;
-
       renderCpRail();
-      renderList();
+      if (autoplay) player.play().catch(() => {});
     }
+
+    player.addEventListener("ended", () => {
+      const v = VIDEOS[currentIdx];
+      doneVideos.add(v.id);
+      try { localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(doneVideos))); } catch (e) {}
+      updateCount();
+      renderCpRail();
+    });
 
     player.addEventListener("timeupdate", () => {
       if (!quizEnabled || quizOverlay.classList.contains("show")) return;
       const v = VIDEOS[currentIdx];
-      const cur = player.currentTime;
+      if (!v.checkpoints || v.checkpoints.length === 0) return;
+      const t = player.currentTime;
       for (const cp of v.checkpoints) {
-        if (!triggeredCps.has(cp.id) && lastTime < cp.time && cur >= cp.time) {
-          triggeredCps.add(cp.id);
+        const key = `${v.id}_${cp.id}`;
+        if (doneCps.has(key)) continue;
+        const ct = getCpTime(cp);
+        if (ct > 0 && t >= ct && t < ct + 1.8) {
           openCheckpoint(cp);
           break;
         }
       }
-      lastTime = cur;
-    });
-
-    player.addEventListener("seeked", () => {
-      const t = player.currentTime;
-      lastTime = t;
-      const v = VIDEOS[currentIdx];
-      v.checkpoints.forEach((cp) => {
-        if (cp.time > t + 0.5) triggeredCps.delete(cp.id);
-      });
-    });
-
-    player.addEventListener("ended", () => {
-      const v = VIDEOS[currentIdx];
-      if (!doneMap[v.id]) {
-        doneMap[v.id] = { done: true };
-        saveDone();
-        renderList();
-      }
-      if (!quizEnabled && currentIdx < VIDEOS.length - 1) {
-        loadVideo(currentIdx + 1, true);
-      }
     });
 
     function openCheckpoint(cp) {
+      const v = VIDEOS[currentIdx];
       activeCp = cp;
       quizStep = 0;
-      triggeredCps.add(cp.id);
       player.pause();
-      playChime();
       quizOverlay.classList.add("show");
-      renderQuizQuestion();
+      renderQuizStep();
     }
 
-    function renderQuizQuestion() {
-      missedCurrent = false;
+    function renderQuizStep() {
       const v = VIDEOS[currentIdx];
-      const q = v.questions[activeCp.qIdx[quizStep]];
-      qgBadge.textContent = `${activeCp.label} • ${activeCp.sub}`;
-      qgStep.textContent = `${quizStep + 1} / ${activeCp.qIdx.length}`;
-      qgFb.className = "qg-fb";
+      const qIndices = activeCp.qIdx || [];
+      if (quizStep >= qIndices.length) {
+        finishCheckpoint();
+        return;
+      }
+      const qObj = v.questions[qIndices[quizStep]];
+      qgBadge.textContent = activeCp.label || "நினைவுச் சோதனை";
+      qgStep.textContent = `${quizStep + 1} / ${qIndices.length}`;
       qgFb.textContent = "";
-
-      const opts = [q.ans, q.d];
-      if ((q.num + activeCp.id) % 2 === 1) opts.reverse();
-
-      qgContent.innerHTML = `
-        <div class="qg-q">${q.q}</div>
-        <div class="qg-opts" style="margin-top:12px;">
-          ${opts.map((o) => `<button class="qg-opt" type="button" data-ans="${o.replace(/"/g, '&quot;')}">${o}</button>`).join("")}
-        </div>`;
-
-      qgContent.querySelectorAll(".qg-opt").forEach((btn) => {
-        btn.addEventListener("click", () => handlePick(btn, q));
-      });
-
+      qgFb.className = "qg-fb";
       qgFoot.innerHTML = "";
-      const skipBtn = document.createElement("button");
-      skipBtn.className = "qg-skip";
-      skipBtn.type = "button";
-      skipBtn.textContent = "தவிர்த்துத் தொடர் →";
-      skipBtn.addEventListener("click", closeCheckpoint);
-      qgFoot.appendChild(skipBtn);
-    }
 
-    function handlePick(btn, q) {
-      const picked = btn.getAttribute("data-ans");
-      if (picked === q.ans) {
-        btn.classList.add("ok");
-        qgContent.querySelectorAll(".qg-opt").forEach((b) => b.disabled = true);
-        playChime();
-        playVoice(okFlip % 2 === 0 ? "ok1" : "ok2");
-        okFlip++;
+      const opts = [qObj.ans, qObj.d].filter(Boolean);
+      if ((quizStep + qObj.num) % 2 === 1 && opts.length === 2) opts.reverse();
 
-        if (!(q.num in chScores)) chScores[q.num] = !missedCurrent;
-        qgFb.className = "qg-fb ok";
-        qgFb.innerHTML = `✓ சரியான விடை! மிகச்சிறப்பு! — ${q.ans}`;
-
-        const isLast = quizStep >= activeCp.qIdx.length - 1;
-        qgFoot.innerHTML = "";
-        const nextBtn = document.createElement("button");
-        nextBtn.className = "qg-next";
-        nextBtn.type = "button";
-        nextBtn.textContent = isLast
-          ? (activeCp.isFinal ? "முடிவைப் பார் →" : "காணொளியைத் தொடர் ▶")
-          : "அடுத்த கேள்வி →";
-        nextBtn.addEventListener("click", () => {
-          if (!isLast) {
-            quizStep++;
-            renderQuizQuestion();
-          } else if (activeCp.isFinal) {
-            showFinalSummary();
+      qgContent.innerHTML = `<div class="qg-q">${qObj.q}</div><div class="qg-opts"></div>`;
+      const box = qgContent.querySelector(".qg-opts");
+      opts.forEach((optText, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "qg-opt";
+        b.innerHTML = optText;
+        b.addEventListener("click", () => {
+          if (optText === qObj.ans) {
+            box.querySelectorAll("button").forEach((x) => x.disabled = true);
+            b.classList.add("correct");
+            qgFb.textContent = "சரி! அருமையாக நினைவுகூர்ந்தீர்கள்!";
+            qgFb.className = "qg-fb ok";
+            playFb(okFlip++ % 2 === 0 ? "ok1" : "ok2");
+            qgFoot.innerHTML = "";
+            const nxt = document.createElement("button");
+            nxt.type = "button";
+            nxt.className = "qg-next";
+            nxt.textContent = quizStep + 1 < qIndices.length ? "அடுத்த வினா →" : "முடிவு →";
+            nxt.addEventListener("click", () => {
+              quizStep++;
+              renderQuizStep();
+            });
+            qgFoot.appendChild(nxt);
+            nxt.focus();
           } else {
-            closeCheckpoint();
+            b.classList.add("wrong");
+            b.disabled = true;
+            qgFb.textContent = "மீண்டும் முயற்சி செய்யுங்கள்!";
+            qgFb.className = "qg-fb bad";
+            playFb("retry");
           }
         });
-        qgFoot.appendChild(nextBtn);
-      } else {
-        missedCurrent = true;
-        btn.classList.add("retry");
-        btn.disabled = true;
-        playVoice("retry");
-        qgFb.className = "qg-fb retry";
-        qgFb.textContent = "மீண்டும் முயற்சிக்கவும்.";
-      }
+        box.appendChild(b);
+        if (i === 0) setTimeout(() => b.focus(), 60);
+      });
+
+      const skip = document.createElement("button");
+      skip.type = "button";
+      skip.className = "qg-skip";
+      skip.textContent = "தொடர்ந்து பார்";
+      skip.addEventListener("click", closeCheckpoint);
+      qgFoot.appendChild(skip);
     }
 
-    function showFinalSummary() {
-      doneCps.add(activeCp.id);
+    function finishCheckpoint() {
       const v = VIDEOS[currentIdx];
-      const totalTried = Object.keys(chScores).length || v.questions.length;
-      const okCnt = Object.values(chScores).filter(Boolean).length;
-      doneMap[v.id] = { done: true, score: `${okCnt}/${totalTried}` };
-      saveDone();
-      renderList();
+      doneCps.add(`${v.id}_${activeCp.id}`);
       renderCpRail();
-      playVoice("done");
-
-      qgStep.textContent = "முடிந்தது!";
-      qgFb.className = "qg-fb";
-      qgContent.innerHTML = `
-        <div style="text-align:center; padding:12px 0;">
-          <div style="font-size:2.4rem;">🌟</div>
-          <div style="font-size:1.35rem; font-weight:800; color:#dcfce7; margin:6px 0;">நன்றாகப் பயிற்சி செய்தீர்கள்!</div>
-          <div style="font-size:1rem; font-weight:700; color:#94a3b8;">முதல் முயற்சி மதிப்பெண்: <span style="color:#2dd4bf;">${okCnt} / ${totalTried}</span></div>
-        </div>`;
-
+      playFb("done");
+      qgStep.textContent = "நன்று!";
+      qgContent.innerHTML = `<div class="qg-q" style="text-align:center;">🎉 இந்த நினைவுச் சோதனையை வெற்றிகரமாக முடித்தீர்கள்!</div>`;
+      qgFb.textContent = "";
       qgFoot.innerHTML = "";
-      if (currentIdx < VIDEOS.length - 1) {
+      if (activeCp.isFinal && currentIdx < VIDEOS.length - 1) {
         const nxt = document.createElement("button");
-        nxt.className = "qg-next";
         nxt.type = "button";
-        nxt.textContent = "அடுத்த பாடம் →";
+        nxt.className = "qg-next";
+        nxt.textContent = "அடுத்த பகுதி →";
         nxt.addEventListener("click", () => {
           quizOverlay.classList.remove("show");
           loadVideo(currentIdx + 1, true);
         });
         qgFoot.appendChild(nxt);
+        nxt.focus();
       }
       const cls = document.createElement("button");
-      cls.className = "qg-skip";
       cls.type = "button";
-      cls.textContent = "மூடு";
-      cls.addEventListener("click", () => {
-        quizOverlay.classList.remove("show");
-        activeCp = null;
-      });
+      cls.className = "qg-skip";
+      cls.textContent = activeCp.isFinal ? "மூடு" : "வீடியோவைத் தொடர்";
+      cls.addEventListener("click", closeCheckpoint);
       qgFoot.appendChild(cls);
+      if (!activeCp.isFinal || currentIdx === VIDEOS.length - 1) cls.focus();
     }
 
     function closeCheckpoint() {
-      if (activeCp) doneCps.add(activeCp.id);
+      const v = VIDEOS[currentIdx];
+      if (activeCp) doneCps.add(`${v.id}_${activeCp.id}`);
       quizOverlay.classList.remove("show");
       renderCpRail();
-      if (activeCp && !activeCp.isFinal) {
-        player.play().catch(() => {});
-      }
+      if (activeCp && !activeCp.isFinal) player.play().catch(() => {});
       activeCp = null;
     }
 
@@ -1000,7 +927,6 @@
       else if (player.requestFullscreen) player.requestFullscreen().catch(() => {});
       else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen();
     });
-
     document.getElementById("openListBtn").addEventListener("click", () => setDrawer(true));
     document.getElementById("closeListBtn").addEventListener("click", () => setDrawer(false));
     backdrop.addEventListener("click", () => setDrawer(false));
