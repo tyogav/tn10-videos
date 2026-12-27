@@ -37,7 +37,7 @@ jobs:
               os.makedirs(subj, exist_ok=True)
               with tempfile.TemporaryDirectory() as tmp:
                   subprocess.run(
-                      ["gdown", "--folder", f"https://drive.google.com/drive/folders/{fid}", "-O", tmp, "--remaining-ok"],
+                      ["gdown", "--folder", f"https://drive.google.com/drive/folders/{fid}", "-O", tmp],
                       check=False,
                   )
                   for root, _, files in os.walk(tmp):
@@ -55,13 +55,12 @@ jobs:
               print(f"  {subj}/ ->", sorted(os.listdir(subj)))
           EOF
           # Pin latest portal & interactive player HTML files
-          gdown 1XQ9j3aJjbZWmN0T3VpkgloM8yWQEVPZs -O index.html
           gdown 1tcWULs7FjcYykefeEdh2cKFVdwXhOsVR -O social-science/index.html
           gdown 1LDzZnot833h8gRhggndXOLQWeIJ-1ehD -O science/index.html
           mkdir -p maths
           gdown 12-m7Erbgt3PXJffyhPJz0h4S378Vqghb -O maths/index.html
           mkdir -p tamil
-          gdown 1bXGaUFB0UplOrHWKsuNUJ6dPA33gTs-N -O tamil/index.html
+          gdown 1b-UOUFzDB_o04wlwYja241AZp6J1UQn- -O tamil/index.html
           rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep tamil/.gitkeep
 
       - name: Commit and push synced files
