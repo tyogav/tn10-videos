@@ -29,6 +29,7 @@ jobs:
               "social-science": "1u4XZ8QLsa1VUuTugtk4WUtAdmUTVLuDJ",
               "maths":          "15MSGqOgzEX-xJbv8nek4pzodnGsuWLWk",
               "science":        "1nsKj65yrlap22Fo2QTFLhNJFQKpFIXEV",
+              "tamil":          "1ngY7NET9vBXtF2MpDUMO6IzPBxg6i1Xl",
           }
 
           for subj, fid in FOLDERS.items():
@@ -54,12 +55,14 @@ jobs:
               print(f"  {subj}/ ->", sorted(os.listdir(subj)))
           EOF
           # Pin latest portal & interactive player HTML files
-          gdown 15oCLzh_mnp5C17fHgOxj3GU7ysCX8gv6 -O index.html
+          gdown 1XQ9j3aJjbZWmN0T3VpkgloM8yWQEVPZs -O index.html
           gdown 1tcWULs7FjcYykefeEdh2cKFVdwXhOsVR -O social-science/index.html
           gdown 1LDzZnot833h8gRhggndXOLQWeIJ-1ehD -O science/index.html
           mkdir -p maths
           gdown 12-m7Erbgt3PXJffyhPJz0h4S378Vqghb -O maths/index.html
-          rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep
+          mkdir -p tamil
+          gdown 1bXGaUFB0UplOrHWKsuNUJ6dPA33gTs-N -O tamil/index.html
+          rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep tamil/.gitkeep
 
       - name: Commit and push synced files
         run: |
