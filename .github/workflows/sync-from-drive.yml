@@ -55,12 +55,12 @@ jobs:
               print(f"  {subj}/ ->", sorted(os.listdir(subj)))
           EOF
           # Pin latest portal & interactive player HTML files
-          gdown 1KLGwu42CuyPvJsCTqZ8iLiqhG9IwAhTo -O social-science/index.html
-          gdown 1iwGMUEOnvi7BPEwJooA3usNjSy9FHwfE -O science/index.html
+          gdown 1imhDwEjWgemyMlKSZ71hkGWI_OKpe41_ -O social-science/index.html
+          gdown 1PaehyR7atxgRVg7_tZbP17pY1zIldcjT -O science/index.html
           mkdir -p maths
-          gdown 1P3uy0QxWXVyEcMm8qgSotOBarDks44eA -O maths/index.html
+          gdown 1F8eKfOUvUkjLx_S7He45R4mJOuU891lX -O maths/index.html
           mkdir -p tamil
-          gdown 1z6DVfL8IqbWlQqYCF1j5Kw_xQJSdoHBl -O tamil/index.html
+          gdown 1hpKFwQO1D0vf_p9V1kTlNnrs5w7PFhPE -O tamil/index.html
           gdown 1KrQxdIou97uIw1eJqKY8po6IuNuSwrlF -O tamil/01.mp4
           rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep tamil/.gitkeep
 
