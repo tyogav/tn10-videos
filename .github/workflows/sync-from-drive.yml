@@ -55,12 +55,12 @@ jobs:
               print(f"  {subj}/ ->", sorted(os.listdir(subj)))
           EOF
           # Pin latest portal & interactive player HTML files
-          gdown 1tcWULs7FjcYykefeEdh2cKFVdwXhOsVR -O social-science/index.html
-          gdown 1LDzZnot833h8gRhggndXOLQWeIJ-1ehD -O science/index.html
+          gdown 1SopEt-jAI8Sb6Eked7XNyICneso-08p5 -O social-science/index.html
+          gdown 1wV-cjsEdB61V-s5yaU3DSgtqxDcmeO5D -O science/index.html
           mkdir -p maths
-          gdown 1h6Kr6qOr4jJklXmq0TglebCNB_AU6r4o -O maths/index.html
+          gdown 1TZnuKaOVSRkI8zzAfMDCibdqk95Ne6o1 -O maths/index.html
           mkdir -p tamil
-          gdown 1fAV-c7Bz34gQGM82QaKXAs6TwC4L7u9L -O tamil/index.html
+          gdown 1PF-e6Q2XZTl1_OxvJ77AaKMnfc_WtzNS -O tamil/index.html
           rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep tamil/.gitkeep
 
       - name: Commit and push synced files
