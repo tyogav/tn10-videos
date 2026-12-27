@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>பத்தாம் வகுப்பு கணிதம் — 1-மதிப்பெண் வீடியோக்கள்</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10-ஆம் வகுப்பு கணிதம் — ஊடாடும் 1-மதிப்பெண் காணொளிகள்</title>
   <style>
     :root {
       --bg: #0b0f14;
@@ -15,9 +12,10 @@
       --border: #243040;
       --ink: #f8fafc;
       --muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-dark: #1d4ed8;
-      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent: #2dd4bf;
+      --accent-dark: #0f766e;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --amber: #f59e0b;
       --done: #4ade80;
     }
 
@@ -37,13 +35,14 @@
       min-height: 100dvh;
     }
 
+    /* Ultra-slim top bar (matches social-science-index.html) */
     .topbar {
-      height: 52px;
+      height: 54px;
       padding: 0 clamp(12px, 3vw, 28px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       background: rgba(11, 15, 20, 0.96);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       flex-shrink: 0;
@@ -52,14 +51,14 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
     .back-link {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       padding: 6px 10px;
       border-radius: 8px;
@@ -74,7 +73,7 @@
     }
 
     .brand-title {
-      font-size: clamp(0.92rem, 2vw, 1.05rem);
+      font-size: clamp(0.88rem, 1.9vw, 1.02rem);
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
@@ -82,143 +81,366 @@
       text-overflow: ellipsis;
     }
 
-    .list-toggle {
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 14px;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .list-toggle:hover, .list-toggle:focus-visible {
-      border-color: var(--accent);
-      background: var(--surface-hover);
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-    }
-
-    .stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: clamp(8px, 2vw, 20px) clamp(8px, 3vw, 28px) clamp(12px, 2vw, 20px);
-      width: 100%;
-    }
-
-    .player-shell {
-      width: 100%;
-      max-width: min(1280px, calc((100dvh - 156px) * 16 / 9));
-      display: flex;
-      flex-direction: column;
-      gap: clamp(10px, 1.8vh, 16px);
-    }
-
-    .video-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: clamp(8px, 1.4vw, 14px);
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .video-wrap video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      background: #000;
-      object-fit: contain;
-    }
-
-    .info-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 20px;
-      padding: 0 2px;
-    }
-
-    .title-block {
-      flex: 1 1 320px;
-      min-width: 0;
-    }
-
-    .meta-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-      font-size: clamp(0.78rem, 1.5vw, 0.86rem);
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .meta-dot { color: var(--muted); }
-
-    .video-title {
-      font-size: clamp(1rem, 2.2vw, 1.32rem);
-      font-weight: 800;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-
-    .nav-controls {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
     }
 
-    .icon-btn {
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 14px;
-      cursor: pointer;
+    .quiz-toggle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: border-color 0.15s, background 0.15s;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
     }
-    .icon-btn:hover, .icon-btn:focus-visible {
-      border-color: var(--accent);
-      background: var(--surface-hover);
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
+    .quiz-toggle.off {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--muted);
     }
-    .icon-btn.primary {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
-      color: #fff;
-    }
-    .icon-btn.primary:hover, .icon-btn.primary:focus-visible {
-      background: #1e40af;
-      border-color: var(--accent);
-    }
-    .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
+    .list-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .list-btn:hover, .list-btn:focus-visible {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      outline: none;
+    }
+    .list-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Cinema main stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(10px, 2vw, 22px) clamp(10px, 3vw, 28px) clamp(12px, 2vw, 20px);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .video-shell {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* Subtle checkpoint progress strip right below video frame */
+    .cp-rail {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+    .cp-rail-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .cp-chip {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cp-chip:hover {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: var(--amber);
+    }
+    .cp-chip.done {
+      color: var(--done);
+      border-color: rgba(74, 222, 128, 0.5);
+      background: rgba(74, 222, 128, 0.1);
+    }
+
+    /* Dark-Glass H5P Interactive Quiz Overlay */
+    .quiz-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 12, 18, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 2.5vw, 24px);
+      z-index: 30;
+    }
+    .quiz-overlay.show {
+      display: flex;
+      animation: fadeUp 0.2s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-glass {
+      width: 100%;
+      max-width: 680px;
+      max-height: 100%;
+      overflow-y: auto;
+      background: rgba(19, 25, 34, 0.96);
+      border: 1.5px solid rgba(45, 212, 191, 0.55);
+      border-radius: 18px;
+      padding: clamp(16px, 3vw, 24px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .qg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .qg-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .qg-step {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .qg-q {
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 4px solid var(--accent);
+      padding: 13px 16px;
+      border-radius: 12px;
+    }
+    .qg-q sub, .qg-opt sub { font-size: 0.74em; vertical-align: sub; }
+    .qg-q sup, .qg-opt sup { font-size: 0.74em; vertical-align: super; }
+
+    .qg-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .qg-opt {
+      font-family: inherit;
+      font-size: clamp(0.95rem, 2.1vw, 1.12rem);
+      font-weight: 700;
+      padding: 14px 12px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #1a2330;
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1.35;
+      transition: all 0.14s ease;
+      text-align: center;
+      min-height: 56px;
+    }
+    .qg-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(45, 212, 191, 0.12);
+    }
+    .qg-opt.ok {
+      border-color: var(--done);
+      background: rgba(74, 222, 128, 0.18);
+      color: #dcfce7;
+    }
+    .qg-opt.retry {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fef3c7;
+    }
+    .qg-opt:disabled { cursor: default; }
+
+    .qg-fb {
+      display: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 9px 13px;
+      border-radius: 10px;
+    }
+    .qg-fb.ok {
+      display: block;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+    .qg-fb.retry {
+      display: block;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .qg-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qg-skip {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .qg-skip:hover { color: var(--ink); border-color: var(--muted); }
+    .qg-next {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      background: var(--accent-dark);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .qg-next:hover { background: #115e59; }
+
+    /* Minimal meta row below video */
+    .now-bar {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .now-info { min-width: 0; flex: 1; }
+    .now-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .now-pill {
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .now-title {
+      font-size: clamp(0.95rem, 2vw, 1.18rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover:not(:disabled), .nav-btn:focus-visible {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      outline: none;
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-btn.primary { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .nav-btn.primary:hover:not(:disabled) { background: #115e59; }
+
+    /* Minimal footer credit */
+    .credit-line {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #64748b;
+      padding: 8px 16px 14px;
+    }
+
+    /* Slide-out Drawer */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.58);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -228,18 +450,17 @@
 
     .drawer {
       position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(420px, 92vw);
+      top: 0; right: 0;
+      width: min(400px, 92vw);
+      height: 100dvh;
       background: var(--surface);
       border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 50;
       display: flex;
       flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.24s ease;
-      z-index: 50;
-      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.5);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.55);
     }
     .drawer.open { transform: translateX(0); }
 
@@ -251,55 +472,45 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .drawer-title { font-size: 1rem; font-weight: 800; }
+    .drawer-title { font-size: 1rem; font-weight: 800; color: var(--ink); }
+    .drawer-sub { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
     .close-btn {
-      font-family: inherit;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      width: 36px;
-      height: 36px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .close-btn:hover, .close-btn:focus-visible {
-      color: var(--ink);
-      background: var(--surface-hover);
-      border-color: var(--border);
-      outline: 2px solid var(--accent);
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .tab {
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 999px;
+      width: 34px; height: 34px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
+      font-size: 1.15rem;
       cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
     }
-    .tab.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .close-btn:hover { color: var(--ink); background: var(--surface-hover); }
 
-    .playlist {
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+    .plist {
       flex: 1;
       overflow-y: auto;
       padding: 8px;
@@ -307,303 +518,519 @@
       flex-direction: column;
       gap: 4px;
     }
-
-    .item {
+    .pitem {
       width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
       font-family: inherit;
       text-align: left;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink);
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      transition: background 0.14s, border-color 0.14s;
     }
-    .item:hover, .item:focus-visible {
-      background: var(--surface-hover);
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-    }
-    .item.active {
-      background: var(--accent-soft);
-      border-color: rgba(96, 165, 250, 0.45);
-    }
-    .item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .num {
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
-      border-radius: 50%;
-      background: #1e293b;
-      color: var(--muted);
-      font-size: 0.74rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .item.active .num { background: var(--accent); color: #0f172a; }
-    .item.done .num { background: rgba(74, 222, 128, 0.2); color: var(--done); }
-    .item-text { min-width: 0; }
-    .item-sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
-    .item-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
-    .check { color: var(--done); font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+    .pitem:hover { background: var(--surface-hover); }
+    .pitem.active { background: var(--accent-soft); border-color: rgba(45, 212, 191, 0.45); }
 
-    footer {
-      padding: 10px 16px;
-      text-align: center;
-      font-size: 0.76rem;
+    .pnum {
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      background: #0b0f14;
+      border: 1px solid var(--border);
       color: var(--muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
+    .pitem.active .pnum { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+    .pitem.done .pnum { color: var(--done); border-color: rgba(74, 222, 128, 0.5); }
+    .pmeta { min-width: 0; flex: 1; }
+    .ptitle { font-size: 0.86rem; font-weight: 700; line-height: 1.3; }
+    .psubj { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .pscore { font-size: 0.74rem; font-weight: 800; color: var(--done); flex-shrink: 0; }
 
     @media (max-width: 640px) {
-      .topbar { height: 48px; }
-      .brand-title { display: none; }
-      .stage { justify-content: flex-start; padding-top: 12px; }
-      .player-shell { max-width: 100%; }
-      .nav-controls { width: 100%; }
-      .nav-controls .icon-btn { flex: 1; justify-content: center; padding: 10px 10px; }
-      .fs-label { display: none; }
+      .qg-opts { grid-template-columns: 1fr; }
+      .brand-title { font-size: 0.85rem; }
+      .back-link { padding: 5px 6px; font-size: 0.8rem; }
+      .quiz-toggle { font-size: 0.72rem; padding: 5px 9px; }
     }
-  </style>
+  
+    .mtx{display:inline-flex;align-items:center;vertical-align:middle;border-left:2px solid #94a3b8;border-right:2px solid #94a3b8;border-radius:6px;padding:2px 6px;margin:0 3px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82em;line-height:1.25;background:rgba(255,255,255,.04);}
+    .mtx table{border-collapse:collapse;}
+    .mtx td{padding:1px 6px;text-align:center;}
+</style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-left">
-      <a class="back-link" href="../index.html">← பாடங்கள்</a>
-      <span class="brand-title">கணிதம் • 1-மதிப்பெண் வீடியோக்கள்</span>
+    <a class="home-link" href="../index.html">← முகப்பு</a>
+    <div class="brand">
+      <strong>10-ஆம் வகுப்பு கணிதம்</strong>
+      <span>தமிழ்நாடு மாநிலப் பாடத்திட்டம் • 1-மதிப்பெண் காணொளிகள்</span>
     </div>
-    <button class="list-toggle" id="openListBtn" type="button" aria-controls="drawer" aria-expanded="false">
-      ☰ பட்டியல் (26)
-    </button>
+    <button class="quiz-toggle" id="quizToggleBtn" type="button" title="ஊடாடும் வினாக்களை ஆன் அல்லது ஆஃப் செய்யவும்">● வினாடி வினா: ஆன்</button>
+    <button class="list-btn" id="openListBtn" type="button">☰ பட்டியல் <span class="count" id="listCount">0 / 25</span></button>
   </header>
 
-  <main class="stage">
+  <main class="stage-wrap">
     <div class="player-shell">
-      <div class="video-wrap">
-        <video id="player" controls playsinline preload="metadata"></video>
-      </div>
+      <video id="player" controls playsinline preload="metadata"></video>
 
-      <div class="info-bar">
-        <div class="title-block">
-          <div class="meta-line">
-            <span id="nowSubj">அறிமுகம்</span>
-            <span class="meta-dot">•</span>
-            <span id="nowNum">01 / 26</span>
+      <div class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-label="நினைவுச் சோதனை">
+        <div class="quiz-glass">
+          <div class="qg-head">
+            <span class="qg-badge" id="qgBadge">நினைவுச் சோதனை</span>
+            <span class="qg-step" id="qgStep">1 / 2</span>
           </div>
-          <h1 class="video-title" id="nowTitle">கணிதம் — அறிமுக வீடியோ</h1>
+          <div id="qgContent"></div>
+          <div class="qg-fb" id="qgFb"></div>
+          <div class="qg-foot" id="qgFoot"></div>
         </div>
+      </div>
+    </div>
 
-        <div class="nav-controls">
-          <button class="icon-btn" id="prevBtn" type="button" aria-label="முந்தைய வீடியோ">‹ முந்தையது</button>
-          <button class="icon-btn primary" id="nextBtn" type="button" aria-label="அடுத்த வீடியோ">அடுத்தது ›</button>
-          <button class="icon-btn" id="fsBtn" type="button" aria-label="முழுத் திரை">⛶ <span class="fs-label">முழுத் திரை</span></button>
+    <div class="cp-rail" id="cpRail" style="display:none;"></div>
+
+    <div class="bar-below">
+      <div class="now-meta">
+        <div class="chips">
+          <span class="chip" id="nowSubj">அறிமுகம்</span>
+          <span class="chip dim" id="nowNum">00 / 25</span>
         </div>
+        <h1 class="now-title" id="nowTitle">கணிதம் — அறிமுக வீடியோ (எப்படிப் பார்ப்பது)</h1>
+      </div>
+      <div class="nav-btns">
+        <button class="nbtn" id="prevBtn" type="button">‹ முந்தைய</button>
+        <button class="nbtn primary" id="nextBtn" type="button">அடுத்த ›</button>
+        <button class="nbtn" id="fsBtn" type="button" title="முழுத் திரை (F)">⛶</button>
       </div>
     </div>
   </main>
 
-  <footer>
-    தமிழ்நாடு மாநிலப் பாடத்திட்டம் • கற்றல் வடிவமைப்பு: யோகாவதி முத்து • சிறப்புக் கல்வியியல் பட்டதாரி ஆசிரியர் (IEDSS) • மாணவர்களின் கற்றலுக்காக உருவாக்கப்பட்ட தனிப்பட்ட, இலவச கல்வி முயற்சி.
-  </footer>
+  <footer class="credit">கற்றல் வடிவமைப்பு: யோகாவதி முத்து • சிறப்புக் கல்வியியல் பட்டதாரி ஆசிரியர் (IEDSS) • தமிழ்நாடு மாநிலப் பாடத்திட்டம்</footer>
 
   <div class="backdrop" id="backdrop"></div>
-  <aside class="drawer" id="drawer" aria-label="வீடியோ பட்டியல்">
+  <aside class="drawer" id="drawer" aria-label="காணொளிப் பட்டியல்">
     <div class="drawer-head">
-      <div class="drawer-title">அனைத்து வீடியோக்கள் (26)</div>
-      <button class="close-btn" id="closeListBtn" type="button" aria-label="மூடு">✕</button>
+      <h2>பாடப் பட்டியல் (26 காணொளிகள்)</h2>
+      <button class="close-btn" id="closeListBtn" type="button">✕</button>
     </div>
     <div class="tabs" id="tabs"></div>
-    <div class="playlist" id="playlist"></div>
+    <div class="plist" id="plist"></div>
   </aside>
 
   <script>
-    const VIDEOS = [
-      { id: "00", unit: "intro", subj: "அறிமுகம்", title: "கணிதம் — அறிமுக வீடியோ (எப்படிப் பார்ப்பது)", file: "00.mp4" },
-
-      { id: "01a", unit: "u1", subj: "அலகு 1 • உறவுகளும் சார்புகளும்", title: "அலகு 1 — பகுதி 1 (வினா 1–5)", file: "01a.mp4" },
-      { id: "01b", unit: "u1", subj: "அலகு 1 • உறவுகளும் சார்புகளும்", title: "அலகு 1 — பகுதி 2 (வினா 6–10)", file: "01b.mp4" },
-      { id: "01c", unit: "u1", subj: "அலகு 1 • உறவுகளும் சார்புகளும்", title: "அலகு 1 — பகுதி 3 (வினா 11–15)", file: "01c.mp4" },
-
-      { id: "02a", unit: "u2", subj: "அலகு 2 • எண்களும் தொடர்வரிசைகளும்", title: "அலகு 2 — பகுதி 1 (வினா 1–5)", file: "02a.mp4" },
-      { id: "02b", unit: "u2", subj: "அலகு 2 • எண்களும் தொடர்வரிசைகளும்", title: "அலகு 2 — பகுதி 2 (வினா 6–10)", file: "02b.mp4" },
-      { id: "02c", unit: "u2", subj: "அலகு 2 • எண்களும் தொடர்வரிசைகளும்", title: "அலகு 2 — பகுதி 3 (வினா 11–15)", file: "02c.mp4" },
-
-      { id: "03a", unit: "u3", subj: "அலகு 3 • இயற்கணிதம்", title: "அலகு 3 — பகுதி 1 (வினா 1–5)", file: "03a.mp4" },
-      { id: "03b", unit: "u3", subj: "அலகு 3 • இயற்கணிதம்", title: "அலகு 3 — பகுதி 2 (வினா 6–10)", file: "03b.mp4" },
-      { id: "03c", unit: "u3", subj: "அலகு 3 • இயற்கணிதம்", title: "அலகு 3 — பகுதி 3 (வினா 11–15)", file: "03c.mp4" },
-      { id: "03d", unit: "u3", subj: "அலகு 3 • இயற்கணிதம்", title: "அலகு 3 — பகுதி 4 (வினா 16–20)", file: "03d.mp4" },
-
-      { id: "04a", unit: "u4", subj: "அலகு 4 • வடிவியல்", title: "அலகு 4 — பகுதி 1 (வினா 1–5)", file: "04a.mp4" },
-      { id: "04b", unit: "u4", subj: "அலகு 4 • வடிவியல்", title: "அலகு 4 — பகுதி 2 (வினா 6–10)", file: "04b.mp4" },
-      { id: "04c", unit: "u4", subj: "அலகு 4 • வடிவியல்", title: "அலகு 4 — பகுதி 3 (வினா 11–15)", file: "04c.mp4" },
-
-      { id: "05a", unit: "u5", subj: "அலகு 5 • ஆயத்தொலை வடிவியல்", title: "அலகு 5 — பகுதி 1 (வினா 1–5)", file: "05a.mp4" },
-      { id: "05b", unit: "u5", subj: "அலகு 5 • ஆயத்தொலை வடிவியல்", title: "அலகு 5 — பகுதி 2 (வினா 6–10)", file: "05b.mp4" },
-      { id: "05c", unit: "u5", subj: "அலகு 5 • ஆயத்தொலை வடிவியல்", title: "அலகு 5 — பகுதி 3 (வினா 11–15)", file: "05c.mp4" },
-
-      { id: "06a", unit: "u6", subj: "அலகு 6 • முக்கோணவியல்", title: "அலகு 6 — பகுதி 1 (வினா 1–5)", file: "06a.mp4" },
-      { id: "06b", unit: "u6", subj: "அலகு 6 • முக்கோணவியல்", title: "அலகு 6 — பகுதி 2 (வினா 6–10)", file: "06b.mp4" },
-      { id: "06c", unit: "u6", subj: "அலகு 6 • முக்கோணவியல்", title: "அலகு 6 — பகுதி 3 (வினா 11–15)", file: "06c.mp4" },
-
-      { id: "07a", unit: "u7", subj: "அலகு 7 • அளவியல்", title: "அலகு 7 — பகுதி 1 (வினா 1–5)", file: "07a.mp4" },
-      { id: "07b", unit: "u7", subj: "அலகு 7 • அளவியல்", title: "அலகு 7 — பகுதி 2 (வினா 6–10)", file: "07b.mp4" },
-      { id: "07c", unit: "u7", subj: "அலகு 7 • அளவியல்", title: "அலகு 7 — பகுதி 3 (வினா 11–15)", file: "07c.mp4" },
-
-      { id: "08a", unit: "u8", subj: "அலகு 8 • புள்ளியியலும் நிகழ்தகவும்", title: "அலகு 8 — பகுதி 1 (வினா 1–5)", file: "08a.mp4" },
-      { id: "08b", unit: "u8", subj: "அலகு 8 • புள்ளியியலும் நிகழ்தகவும்", title: "அலகு 8 — பகுதி 2 (வினா 6–10)", file: "08b.mp4" },
-      { id: "08c", unit: "u8", subj: "அலகு 8 • புள்ளியியலும் நிகழ்தகவும்", title: "அலகு 8 — பகுதி 3 (வினா 11–15)", file: "08c.mp4" }
-    ];
-
-    const TABS = [
-      { key: "all", label: "அனைத்தும்" },
-      { key: "u1", label: "1" }, { key: "u2", label: "2" }, { key: "u3", label: "3" }, { key: "u4", label: "4" },
-      { key: "u5", label: "5" }, { key: "u6", label: "6" }, { key: "u7", label: "7" }, { key: "u8", label: "8" }
-    ];
+    const VIDEOS = [{"id": "00", "num": 0, "subj": "அறிமுகம்", "subjFull": "அறிமுகம்", "title": "கணிதம் — அறிமுக வீடியோ (எப்படிப் பார்ப்பது)", "file": "00.mp4", "questions": [], "checkpoints": []}, {"id": "01a", "num": 1, "subj": "அலகு 1", "subjFull": "அலகு 1 • உறவுகளும் சார்புகளும்", "title": "அலகு 1 — பகுதி 1 (வினா 1–5)", "file": "01a.mp4", "questions": [{"num": 12, "localNum": 1, "q": "f மற்றும் g என்ற இரண்டு சார்புகளும் f = {(0, 1), (2, 0), (3, -4), (4, 2), (5, 7)}, g = {(0, 2), (1, 0), (2, 4), (-4, 2), (7, 0)} எனக் கொடுக்கப்பட்டால் fog-ன் வீச்சகமானது:", "ans": "{0, 1, 2}", "d": "{0, 2, 3}"}, {"num": 8, "localNum": 2, "q": "{(a, 8), (6, b)} ஆனது ஒரு சமனிச் சார்பு எனில், a மற்றும் b மதிப்புகளாவன முறையே:", "ans": "(8, 6)", "d": "(6, 8)"}, {"num": 15, "localNum": 3, "q": "f(x) = (x + 1)³ – (x – 1)³ குறிப்பிடும் சார்பானது:", "ans": "இருபடிச் சார்பு", "d": "நேரியச் சார்பு"}, {"num": 13, "localNum": 4, "q": "f(x) = √1+x² எனில்:", "ans": "f(xy) ≤ f(x) . f(y)", "d": "f(xy) = f(x) . f(y)"}, {"num": 10, "localNum": 5, "q": "f(x) = 2x² மற்றும் g(x) = 1/3x , எனில் fog ஆனது:", "ans": "2/9x²", "d": "3/2x²"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "01b", "num": 2, "subj": "அலகு 1", "subjFull": "அலகு 1 • உறவுகளும் சார்புகளும்", "title": "அலகு 1 — பகுதி 2 (வினா 6–10)", "file": "01b.mp4", "questions": [{"num": 9, "localNum": 1, "q": "A = {1, 2, 3, 4} B = {4, 8, 9, 10} என்க. சார்பு f : A → B ஆனது f = {(1, 4), (2, 8), (3, 9), (4, 10)} என கொடுக்கப்பட்டால் f-என்பது:", "ans": "ஒன்றுக்கொன்றான சார்பு", "d": "மாறிலிச் சார்பு"}, {"num": 1, "localNum": 2, "q": "n(A×B) = 6 மற்றும் A = {1, 3} எனில், n(B) ஆனது:", "ans": "3", "d": "2"}, {"num": 4, "localNum": 3, "q": "A = {1, 2, 3, 4, 5} -லிருந்து, B என்ற கணத்திற்கு, 1024 உறவுகள் உள்ளது எனில் B-ல் உள்ள உறுப்புகளின் எண்ணிக்கை:", "ans": "2", "d": "3"}, {"num": 2, "localNum": 4, "q": "A = {a, b, p}, B = {2, 3}, C = {p, q, r, s} எனில், n(A ∪ C) × B =", "ans": "12", "d": "20"}, {"num": 14, "localNum": 5, "q": "g = {(1, 1), (2, 3), (3, 5), (4, 7)} என்ற சார்பானது g(x) = αx + β எனக் கொடுக்கப்பட்டால் α மற்றும் β-வின் மதிப்பானது:", "ans": "(2, -1)", "d": "(-1, 2)"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "01c", "num": 3, "subj": "அலகு 1", "subjFull": "அலகு 1 • உறவுகளும் சார்புகளும்", "title": "அலகு 1 — பகுதி 3 (வினா 11–15)", "file": "01c.mp4", "questions": [{"num": 5, "localNum": 1, "q": "R = {(x, x²) | x ஆனது 13-ஐ விடக் குறைவான பகா எண்கள்} என்ற உறவின் வீச்சகமானது:", "ans": "{4, 9, 25, 49, 121}", "d": "{2, 3, 5, 7}"}, {"num": 7, "localNum": 2, "q": "n(A) = m மற்றும் n(B) = n என்க. A -லிருந்து B-க்கு வரையறுக்கப்பட்ட வெற்று கணமில்லாத உறவுகளின் மொத்த எண்ணிக்கை:", "ans": "2ⁿᵐ – 1", "d": "2ⁿᵐ"}, {"num": 6, "localNum": 3, "q": "(a+2, 4) மற்றும் (5, 2a+b) ஆகிய வரிசைச் சோடிகள் சமம் எனில், (a, b) என்பது:", "ans": "(3, -2)", "d": "(2, -5)"}, {"num": 3, "localNum": 4, "q": "A = {1, 2}, B = {1, 2, 3, 4}, C = {5, 6} மற்றும் D = {5, 6, 7, 8} எனில் கீழே கொடுக்கப்பட்டவைகளில் எது சரியான கூற்று?", "ans": "(A × C) ⊂ (B × D)", "d": "(B × D) ⊂ (A × C)"}, {"num": 11, "localNum": 5, "q": "f : A → B ஆனது இருபுறச் சார்பு மற்றும் n(B) = 7 எனில் n(A) ஆனது:", "ans": "7", "d": "49"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "02a", "num": 4, "subj": "அலகு 2", "subjFull": "அலகு 2 • எண்களும் தொடர்வரிசைகளும்", "title": "அலகு 2 — பகுதி 1 (வினா 1–5)", "file": "02a.mp4", "questions": [{"num": 30, "localNum": 1, "q": "(1³ + 2³ + 3³ + ... + 15³) – (1 + 2 + 3 + ... + 15) யின் மதிப்பு:", "ans": "14280", "d": "14400"}, {"num": 29, "localNum": 2, "q": "t₁, t₂, t₃, ... என்பது ஒரு கூட்டுத் தொடர்வரிசை எனில் t₆, t₁₂, t₁₈, ... என்பது:", "ans": "ஒரு கூட்டுத் தொடர்வரிசை", "d": "ஒரு பெருக்குத் தொடர்வரிசை"}, {"num": 28, "localNum": 3, "q": "3/16, 1/8, 1/12, 1/18, ... என்ற தொடர்வரிசையின் அடுத்த உறுப்பு:", "ans": "1/27", "d": "1/24"}, {"num": 27, "localNum": 4, "q": "A = 2⁶⁵ மற்றும் B = 2⁶⁴ + 2⁶³ + 2⁶² + ... + 2⁰ எனக் கொடுக்கப்பட்டுள்ளது. பின்வருவனவற்றில் எது உண்மை?", "ans": "A ஆனது B-ஐ விட 1 அதிகம்", "d": "B ஆனது A-ஐ விட 1 அதிகம்"}, {"num": 26, "localNum": 5, "q": "ஒரு கூட்டுத் தொடர்வரிசையில் முதல் உறுப்பு 1 மற்றும் பொது வித்தியாசம் 4. இந்தக் கூட்டுத் தொடர்வரிசையின் எத்தனை உறுப்புகளைக் கூட்டினால் அதன் கூடுதல் 120 கிடைக்கும்?", "ans": "8", "d": "4"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "02b", "num": 5, "subj": "அலகு 2", "subjFull": "அலகு 2 • எண்களும் தொடர்வரிசைகளும்", "title": "அலகு 2 — பகுதி 2 (வினா 6–10)", "file": "02b.mp4", "questions": [{"num": 25, "localNum": 1, "q": "ஒரு கூட்டுத் தொடர்வரிசையில் 31 உறுப்புகள் உள்ளன. அதன் 16-வது உறுப்பு m எனில், அந்தக் கூட்டுத் தொடர்வரிசையில் உள்ள எல்லா உறுப்புகளின் கூடுதல்.", "ans": "31 m", "d": "31"}, {"num": 21, "localNum": 2, "q": "7⁴ᵏ ≡ _______ (மட்டு 100)", "ans": "1", "d": "2"}, {"num": 20, "localNum": 3, "q": "1 முதல் 10 வரையுள்ள (இரண்டு எண்களும் உட்பட) அனைத்து எண்களாலும் வகுபடும் மிகச்சிறிய எண்:", "ans": "2520", "d": "2020"}, {"num": 19, "localNum": 4, "q": "1729-ஐ பகாச் காரணிப்படுத்தும் போது, அந்தப் பகா எண்களின் அடுக்குகளின் கூடுதல்:", "ans": "3", "d": "2"}, {"num": 24, "localNum": 5, "q": "ஒரு கூட்டுத் தொடர்வரிசையின் 6 வது உறுப்பின் 6 மடங்கும் 7 வது உறுப்பின் 7 மடங்கும் சமம் எனில், அக்கூட்டுத் தொடர்வரிசையின் 13 -வது உறுப்பு:", "ans": "0", "d": "13"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "02c", "num": 6, "subj": "அலகு 2", "subjFull": "அலகு 2 • எண்களும் தொடர்வரிசைகளும்", "title": "அலகு 2 — பகுதி 3 (வினா 11–15)", "file": "02c.mp4", "questions": [{"num": 23, "localNum": 1, "q": "ஒரு கூட்டுத் தொடர்வரிசையின் முதல் உறுப்பு 1 மற்றும் பொது வித்தியாசம் 4 எனில், பின்வரும் எண்களில் எது இந்தக் கூட்டுத் தொடர் வரிசையில் அமையும்?", "ans": "7881", "d": "7882"}, {"num": 22, "localNum": 2, "q": "F₁ = 1, F₂ = 3 மற்றும் Fₙ = Fₙ₋₁ + Fₙ₋₂ என கொடுக்கப்படின் F₅ ஆனது:", "ans": "11", "d": "5"}, {"num": 18, "localNum": 3, "q": "65 மற்றும் 117-யின் மீ.பொ.வ-வை 65m – 117 என்ற வடிவில் எழுதும்போது, m-யின் மதிப்பு:", "ans": "2", "d": "4"}, {"num": 17, "localNum": 4, "q": "யூக்ளிடின் வகுத்தல் துணைத் தேற்றத்தைப் பயன்படுத்தி, எந்த மிகை முழுவின் கனத்தையும் 9 ஆல் வகுக்கும்போது கிடைக்கும் மீதிகள்:", "ans": "0, 1, 8", "d": "1, 4, 8"}, {"num": 16, "localNum": 5, "q": "யூக்ளிடின் வகுத்தல் துணைத் தேற்றத்தின் படி, a மற்றும் b, என்ற மிகை முழுக்களுக்கு, தனித்த மிகை முழுக்கள் q மற்றும் r, a = bq + r என்றவாறு அமையுமானால், இங்கு r ஆனது:", "ans": "0 ≤ r < b", "d": "0 < r < b"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "03a", "num": 7, "subj": "அலகு 3", "subjFull": "அலகு 3 • இயற்கணிதம்", "title": "அலகு 3 — பகுதி 1 (வினா 1–5)", "file": "03a.mp4", "questions": [{"num": 40, "localNum": 1, "q": "4x⁴ - 24x³ + 76x² + ax + b ஒரு முழு வர்க்கம் எனில், a மற்றும் b -யின் மதிப்பு:", "ans": "-120, 100", "d": "100, -120"}, {"num": 39, "localNum": 2, "q": "(2x - 1)² = 9 -யின் தீர்வு:", "ans": "-1, 2", "d": "-1, -2"}, {"num": 42, "localNum": 3, "q": "ஒரு நேரிய சமன்பாட்டின் வரைபடம் ஒரு _______ ஆகும்.", "ans": "நேர்க்கோடு", "d": "வட்டம்"}, {"num": 41, "localNum": 4, "q": "q²x² + p²x + r² = 0 என்ற சமன்பாட்டின் மூலங்களின் வர்க்கங்கள், qx² + px + r = 0, என்ற சமன்பாட்டின் மூலங்கள் எனில் q, p, r என்பன:", "ans": "ஒரு பெருக்குத் தொடர்வரிசையில் உள்ளன", "d": "ஒரு கூட்டுத் தொடர்வரிசையில் உள்ளன"}, {"num": 34, "localNum": 5, "q": "(3y-3)/y ÷ (7y-7)/3y² =", "ans": "9y/7", "d": "9y³/7"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "03b", "num": 8, "subj": "அலகு 3", "subjFull": "அலகு 3 • இயற்கணிதம்", "title": "அலகு 3 — பகுதி 2 (வினா 6–10)", "file": "03b.mp4", "questions": [{"num": 33, "localNum": 1, "q": "x² – 2x – 24 மற்றும் x² – kx – 6 -ன் மீ.பொ.வ (x – 6) எனில், k -யின் மதிப்பு:", "ans": "5", "d": "3"}, {"num": 31, "localNum": 2, "q": "மூன்று மாறிகளில் அமைந்த மூன்று நேரியல் சமன்பாடுகளின் தொகுப்பிற்கு தீர்வுகள் இல்லையெனில், அத்தொகுப்பில் உள்ள தளங்கள்:", "ans": "ஒன்றையொன்று வெட்டாது.", "d": "ஒரு புள்ளியில் மட்டுமே வெட்டும்."}, {"num": 32, "localNum": 3, "q": "x + y – 3z = -6, -7y + 7z = 7, 3z = 9 என்ற தொகுப்பின் தீர்வு:", "ans": "x=1, y=2, z=3", "d": "x=-1, y=2, z=3"}, {"num": 50, "localNum": 4, "q": "A =  <span class=\"mtx\"><table><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>3</td><td>2</td><td>1</td></tr></table></span>  , B =  <span class=\"mtx\"><table><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>-1</td></tr><tr><td>0</td><td>2</td></tr></table></span>  மற்றும் C =  <span class=\"mtx\"><table><tr><td>0</td><td>1</td></tr><tr><td>-2</td><td>5</td></tr></table></span> . எனில், பின்வருவனவற்றுள் எவை சரி?", "ans": "(i) மற்றும் (ii) மட்டும்", "d": "(ii) மற்றும் (iii) மட்டும்"}, {"num": 49, "localNum": 5, "q": "A =  <span class=\"mtx\"><table><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td></tr></table></span>  , B =  <span class=\"mtx\"><table><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td><td>9</td></tr></table></span>  ஆகிய அணிகளைக் கொண்டு எவ்வகை அணிகளைக் கணக்கிட முடியும்?", "ans": "(ii), (iv) மட்டும் (அதாவது B² மற்றும் BA)", "d": "(i), (ii) மட்டும்"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "03c", "num": 9, "subj": "அலகு 3", "subjFull": "அலகு 3 • இயற்கணிதம்", "title": "அலகு 3 — பகுதி 3 (வினா 11–15)", "file": "03c.mp4", "questions": [{"num": 48, "localNum": 1, "q": "2X + <span class=\"mtx\"><table><tr><td>1</td><td>3</td></tr><tr><td>5</td><td>7</td></tr></table></span> = <span class=\"mtx\"><table><tr><td>5</td><td>7</td></tr><tr><td>9</td><td>5</td></tr></table></span> எனில், X என்ற அணியைக் காண்க.", "ans": "<span class=\"mtx\"><table><tr><td>2</td><td>2</td></tr><tr><td>2</td><td>-1</td></tr></table></span>", "d": "<span class=\"mtx\"><table><tr><td>-2</td><td>-2</td></tr><tr><td>-2</td><td>1</td></tr></table></span>"}, {"num": 37, "localNum": 2, "q": "√(256x⁸y⁴z¹⁰ / 25x⁶y⁶z⁶) -யின் வர்க்கமூலம்:", "ans": "16/5 |xz²/y|", "d": "16/5 |x²z/y|"}, {"num": 38, "localNum": 3, "q": "x⁴ + 64 முழு வர்க்கமாக மாற்ற அதனுடன் பின்வருவனவற்றுள் எதைக் கூட்ட வேண்டும்?", "ans": "16x²", "d": "4x²"}, {"num": 35, "localNum": 4, "q": "கீழ்க்கண்டவற்றுள் எது y² + 1/y²-க்குச் சமம் இல்லை?", "ans": "(y + 1/y)²", "d": "(y⁴ + 1)/y²"}, {"num": 36, "localNum": 5, "q": "x/(x²-25) - 8/(x²+6x+5) -யின் சுருங்கிய வடிவம்:", "ans": "(x²-7x+40)/((x-5)(x+5)(x+1))", "d": "(x²-7x+40)/((x+5)(x-1))"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "03d", "num": 10, "subj": "அலகு 3", "subjFull": "அலகு 3 • இயற்கணிதம்", "title": "அலகு 3 — பகுதி 4 (வினா 16–20)", "file": "03d.mp4", "questions": [{"num": 45, "localNum": 1, "q": "A என்ற அணியின் வரிசை 2×3, B என்ற அணியின் வரிசை 3×4 எனில், AB என்ற அணியின் நிரல்களின் எண்ணிக்கை:", "ans": "4", "d": "2"}, {"num": 44, "localNum": 2, "q": "கொடுக்கப்பட்ட அணி A =  <span class=\"mtx\"><table><tr><td>1</td><td>3</td><td>5</td><td>7</td></tr><tr><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><td>9</td><td>11</td><td>13</td><td>15</td></tr></table></span>  -க்கான நிரை நிரல் மாற்று அணியின் வரிசை:", "ans": "4 × 3", "d": "3 × 4"}, {"num": 47, "localNum": 3, "q": "ஒரு நிரல் அணியின், நிரை நிரல் மாற்று அணி:", "ans": "நிரை அணி", "d": "மூலைவிட்ட அணி"}, {"num": 46, "localNum": 4, "q": "நிரல்கள் மற்றும் நிரைகள் சம எண்ணிக்கையில் இல்லாத அணி:", "ans": "செவ்வக அணி", "d": "சதுர அணி"}, {"num": 43, "localNum": 5, "q": "x² + 4x + 4 என்ற இருபடி பல்லுறுப்புக் கோவை X அச்சோடு வெட்டும் புள்ளிகளின் எண்ணிக்கை:", "ans": "1", "d": "2"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "04a", "num": 11, "subj": "அலகு 4", "subjFull": "அலகு 4 • வடிவியல்", "title": "அலகு 4 — பகுதி 1 (வினா 1–5)", "file": "04a.mp4", "questions": [{"num": 55, "localNum": 1, "q": "இரு வடிவொத்த முக்கோணங்கள் ΔABC மற்றும் ΔPQR-யின் சுற்றளவுகள் முறையே 36 செ.மீ மற்றும் 24 செ.மீ ஆகும். PQ = 10 செ.மீ எனில், AB -யின் நீளம்:", "ans": "15 செ.மீ", "d": "10 செ.மீ"}, {"num": 54, "localNum": 2, "q": "கொடுக்கப்பட்ட படத்தில் ST || QR, PS = 2 செ.மீ மற்றும் SQ = 3 செ.மீ, எனில், ΔPQR -யின் பரப்பளவுக்கும் ΔPST -யின் பரப்பளவுக்கும் உள்ள விகிதம்:", "ans": "25 : 4", "d": "25 : 7"}, {"num": 63, "localNum": 3, "q": "O-வை மையமாக உடைய வட்டத்திற்கு, வெளியேயுள்ள புள்ளி P-யிலிருந்து வரையப்பட்ட தொடுகோடுகள் PA மற்றும் PB ஆகும். ∠APB = 70° எனில், ∠AOB -யின் மதிப்பு:", "ans": "110°", "d": "70°"}, {"num": 52, "localNum": 4, "q": "ΔLMN -யில், ∠L = 60°, ∠M = 50°. மேலும், ΔLMN ~ ΔPQR எனில், ∠R -யின் மதிப்பு:", "ans": "70°", "d": "40°"}, {"num": 51, "localNum": 5, "q": "AB/DE = BC/FD எனில், ABC மற்றும் EDF எப்பொழுது வடிவொத்தவையாக அமையும்.", "ans": "∠B = ∠D", "d": "∠B = ∠E"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "04b", "num": 12, "subj": "அலகு 4", "subjFull": "அலகு 4 • வடிவியல்", "title": "அலகு 4 — பகுதி 2 (வினா 6–10)", "file": "04b.mp4", "questions": [{"num": 60, "localNum": 1, "q": "கொடுக்கப்பட்ட படத்தில் PR = 26 செ.மீ, QR = 24 செ.மீ, ∠PAQ = 90°, PA = 6 செ.மீ மற்றும் QA = 8 எனில் ∠PQR -ஐக் காண்க.", "ans": "90°", "d": "45°"}, {"num": 59, "localNum": 2, "q": "6 மீ மற்றும் 11 மீ உயரமுள்ள இரு கம்பங்கள் சமதளத் தரையில் செங்குத்தாக உள்ளன. அவற்றின் அடிகளுக்கு இடையேயுள்ள தொலைவு 12 மீ எனில் அவற்றின் உச்சிகளுக்கு இடையே உள்ள தொலைவு என்ன?", "ans": "13 மீ", "d": "12 மீ"}, {"num": 53, "localNum": 3, "q": "இருசமபக்க முக்கோணம் ΔABC யில் ∠C = 90° மற்றும் AC = 5 செ.மீ, எனில் AB ஆனது:", "ans": "5√2 செ.மீ", "d": "5 செ.மீ"}, {"num": 57, "localNum": 4, "q": "ΔABC-யில் AD ஆனது, ∠BAC -யின் இருசமவெட்டி. AB = 8 செ.மீ, BD = 6 செ.மீ மற்றும் DC = 3 செ.மீ எனில், பக்கம் AC -யின் நீளம்:", "ans": "4 செ.மீ", "d": "6 செ.மீ"}, {"num": 56, "localNum": 5, "q": "ΔABC -யில், DE || BC. AB = 3.6 செ.மீ, AC = 2.4 செ.மீ மற்றும் AD = 2.1 செ.மீ எனில், AE -யின் நீளம்:", "ans": "1.4 செ.மீ", "d": "2.1 செ.மீ"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "04c", "num": 13, "subj": "அலகு 4", "subjFull": "அலகு 4 • வடிவியல்", "title": "அலகு 4 — பகுதி 3 (வினா 11–15)", "file": "04c.mp4", "questions": [{"num": 65, "localNum": 1, "q": "படத்தில் உள்ளவாறு O-வை மையமாகக் கொண்ட வட்டத்தின் தொடுகோடு PR எனில் ∠POQ ஆனது:", "ans": "120°", "d": "60°"}, {"num": 64, "localNum": 2, "q": "படத்தில் O-வை மையமாக உடைய வட்டத்தின் தொடுகோடுகள் CP மற்றும் CQ ஆகும். ARB ஆனது வட்டத்தின் மீதுள்ள புள்ளி R வழியாகச் செல்லும் மற்றொரு தொடுகோடு ஆகும். CP = 11 செ.மீ மற்றும் BC = 7 செ.மீ, எனில் BR யின் நீளம்:", "ans": "4 செ.மீ", "d": "6 செ.மீ"}, {"num": 58, "localNum": 3, "q": "கொடுக்கப்பட்ட படத்தில் ∠BAC = 90° மற்றும் AD ⊥ BC எனில்,", "ans": "BD . CD = AD²", "d": "BD . CD = BC²"}, {"num": 62, "localNum": 4, "q": "வட்டத்தின் வெளிப்புறப் புள்ளியிலிருந்து வட்டத்திற்கு எத்தனை தொடுகோடுகள் வரையலாம்?", "ans": "இரண்டு", "d": "ஒன்று"}, {"num": 61, "localNum": 5, "q": "வட்டத்தின் தொடுகோடும் அதன் ஆரமும் செங்குத்தாக அமையும் இடம்:", "ans": "தொடு புள்ளி", "d": "மையம்"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "05a", "num": 14, "subj": "அலகு 5", "subjFull": "அலகு 5 • ஆயத்தொலை வடிவியல்", "title": "அலகு 5 — பகுதி 1 (வினா 1–5)", "file": "05a.mp4", "questions": [{"num": 71, "localNum": 1, "q": "(12, 3), (4, a) என்ற புள்ளிகளை இணைக்கும் கோட்டின் சாய்வு 1/8 எனில், 'a' -யின் மதிப்பு:", "ans": "2", "d": "3"}, {"num": 70, "localNum": 2, "q": "3x – y = 4 மற்றும் x + y = 8 ஆகிய நேர்க்கோடுகள் சந்திக்கும் புள்ளி:", "ans": "(3, 5)", "d": "(5, 3)"}, {"num": 69, "localNum": 3, "q": "(5, 7), (3, p) மற்றும் (6, 6) என்பன ஒரு கோடமைந்தவை எனில், p -யின் மதிப்பு:", "ans": "9", "d": "6"}, {"num": 68, "localNum": 4, "q": "x = 11 எனக் கொடுக்கப்பட்ட நேர்க்கோட்டின் சமன்பாடானது:", "ans": "Y - அச்சுக்கு இணை", "d": "X - அச்சுக்கு இணை"}, {"num": 67, "localNum": 5, "q": "ஒரு சுவரின் அருகே நடந்து சென்று கொண்டிருக்கும் ஒரு நபருக்கும் சுவருக்கும் இடையே உள்ள தூரம் 10 அலகுகள். சுவரை Y -அச்சாகக் கருதினால், அந்த நபர் செல்லும் பாதை என்பது:", "ans": "x = 10", "d": "y = 10"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "05b", "num": 15, "subj": "அலகு 5", "subjFull": "அலகு 5 • ஆயத்தொலை வடிவியல்", "title": "அலகு 5 — பகுதி 2 (வினா 6–10)", "file": "05b.mp4", "questions": [{"num": 66, "localNum": 1, "q": "(-5, 0), (0, -5) மற்றும் (5, 0) ஆகிய புள்ளிகளால் அமைக்கப்படும் முக்கோணத்தின் பரப்பு:", "ans": "25 ச.அலகுகள்", "d": "0 ச.அலகுகள்"}, {"num": 75, "localNum": 2, "q": "7x – 3y + 4 = 0 என்ற நேர்க்கோட்டிற்குச் செங்குத்தாகவும், ஆதிப்புள்ளி வழிச் செல்லும் நேர்க்கோட்டின் சமன்பாடு:", "ans": "3x + 7y = 0", "d": "3x - 7y = 0"}, {"num": 74, "localNum": 3, "q": "Y அச்சில் அமையும் புள்ளி A-யின் செங்குத்துத் தொலைவு 8 மற்றும் X அச்சில் அமையும் புள்ளி B-யின் கிடைமட்டத் தொலைவு 5 எனில், AB என்ற நேர்க்கோட்டின் சமன்பாடு:", "ans": "8x + 5y = 40", "d": "5x + 8y = 40"}, {"num": 73, "localNum": 4, "q": "கோட்டுத்துண்டு PQ -வின் சாய்வு 1/√3 எனில், PQ -க்கு செங்குத்தான இருசம வெட்டியின் சாய்வு:", "ans": "-√3", "d": "√3"}, {"num": 72, "localNum": 5, "q": "(0, 0) மற்றும் (-8, 8) என்ற புள்ளிகளை இணைக்கும் கோட்டிற்குச் செங்குத்தான கோட்டின் சாய்வு:", "ans": "1", "d": "-1"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "05c", "num": 16, "subj": "அலகு 5", "subjFull": "அலகு 5 • ஆயத்தொலை வடிவியல்", "title": "அலகு 5 — பகுதி 3 (வினா 11–15)", "file": "05c.mp4", "questions": [{"num": 79, "localNum": 1, "q": "சாய்வைப் பயன்படுத்தி நாற்கரமானது ஓர் இணைகரமாக உள்ளது எனக் கூற நாம் காண வேண்டியவை:", "ans": "இரு ஜோடி எதிர் பக்கங்களின் சாய்வுகள்", "d": "மூலைவிட்டங்களின் நீளங்கள்"}, {"num": 78, "localNum": 2, "q": "ஒரு நாற்கரமானது ஒரு சரிவகமாக அமையத் தேவையான நிபந்தனை:", "ans": "இரு பக்கங்கள் இணை மற்றும் இரு பக்கங்கள் இணையற்றவை.", "d": "நான்கு பக்கங்களும் சமம்."}, {"num": 80, "localNum": 3, "q": "(2, 1) ஐ வெட்டுப் புள்ளியாகக் கொண்ட இரு நேர்க்கோடுகள்:", "ans": "x + y = 3; 3x + y = 7", "d": "x + y = 3; 2x + y = 7"}, {"num": 76, "localNum": 4, "q": "(i) l₁ : 3y = 4x + 5; (ii) l₂ : 4y = 3x - 1; (iii) l₃ : 4y + 3x = 7; (iv) l₄ : 4x + 3y = 2 எனக் கொடுக்கப்பட்ட நான்கு நேர்க்கோடுகளுக்குக் கீழ்க்கண்ட கூற்றுகளில் எது உண்மை?", "ans": "l₂ மற்றும் l₄ செங்குத்தானவை", "d": "l₁ மற்றும் l₄ இணையானவை"}, {"num": 77, "localNum": 5, "q": "8y = 4x + 21 என்ற நேர்க்கோட்டின் சமன்பாட்டிற்குக் கீழ்க்கண்டவற்றில் எது உண்மை?", "ans": "சாய்வு 0.5 மற்றும் y வெட்டுத்துண்டு 2.6", "d": "சாய்வு 0.5 மற்றும் y வெட்டுத்துண்டு 1.6"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "06a", "num": 17, "subj": "அலகு 6", "subjFull": "அலகு 6 • முக்கோணவியல்", "title": "அலகு 6 — பகுதி 1 (வினா 1–5)", "file": "06a.mp4", "questions": [{"num": 84, "localNum": 1, "q": "sinθ + cosθ = a மற்றும் secθ + cosecθ = b, எனில் b(a² - 1) -ன் மதிப்பு:", "ans": "2a", "d": "3a"}, {"num": 83, "localNum": 2, "q": "(sinα + cosecα)² + (cosα + secα)² = k + tan²α + cot²α, எனில் k -ன் மதிப்பு:", "ans": "7", "d": "9"}, {"num": 85, "localNum": 3, "q": "5x = secθ மற்றும் 5/x = tanθ எனில் x² - 1/x² -ன் மதிப்பு:", "ans": "1/25", "d": "25"}, {"num": 86, "localNum": 4, "q": "sinθ = cosθ எனில் 2tan²θ + sin²θ – 1 -ன் மதிப்பு:", "ans": "3/2", "d": "-3/2"}, {"num": 88, "localNum": 5, "q": "(1 + tanθ + secθ) (1 + cotθ – cosecθ) -ன் மதிப்பு:", "ans": "2", "d": "0"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "06b", "num": 18, "subj": "அலகு 6", "subjFull": "அலகு 6 • முக்கோணவியல்", "title": "அலகு 6 — பகுதி 2 (வினா 6–10)", "file": "06b.mp4", "questions": [{"num": 87, "localNum": 1, "q": "x = atanθ மற்றும் y = bsecθ எனில்:", "ans": "y²/b² – x²/a² = 1", "d": "x²/a² – y²/b² = 1"}, {"num": 82, "localNum": 2, "q": "tanθcosec²θ – tanθ-ன் மதிப்பு:", "ans": "cotθ", "d": "secθ"}, {"num": 81, "localNum": 3, "q": "sin²θ + 1/(1+tan²θ) -ன் மதிப்பு:", "ans": "1", "d": "tan²θ"}, {"num": 94, "localNum": 4, "q": "இரண்டு நபர்களுக்கு இடைப்பட்ட தொலைவு 'x' மீ ஆகும். முதல் நபரின் உயரமானது இரண்டாவது நபரின் உயரத்தைப் போல இரு மடங்காக உள்ளது. அவர்களுக்கு இடைப்பட்ட நேர்க்கோட்டின் மையப் புள்ளியிலிருந்து இரு நபர்களின் உச்சியின் ஏற்றக்கோணங்கள் நிரப்புக்கோணங்கள் எனில், குட்டையாக உள்ள நபரின் உயரம் (மீட்டரில்) காண்க.", "ans": "x/(2√2)", "d": "x/√2"}, {"num": 92, "localNum": 5, "q": "ஒரு கோபுரத்தின் உயரம் 60 மீ ஆகும். சூரியனைக் காணும் ஏற்றக்கோணம் 30°-லிருந்து 45° ஆக உயரும்போது கோபுரத்தின் நிழலானது x மீ குறைகிறது எனில், x-ன் மதிப்பு:", "ans": "43.92 மீ", "d": "25.36 மீ"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "06c", "num": 19, "subj": "அலகு 6", "subjFull": "அலகு 6 • முக்கோணவியல்", "title": "அலகு 6 — பகுதி 3 (வினா 11–15)", "file": "06c.mp4", "questions": [{"num": 93, "localNum": 1, "q": "பல அடுக்குக் கட்டிடத்தின் உச்சியிலிருந்து 20 மீ உயரமுள்ள கட்டிடத்தின் உச்சி, அடி ஆகியவற்றின் இறக்கக்கோணங்கள் முறையே 30° மற்றும் 60° எனில் பல அடுக்குக் கட்டிடத்தின் உயரம் மற்றும் இரு கட்டிடங்களுக்கு இடையேயுள்ள தொலைவானது (மீட்டரில்):", "ans": "30, 10√3", "d": "20, 10√3"}, {"num": 95, "localNum": 2, "q": "ஓர் ஏரியின் மேலே h மீ உயரத்தில் உள்ள ஒரு புள்ளியிலிருந்து மேகத்திற்கு உள்ள ஏற்றக்கோணம் β. மேக பிம்பத்தின் இறக்கக்கோணம் 45° எனில், ஏரியில் இருந்து மேகத்திற்கு உள்ள உயரமானது (மீட்டரில்):", "ans": "h(1 + tanβ) / (1 - tanβ)", "d": "h(1 - tanβ) / (1 + tanβ)"}, {"num": 91, "localNum": 3, "q": "ஒரு மின் கம்பமானது அதன் அடியில் சமதளப் பரப்பில் உள்ள ஒரு புள்ளியில் 30° கோணத்தை ஏற்படுத்துகிறது. முதல் புள்ளிக்கு 'b' மீ உயரத்தில் உள்ள இரண்டாவது புள்ளியிலிருந்து மின்கம்பத்தின் அடிக்கு இறக்கக்கோணம் 60° எனில் மின் கம்பத்தின் உயரமானது (மீட்டரில்):", "ans": "b/3", "d": "b/2"}, {"num": 90, "localNum": 4, "q": "ஒரு கோபுரத்தின் உயரத்திற்கும் அதன் நிழலின் நீளத்திற்கும் உள்ள விகிதம் √3 : 1 எனில் சூரியனைக் காணும் ஏற்றக்கோண அளவானது:", "ans": "60°", "d": "45°"}, {"num": 89, "localNum": 5, "q": "a cotθ + b cosecθ = p மற்றும் b cotθ + a cosecθ = q எனில் p² – q² is -ன் மதிப்பு:", "ans": "b² – a²", "d": "a² – b²"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "07a", "num": 20, "subj": "அலகு 7", "subjFull": "அலகு 7 • அளவியல்", "title": "அலகு 7 — பகுதி 1 (வினா 1–5)", "file": "07a.mp4", "questions": [{"num": 106, "localNum": 1, "q": "கீழ்க்காணும் எந்த இரு உருவங்களை இணைத்தால் ஓர் இறகுப்பந்தின் வடிவம் கிடைக்கும்?", "ans": "கூம்பின் இடைக்கண்டம் மற்றும் அரைக்கோளம்", "d": "உருளை மற்றும் கோளம்"}, {"num": 107, "localNum": 2, "q": "r₁ அலகுகள் ஆரமுள்ள ஒரு கோளப்பந்து உருக்கப்பட்டு r₂ அலகுகள் ஆரமுடைய 8 சமகோள பந்துகளாக ஆக்கப்படுகிறது எனில் r₁ : r₂:", "ans": "2 : 1", "d": "1 : 2"}, {"num": 109, "localNum": 3, "q": "இடைக்கண்டத்தை ஒரு பகுதியாகக் கொண்ட ஒரு கூம்பின் உயரம் மற்றும் ஆரம் முறையே h₁ அலகுகள் மற்றும் r₁ அலகுகள் ஆகும். இடைக்கண்டத்தின் உயரம் மற்றும் சிறிய பக்க ஆரம் முறையே h₂ அலகுகள் மற்றும் r₂ அலகுகள் மற்றும் h₂ : h₁ = 1 : 2 எனில் r₂ : r₁-ன் மதிப்பு:", "ans": "1 : 2", "d": "1 : 4"}, {"num": 108, "localNum": 4, "q": "1 செ.மீ ஆரமும் 5 செ.மீ உயரமும் கொண்ட ஒரு மர உருளையிலிருந்து அதிகபட்ச கன அளவு கொண்ட கோளம் வெட்டி எடுக்கப்படுகிறது எனில், அதன் கனஅளவு (க.செ.மீ-ல்):", "ans": "4/3 π", "d": "3/4 π"}, {"num": 99, "localNum": 5, "q": "ஓர் உருளையின் உயரத்தை மாற்றாமல் அதன் ஆரத்தைப் பாதியாகக் கொண்டு புதிய உருளை உருவாக்கப்படுகிறது. புதிய மற்றும் முந்தைய உருளைகளின் கன அளவுகளின் விகிதம்:", "ans": "1 : 4", "d": "1 : 2"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "07b", "num": 21, "subj": "அலகு 7", "subjFull": "அலகு 7 • அளவியல்", "title": "அலகு 7 — பகுதி 2 (வினா 6–10)", "file": "07b.mp4", "questions": [{"num": 100, "localNum": 1, "q": "ஓர் உருளையின் ஆரம் அதன் உயரத்தில் மூன்றில் ஒரு பங்கு எனில், அதன் மொத்தப் புறப்பரப்பு:", "ans": "8πh²/9 ச.அ", "d": "8πh²/3 ச.அ"}, {"num": 101, "localNum": 2, "q": "ஓர் உள்ளீடற்ற உருளையின் வெளிப்புற மற்றும் உட்புற ஆரங்களின் கூடுதல் 14 செ.மீ மற்றும் அதன் தடிமன் 4 செ.மீ ஆகும். உருளையின் உயரம் 20 செ.மீ எனில், அதனை உருவாக்கப் பயன்பட்ட பொருளின் கனஅளவு:", "ans": "1120π க.செ.மீ", "d": "11200π க.செ.மீ"}, {"num": 98, "localNum": 3, "q": "ஆரம் 5 செ.மீ மற்றும் சாயுயரம் 13 செ.மீ உடைய நேர்வட்டக் கூம்பின் உயரம்:", "ans": "12 செ.மீ", "d": "10 செ.மீ"}, {"num": 97, "localNum": 4, "q": "r அலகுகள் ஆரம் உடைய இரு சம அரைக்கோளங்களின் அடிப்பகுதிகள் இணைக்கப்படும் போது உருவாகும் திண்மத்தின் புறப்பரப்பு:", "ans": "4πr² ச.அ", "d": "6πr² ச.அ"}, {"num": 96, "localNum": 5, "q": "15 செ.மீ உயரமும் 16 செ.மீ விட்டமும் கொண்ட ஒரு நேர்வட்டக் கூம்பின் வளைபரப்பு:", "ans": "136π ச.செ.மீ", "d": "120π ச.செ.மீ"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "07c", "num": 22, "subj": "அலகு 7", "subjFull": "அலகு 7 • அளவியல்", "title": "அலகு 7 — பகுதி 3 (வினா 11–15)", "file": "07c.mp4", "questions": [{"num": 110, "localNum": 1, "q": "சமமான விட்டம் மற்றும் உயரம் உடைய ஓர் உருளை, ஒரு கூம்பு மற்றும் ஒரு கோளத்தின் கன அளவுகளின் விகிதம்:", "ans": "3 : 1 : 2", "d": "3 : 2 : 1"}, {"num": 104, "localNum": 2, "q": "x செ.மீ ஆரமுள்ள ஒரு திண்மக் கோளம் அதே ஆரமுள்ள ஒரு கூம்பாக மாற்றப்படுகிறது எனில், கூம்பின் உயரம்:", "ans": "4x செ.மீ", "d": "3x செ.மீ"}, {"num": 105, "localNum": 3, "q": "16 செ.மீ உயரமுள்ள ஒரு நேர்வட்டக் கூம்பின் இடைக்கண்ட ஆரங்கள் 8 செ.மீ மற்றும் 20 செ.மீ எனில், அதன் கனஅளவு:", "ans": "3328π செ.மீ³", "d": "3228π செ.மீ³"}, {"num": 103, "localNum": 4, "q": "ஓர் அரைக்கோளத்தின் மொத்தப் பரப்பு அதன் ஆரத்தினுடைய வர்க்கத்தின் ________ மடங்காகும்.", "ans": "3π", "d": "2π"}, {"num": 102, "localNum": 5, "q": "ஒரு கூம்பின் அடிப்புற ஆரம் மும்மடங்காகவும் உயரம் இரு மடங்காகவும் மாறினால் கனஅளவு எத்தனை மடங்காக மாறும்?", "ans": "18 மடங்கு", "d": "6 மடங்கு"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "08a", "num": 23, "subj": "அலகு 8", "subjFull": "அலகு 8 • புள்ளியியலும் நிகழ்தகவும்", "title": "அலகு 8 — பகுதி 1 (வினா 1–5)", "file": "08a.mp4", "questions": [{"num": 119, "localNum": 1, "q": "கொடுக்கப்பட்டவைகளில் எது தவறானது?", "ans": "P(A) > 1", "d": "P(A) = 0"}, {"num": 118, "localNum": 2, "q": "ஒரு தரவின் சராசரி மற்றும் மாறுபாட்டுக் கெழு முறையே 4 மற்றும் 87.5% எனில் திட்டவிலக்கமானது:", "ans": "3.5", "d": "35"}, {"num": 120, "localNum": 3, "q": "p சிவப்பு, q நீல, r பச்சை நிறக் கூழாங்கற்கள் உள்ள ஒரு குடுவையில் இருந்து ஒரு சிவப்பு கூழாங்கல் எடுப்பதற்கான நிகழ்தகவானது:", "ans": "p / (p + q + r)", "d": "q / (p + q + r)"}, {"num": 123, "localNum": 4, "q": "கமலம், குலுக்கல் போட்டியில் கலந்துகொண்டாள். அங்கு மொத்தம் 135 சீட்டுகள் விற்கப்பட்டன. கமலம் வெற்றி பெறுவதற்கான வாய்ப்பு 1/9 எனில், கமலம் வாங்கிய சீட்டுகளின் எண்ணிக்கை:", "ans": "15", "d": "10"}, {"num": 122, "localNum": 5, "q": "ஒரு நபருக்கு வேலை கிடைப்பதற்கான நிகழ்தகவானது x/3. வேலை கிடைக்காமல் இருப்பதற்கான நிகழ்தகவு 2/3 எனில் x-யின் மதிப்பானது:", "ans": "1", "d": "2"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "08b", "num": 24, "subj": "அலகு 8", "subjFull": "அலகு 8 • புள்ளியியலும் நிகழ்தகவும்", "title": "அலகு 8 — பகுதி 2 (வினா 6–10)", "file": "08b.mp4", "questions": [{"num": 121, "localNum": 1, "q": "ஒரு புத்தகத்திலிருந்து சமவாய்ப்பு முறையில் ஒரு பக்கம் தேர்ந்தெடுக்கப்படுகிறது. அந்தப் பக்க எண்ணின் ஒன்றாம் இட மதிப்பானது 7-ஐ விடக் குறைவாக இருப்பதற்கான நிகழ்தகவானது:", "ans": "7/10", "d": "3/10"}, {"num": 125, "localNum": 2, "q": "ஒரு பணப்பையில் ₹ 2000 நோட்டுகள் 10-ம், ₹ 500 நோட்டுகள் 15-ம், ₹ 200 நோட்டுகள் 25-ம் உள்ளன. ஒரு நோட்டு சமவாய்ப்பு முறையில் எடுக்கப்படுகின்றது எனில், அந்த நோட்டு ₹ 500 நோட்டாகவோ அல்லது ₹ 200 நோட்டாகவோ இருப்பதற்கான நிகழ்தகவு என்ன?", "ans": "4/5", "d": "3/5"}, {"num": 124, "localNum": 3, "q": "ஆங்கில எழுத்துகள் {a, b, ..., z}-யிலிருந்து ஓர் எழுத்து சமவாய்ப்பு முறையில் தேர்வு செய்யப்படுகிறது. அந்த எழுத்து x-க்கு முந்தைய எழுத்துகளில் ஒன்றாக இருப்பதற்கான நிகழ்தகவு:", "ans": "23/26", "d": "24/26"}, {"num": 117, "localNum": 4, "q": "x, y, z ஆகியவற்றின் திட்டவிலக்கம் p -எனில், 3x + 5, 3y + 5, 3z + 5 ஆகியவற்றின் திட்டவிலக்கமானது:", "ans": "3p", "d": "3p + 5"}, {"num": 116, "localNum": 5, "q": "ஒரு தரவின் திட்டவிலக்கமானது 3. ஒவ்வொரு மதிப்பையும் 5 -ஆல் பெருக்கினால் கிடைக்கும் புதிய தரவின் விலக்க வர்க்கச் சராசரியானது:", "ans": "225", "d": "15"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}, {"id": "08c", "num": 25, "subj": "அலகு 8", "subjFull": "அலகு 8 • புள்ளியியலும் நிகழ்தகவும்", "title": "அலகு 8 — பகுதி 3 (வினா 11–15)", "file": "08c.mp4", "questions": [{"num": 115, "localNum": 1, "q": "முதல் 20 இயல் எண்களின் விலக்க வர்க்கச் சராசரியானது:", "ans": "33.25", "d": "44.25"}, {"num": 114, "localNum": 2, "q": "100 தரவுப் புள்ளிகளின் சராசரி 40 மற்றும் திட்டவிலக்கம் 3 எனில், விலக்கங்களின் வர்க்கக் கூடுதலானது:", "ans": "160900", "d": "40000"}, {"num": 113, "localNum": 3, "q": "சராசரியிலிருந்து கிடைக்கப் பெற்ற தரவுப் புள்ளிகளுடைய விலக்கங்களின் கூடுதலானது:", "ans": "பூச்சியம்", "d": "எப்போதும் மிகை"}, {"num": 112, "localNum": 4, "q": "8, 8, 8, 8, 8, ..., 8 ஆகிய தரவின் வீச்சு:", "ans": "0", "d": "8"}, {"num": 111, "localNum": 5, "q": "கீழே கொடுக்கப்பட்டவைகளில் எது பரவல் அளவை இல்லை?", "ans": "கூட்டுச் சராசரி", "d": "வீச்சு"}], "checkpoints": [{"id": 1, "frac": 0.38, "fallbackSec": 55, "label": "நினைவுச் சோதனை 1", "sub": "வினா 1–2", "qIdx": [0, 1], "isFinal": false}, {"id": 2, "frac": 0.8, "fallbackSec": 120, "label": "நினைவுச் சோதனை 2", "sub": "வினா 3–5", "qIdx": [2, 3, 4], "isFinal": false}, {"id": 3, "frac": 0.985, "fallbackSec": 150, "label": "இறுதிச் சோதனை", "sub": "நினைவு அட்டைக்குப் பிறகு", "qIdx": [0, 2, 4], "isFinal": true}]}];
+    const FB_AUDIO = {"ok1": "data:audio/mpeg;base64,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", "ok2": "data:audio/mpeg;base64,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9eTVB9zdHU0x2Eg1VZlCR/geBAGY2EJe3i1X1PY8AcGhzH7Gz/Vd/joJlQgGf+IEf//esP//+XfyakyJ2uT3qmBogojv//NExAsUkWbYAY9gAAfDEqmpkKagYNaUnf+2TTJYplklrWwhGRu5AJhWEc/PnhDN17Lihi94yYDE1Vv3OifDE6zaNVTplIhUv/ykXOod6vHN//6qKmABHGQALbMBWpcs//NExAsSaTrmX8wYAFz8RwqEx4B5VdbGt+2da+W6pka/C16UQMigGh4rCkFLQ9u9LXqQ8GTar9548zYRJI2IF0MKIXLG+zVOEU7A7QA7aw3QJo6cE87EpMLGQHE563u9//NExBQRSSrRp0woADO7Rq7NGmS5ilQ10To5QKJBMwspaOpeZ76lQSOo4O////WpQSHubWp6yywgBhg+07SqRYAEuw2AdIBdsCMTAAQ4AFmyJqnVYPMDICxDBMGEs7Qh//NExCEaynq+X49QAPLWgpCEjOHxFxYJDxoUHw+IfRhbE8nNIgkhdE2YaxJckMIJx04Vvxu/x6ab6Hf/qSf1O/6nkinsfI5x9TjuqmkKUvou8fnnPwqKVROwJE2tJg1I//NExAgRcU6Zvc0oApuZzETUIcdo8SVosij/7JQtNEfmMrCQFApXc3/ejGc0wpK3xo0CtAMGjiP2qZ0yijqAEKlX18WGHokCiZalCoIOTezBUbF0dh88MMGmUS6tFf/1//NExBUSgVp1nGgQ5PzckDRYkR1mFn52riXW7D8QxQkCaHsSXDaz0a5Q6I3be+vxYwPCoCU8C5oBMUBgNAhpw8+RF9HXFgNhGxpshEx+g0C8iNeY25MnlVWUUAjCnTpd//NExB4RUR5UEkhEdBNrM6QQZBKCwaOgV4Wcde7U2duDLDP0LBW6oGZUwVLD2CYRNLAVetVQqlcKBIPitZBHEfqP7+T5ogLM1I65tptYuYZaLxc+ACIwGRA16lC4rBIJ//NExCsQQLpICmDEcIxCHC7KU7KPez9jUfTNMS+7TkfQfUt4EY4KDGR6rjqZsdUvlFy6lWOGDIHFjjB6A+9jyCGLAKw4sgJxrz4HWVVLhMwHS79E/On3B3/c+vo1Pf1u//NExD0RCGpIDEvGCEv3rTsMZsYqBmRKlYyEIKmxLNAIPDgqdj4Skd+SlZ7RCZ2dyzyVkq4llac7WW8kV0MLVjEfLOj539bv++oAJEmNSPsAYswbhUUEj6hXi/W2/4sz//NExEsNEC5EFGDGIFijb/i/8WF//1M//9TOKUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExGkJOBHRvDBGAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV", "retry": "data:audio/mpeg;base64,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", "done": "data:audio/mpeg;base64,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gWJP2FreWUq1+q+hJTqSWCsBUQjsUFFKvzLquxywsad////+42IBQgOYad7ZepQFFqy9oClkWpCYhywhn4xBkt9MRzl8COFBfXqhkXdSYALC//NExG0SYSLeTHlQyArbIBB6rb9DeNQ2QBDhhswFFew8v//OJPBAHXf////qCJUXZs06UYy3ZV3aK4SRrphQgW91B0DVvFmAPxNKao/nuwUY8VZgChr3wIh2/UHj6t0A//NExHYSeY7nGmrKkA3mL5BPob7/+3qGf0////9F////L6i+DuSrZWypgDXuruUawiigslAtcCuL+ZTjXGpTx9m6TRUMDAwBUscsNgPwMF+/fv1ePJzowGgyHXedgciY//NExH8SMqrydmrFBhy9CJLoC4XHZ4+ErdCX3+d9vduhVv/////f//5n0O6MNjnnliRzYSb/RX4gv1DFADpiAVwBjP444AAkH5gc078csJmoqsFvQXPu93UauSrLL/8o//NExIkZIr7SdIvOXcFnKhpTGMYz8rG1YSflKaUqgKONzfM//r8paqJCxf////9Tf//KxvMaZzB57sIuiWoGkZ7DRFUAJOFR/nuUCgUMIB8DAvIJArGJGYNCMQCqoELo//NExHcWkrKpt1koAOYNSgNWYo0TKllcUDkKKHm7pqWta1miA9CURKH3VxjjBgUQLQPCuv2TxoCeBcBPA5ATj//EqBWA3AbY4xgwkH//5BHOFULo5xtEbJcT////90C+//NExG8hwyKqPZpoA26iXSNCmTByDL/////1R6EozrNyUZM0D2AwJBpdJUqRm83SaSAIgNSxVT2k6vRuV+hc+UOTPrflF/zp4jrpvH4UGUpDTeKgmWvGukBAWfsPuhRI//NExDshIpLmX5hYAtyWg0NCZCzz6z9SmD5D6QSaXxL7ZcdUX66ixQ6D69PhsTbP/zpMeh/7uZWY1maHDv///3//XzyVj4xdQ2pcRBUXwIr44KG4UME10t/uZqM7vrMK//NExAkU6aMqf89QAlr1bUJB/Rvup1I238jK/WsNSQZf+UBwlbIAaTmNPFQl8YCyS+TPi4gfoTm8jGT9X+d1c3nj9tQWwEkdXIG//2bPnc7nS4Efb9m/SsqvoiHeaxgv//NExAgUSYcCdMLLBlLLN6RcGjSWk+YWaLJ3O9bpB+Mj7Qts+X2+vAovRZc0PA1dcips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"};
+    const SUBJS = ["அனைத்தும்", "அறிமுகம்", "அலகு 1", "அலகு 2", "அலகு 3", "அலகு 4", "அலகு 5", "அலகு 6", "அலகு 7", "அலகு 8"];
 
     const player = document.getElementById("player");
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("backdrop");
-    const openListBtn = document.getElementById("openListBtn");
-    const closeListBtn = document.getElementById("closeListBtn");
+    const tabsEl = document.getElementById("tabs");
+    const plistEl = document.getElementById("plist");
+    const listCount = document.getElementById("listCount");
+    const quizToggleBtn = document.getElementById("quizToggleBtn");
+    const quizOverlay = document.getElementById("quizOverlay");
+    const qgBadge = document.getElementById("qgBadge");
+    const qgStep = document.getElementById("qgStep");
+    const qgContent = document.getElementById("qgContent");
+    const qgFb = document.getElementById("qgFb");
+    const qgFoot = document.getElementById("qgFoot");
+    const cpRail = document.getElementById("cpRail");
 
-    let activeTab = "all";
     let currentIdx = 0;
-    let doneSet = new Set();
+    let activeSubj = "அனைத்தும்";
+    let quizEnabled = true;
+    let doneMap = {};
+    let triggeredCps = new Set();
+    let doneCps = new Set();
+    let lastTime = 0;
+    let activeCp = null;
+    let quizStep = 0;
+    let missedCurrent = false;
+    let chScores = {};
+    let okFlip = 0;
+
+    try { doneMap = JSON.parse(localStorage.getItem("m10_done_v1") || "{}"); } catch (e) { doneMap = {}; }
     try {
-      const saved = JSON.parse(localStorage.getItem("maths10_videos_done") || "[]");
-      if (Array.isArray(saved)) doneSet = new Set(saved);
-    } catch (_) {}
+      const savedQ = localStorage.getItem("m10_quiz_on");
+      if (savedQ === "0") quizEnabled = false;
+    } catch (e) {}
 
     function saveDone() {
-      try { localStorage.setItem("maths10_videos_done", JSON.stringify([...doneSet])); } catch (_) {}
+      try { localStorage.setItem("m10_done_v1", JSON.stringify(doneMap)); } catch (e) {}
+      updateCount();
     }
+    function updateCount() {
+      let c = 0;
+      for (const v of VIDEOS) {
+        if (v.num > 0 && doneMap[v.id]) c++;
+      }
+      listCount.textContent = `${c} / 25`;
+    }
+    function fmtTime(s) {
+      s = Math.max(0, s || 0);
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return `${m}:${sec.toString().padStart(2, "0")}`;
+    }
+    function cpTime(cp) {
+      if (player.duration && isFinite(player.duration) && player.duration > 10) {
+        return Math.round(cp.frac * player.duration);
+      }
+      return cp.fallbackSec || 60;
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+        o1.type = "sine"; o2.type = "sine";
+        o1.frequency.setValueAtTime(523.25, now);
+        o2.frequency.setValueAtTime(783.99, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        o1.connect(g); o2.connect(g); g.connect(ctx.destination);
+        o1.start(now); o2.start(now); o1.stop(now + 0.5); o2.stop(now + 0.5);
+      } catch (e) {}
+    }
+
+    let fbAudioEl = new Audio();
+    function playVoice(key) {
+      try {
+        const src = FB_AUDIO[key];
+        if (!src) return;
+        fbAudioEl.pause();
+        fbAudioEl = new Audio(src);
+        fbAudioEl.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    function setQuizToggleUi() {
+      quizToggleBtn.classList.toggle("off", !quizEnabled);
+      quizToggleBtn.textContent = quizEnabled ? "● வினாடி வினா: ஆன்" : "○ வினாடி வினா: ஆஃப்";
+    }
+    quizToggleBtn.addEventListener("click", () => {
+      quizEnabled = !quizEnabled;
+      try { localStorage.setItem("m10_quiz_on", quizEnabled ? "1" : "0"); } catch (e) {}
+      setQuizToggleUi();
+      renderCpRail();
+    });
 
     function setDrawer(open) {
       drawer.classList.toggle("open", open);
       backdrop.classList.toggle("open", open);
-      openListBtn.setAttribute("aria-expanded", String(open));
-      if (open) {
-        const active = drawer.querySelector(".item.active");
-        if (active) active.scrollIntoView({ block: "center" });
-      }
     }
 
     function renderTabs() {
-      const el = document.getElementById("tabs");
-      el.innerHTML = "";
-      TABS.forEach(t => {
+      tabsEl.innerHTML = "";
+      SUBJS.forEach((s) => {
         const b = document.createElement("button");
+        b.className = "tab" + (s === activeSubj ? " active" : "");
         b.type = "button";
-        b.className = "tab" + (activeTab === t.key ? " active" : "");
-        b.textContent = t.label;
-        b.onclick = () => { activeTab = t.key; renderTabs(); renderList(); };
-        el.appendChild(b);
+        b.textContent = s;
+        b.addEventListener("click", () => {
+          activeSubj = s;
+          renderTabs();
+          renderList();
+        });
+        tabsEl.appendChild(b);
       });
     }
 
     function renderList() {
-      const el = document.getElementById("playlist");
-      el.innerHTML = "";
+      plistEl.innerHTML = "";
       VIDEOS.forEach((v, idx) => {
-        if (activeTab !== "all" && v.unit !== activeTab && v.unit !== "intro") return;
-        const isDone = doneSet.has(v.id);
+        if (activeSubj !== "அனைத்தும்" && v.subj !== activeSubj) return;
+        const done = !!doneMap[v.id];
         const btn = document.createElement("button");
+        btn.className = "pitem" + (idx === currentIdx ? " active" : "") + (done ? " done" : "");
         btn.type = "button";
-        btn.className = "item" + (idx === currentIdx ? " active" : "") + (isDone ? " done" : "");
+        const scoreStr = doneMap[v.id] && doneMap[v.id].score ? `★ ${doneMap[v.id].score}` : (done ? "✓" : "");
         btn.innerHTML = `
-          <div class="item-left">
-            <div class="num">${v.id}</div>
-            <div class="item-text">
-              <div class="item-sub">${v.subj}</div>
-              <div class="item-title">${v.title}</div>
-            </div>
+          <div class="pnum">${done ? "✓" : v.id}</div>
+          <div class="pmeta">
+            <div class="ptitle">${v.title}</div>
+            <div class="psubj">${v.subjFull}${v.questions.length ? ` • ${v.questions.length} வினாக்கள்` : ""}</div>
           </div>
-          <div class="check">${isDone ? "✓" : ""}</div>
-        `;
-        btn.onclick = () => {
+          <div class="pscore">${scoreStr}</div>`;
+        btn.addEventListener("click", () => {
           loadVideo(idx, true);
           setDrawer(false);
-        };
-        el.appendChild(btn);
+        });
+        plistEl.appendChild(btn);
+      });
+    }
+
+    function renderCpRail() {
+      const v = VIDEOS[currentIdx];
+      if (!quizEnabled || !v.checkpoints || v.checkpoints.length === 0) {
+        cpRail.style.display = "none";
+        cpRail.innerHTML = "";
+        return;
+      }
+      cpRail.style.display = "flex";
+      cpRail.innerHTML = `<span class="cp-rail-label">நினைவுச் சோதனை நிறுத்தங்கள்:</span>`;
+      v.checkpoints.forEach((cp) => {
+        const t = cpTime(cp);
+        const b = document.createElement("button");
+        b.className = "cp-chip" + (doneCps.has(cp.id) ? " done" : "");
+        b.type = "button";
+        const tLabel = (player.duration && isFinite(player.duration)) ? ` (${fmtTime(t)})` : "";
+        b.textContent = `${doneCps.has(cp.id) ? "✓ " : "★ "}${cp.sub}${tLabel}`;
+        b.addEventListener("click", () => {
+          if (player.duration && isFinite(player.duration)) {
+            player.currentTime = t;
+            lastTime = t;
+          }
+          openCheckpoint(cp);
+        });
+        cpRail.appendChild(b);
       });
     }
 
     function loadVideo(idx, autoPlay) {
-      currentIdx = Math.max(0, Math.min(VIDEOS.length - 1, idx));
+      currentIdx = idx;
       const v = VIDEOS[currentIdx];
+      triggeredCps = new Set();
+      doneCps = new Set();
+      chScores = {};
+      lastTime = 0;
+      quizOverlay.classList.remove("show");
+      activeCp = null;
+
       player.src = encodeURIComponent(v.file);
       if (autoPlay) player.play().catch(() => {});
 
-      document.getElementById("nowSubj").textContent = v.subj;
-      document.getElementById("nowNum").textContent = `${String(currentIdx + 1).padStart(2, "0")} / ${VIDEOS.length}`;
+      document.getElementById("nowSubj").textContent = v.subjFull;
+      document.getElementById("nowNum").textContent = `${v.id} / 25`;
       document.getElementById("nowTitle").textContent = v.title;
       document.getElementById("prevBtn").disabled = currentIdx === 0;
       document.getElementById("nextBtn").disabled = currentIdx === VIDEOS.length - 1;
       document.title = `${v.title} — கணிதம்`;
 
+      renderCpRail();
       renderList();
     }
 
-    player.addEventListener("ended", () => {
-      doneSet.add(VIDEOS[currentIdx].id);
-      saveDone();
-      if (currentIdx < VIDEOS.length - 1) loadVideo(currentIdx + 1, true);
-      else renderList();
+    player.addEventListener("loadedmetadata", () => {
+      renderCpRail();
     });
 
-    document.getElementById("prevBtn").onclick = () => {
+    player.addEventListener("timeupdate", () => {
+      if (!quizEnabled || quizOverlay.classList.contains("show")) return;
+      if (!player.duration || !isFinite(player.duration)) return;
+      const v = VIDEOS[currentIdx];
+      const cur = player.currentTime;
+      for (const cp of v.checkpoints) {
+        const t = cpTime(cp);
+        if (!triggeredCps.has(cp.id) && lastTime < t && cur >= t) {
+          triggeredCps.add(cp.id);
+          openCheckpoint(cp);
+          break;
+        }
+      }
+      lastTime = cur;
+    });
+
+    player.addEventListener("seeked", () => {
+      const t = player.currentTime;
+      lastTime = t;
+      const v = VIDEOS[currentIdx];
+      v.checkpoints.forEach((cp) => {
+        if (cpTime(cp) > t + 0.5) triggeredCps.delete(cp.id);
+      });
+    });
+
+    player.addEventListener("ended", () => {
+      const v = VIDEOS[currentIdx];
+      if (!doneMap[v.id]) {
+        doneMap[v.id] = { done: true };
+        saveDone();
+        renderList();
+      }
+      if (!quizEnabled && currentIdx < VIDEOS.length - 1) {
+        loadVideo(currentIdx + 1, true);
+      }
+    });
+
+    function openCheckpoint(cp) {
+      activeCp = cp;
+      quizStep = 0;
+      triggeredCps.add(cp.id);
+      player.pause();
+      playChime();
+      quizOverlay.classList.add("show");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      missedCurrent = false;
+      const v = VIDEOS[currentIdx];
+      const q = v.questions[activeCp.qIdx[quizStep]];
+      qgBadge.textContent = `${activeCp.label} • ${activeCp.sub}`;
+      qgStep.textContent = `${quizStep + 1} / ${activeCp.qIdx.length}`;
+      qgFb.className = "qg-fb";
+      qgFb.textContent = "";
+
+      const opts = [{ label: q.ans, ok: true }, { label: q.d, ok: false }];
+      if ((q.num + activeCp.id) % 2 === 1) opts.reverse();
+
+      qgContent.innerHTML = `
+        <div class="qg-q">${q.q}</div>
+        <div class="qg-opts" style="margin-top:12px;">
+          ${opts.map((o) => `<button class="qg-opt" type="button" data-ok="${o.ok ? "1" : "0"}">${o.label}</button>`).join("")}
+        </div>`;
+
+      qgContent.querySelectorAll(".qg-opt").forEach((btn) => {
+        btn.addEventListener("click", () => handlePick(btn, q));
+      });
+
+      qgFoot.innerHTML = "";
+      const skipBtn = document.createElement("button");
+      skipBtn.className = "qg-skip";
+      skipBtn.type = "button";
+      skipBtn.textContent = "தவிர்த்துத் தொடர் →";
+      skipBtn.addEventListener("click", closeCheckpoint);
+      qgFoot.appendChild(skipBtn);
+    }
+
+    function handlePick(btn, q) {
+      const isOk = btn.getAttribute("data-ok") === "1";
+      if (isOk) {
+        btn.classList.add("ok");
+        qgContent.querySelectorAll(".qg-opt").forEach((b) => b.disabled = true);
+        playChime();
+        playVoice(okFlip % 2 === 0 ? "ok1" : "ok2");
+        okFlip++;
+
+        if (!(q.num in chScores)) chScores[q.num] = !missedCurrent;
+        qgFb.className = "qg-fb ok";
+        qgFb.innerHTML = `✓ சரியான விடை! மிகச்சிறப்பு! — ${q.ans}`;
+
+        const isLast = quizStep >= activeCp.qIdx.length - 1;
+        qgFoot.innerHTML = "";
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "qg-next";
+        nextBtn.type = "button";
+        nextBtn.textContent = isLast
+          ? (activeCp.isFinal ? "முடிவைப் பார் →" : "காணொளியைத் தொடர் ▶")
+          : "அடுத்த கேள்வி →";
+        nextBtn.addEventListener("click", () => {
+          if (!isLast) {
+            quizStep++;
+            renderQuizQuestion();
+          } else if (activeCp.isFinal) {
+            showFinalSummary();
+          } else {
+            closeCheckpoint();
+          }
+        });
+        qgFoot.appendChild(nextBtn);
+      } else {
+        missedCurrent = true;
+        btn.classList.add("retry");
+        btn.disabled = true;
+        playVoice("retry");
+        qgFb.className = "qg-fb retry";
+        qgFb.textContent = "மீண்டும் முயற்சிக்கவும்.";
+      }
+    }
+
+    function showFinalSummary() {
+      doneCps.add(activeCp.id);
+      const v = VIDEOS[currentIdx];
+      const totalTried = Object.keys(chScores).length || v.questions.length;
+      const okCnt = Object.values(chScores).filter(Boolean).length;
+      doneMap[v.id] = { done: true, score: `${okCnt}/${totalTried}` };
+      saveDone();
+      renderList();
+      renderCpRail();
+      playVoice("done");
+
+      qgStep.textContent = "முடிந்தது!";
+      qgFb.className = "qg-fb";
+      qgContent.innerHTML = `
+        <div style="text-align:center; padding:12px 0;">
+          <div style="font-size:2.4rem;">🌟</div>
+          <div style="font-size:1.35rem; font-weight:800; color:#dcfce7; margin:6px 0;">நன்றாகப் பயிற்சி செய்தீர்கள்!</div>
+          <div style="font-size:1rem; font-weight:700; color:#94a3b8;">முதல் முயற்சி மதிப்பெண்: <span style="color:#2dd4bf;">${okCnt} / ${totalTried}</span></div>
+        </div>`;
+
+      qgFoot.innerHTML = "";
+      if (currentIdx < VIDEOS.length - 1) {
+        const nxt = document.createElement("button");
+        nxt.className = "qg-next";
+        nxt.type = "button";
+        nxt.textContent = "அடுத்த பகுதி →";
+        nxt.addEventListener("click", () => {
+          quizOverlay.classList.remove("show");
+          loadVideo(currentIdx + 1, true);
+        });
+        qgFoot.appendChild(nxt);
+      }
+      const cls = document.createElement("button");
+      cls.className = "qg-skip";
+      cls.type = "button";
+      cls.textContent = "மூடு";
+      cls.addEventListener("click", () => {
+        quizOverlay.classList.remove("show");
+        activeCp = null;
+      });
+      qgFoot.appendChild(cls);
+    }
+
+    function closeCheckpoint() {
+      if (activeCp) doneCps.add(activeCp.id);
+      quizOverlay.classList.remove("show");
+      renderCpRail();
+      if (activeCp && !activeCp.isFinal) {
+        player.play().catch(() => {});
+      }
+      activeCp = null;
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
       if (currentIdx > 0) loadVideo(currentIdx - 1, true);
-    };
-    document.getElementById("nextBtn").onclick = () => {
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
       if (currentIdx < VIDEOS.length - 1) loadVideo(currentIdx + 1, true);
-    };
-    document.getElementById("fsBtn").onclick = () => {
+    });
+    document.getElementById("fsBtn").addEventListener("click", () => {
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       else if (player.requestFullscreen) player.requestFullscreen().catch(() => {});
       else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen();
-    };
+    });
 
-    openListBtn.onclick = () => setDrawer(true);
-    closeListBtn.onclick = () => setDrawer(false);
-    backdrop.onclick = () => setDrawer(false);
+    document.getElementById("openListBtn").addEventListener("click", () => setDrawer(true));
+    document.getElementById("closeListBtn").addEventListener("click", () => setDrawer(false));
+    backdrop.addEventListener("click", () => setDrawer(false));
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setDrawer(false);
-      else if (e.key.toLowerCase() === "l") setDrawer(!drawer.classList.contains("open"));
-      else if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
-      else if (e.key === "ArrowRight" && !drawer.classList.contains("open") && currentIdx < VIDEOS.length - 1) loadVideo(currentIdx + 1, true);
-      else if (e.key === "ArrowLeft" && !drawer.classList.contains("open") && currentIdx > 0) loadVideo(currentIdx - 1, true);
+      if (e.key === "Escape") {
+        setDrawer(false);
+        if (quizOverlay.classList.contains("show")) closeCheckpoint();
+      } else if (e.key.toLowerCase() === "l") {
+        setDrawer(!drawer.classList.contains("open"));
+      } else if (e.key.toLowerCase() === "f") {
+        document.getElementById("fsBtn").click();
+      } else if (e.key === "ArrowRight" && !drawer.classList.contains("open") && !quizOverlay.classList.contains("show") && currentIdx < VIDEOS.length - 1) {
+        loadVideo(currentIdx + 1, true);
+      } else if (e.key === "ArrowLeft" && !drawer.classList.contains("open") && !quizOverlay.classList.contains("show") && currentIdx > 0) {
+        loadVideo(currentIdx - 1, true);
+      }
     });
 
-    
-    const STATS_URL = "https://script.google.com/macros/s/AKfycbzJUk5scLOggaxyv4vKZP3g2UanOjq2wKCOWKy0PqYon-JpW4v7Rh_3q7rjFxGt6axJ/exec";
-    const _playedKeys = new Set();
-    function sendStat(key, type, label, city) {
-      const p = new URLSearchParams({ key, type, label, city: city || "" });
-      fetch(STATS_URL + "?" + p.toString(), { mode: "no-cors", keepalive: true }).catch(() => {});
-    }
-    fetch("https://get.geojs.io/v1/ip/geo.json")
-      .then(r => r.json())
-      .then(d => {
-        const c = [d.city, d.region].filter(Boolean).join(", ");
-        sendStat("maths", "Page", "Mathematics Player (maths/)", c || d.country || "Unknown");
-      })
-      .catch(() => sendStat("maths", "Page", "Mathematics Player (maths/)", "Unknown"));
-    player.addEventListener("play", () => {
-      const v = VIDEOS[currentIdx];
-      const vKey = "maths/" + v.id;
-      if (_playedKeys.has(vKey)) return;
-      _playedKeys.add(vKey);
-      sendStat(vKey, "Video", "Maths " + v.id + " — " + v.title, "");
-    });
-
+    setQuizToggleUi();
+    updateCount();
     renderTabs();
     loadVideo(0, false);
   </script>
