@@ -679,6 +679,7 @@
     let quizStep = 0;
     let fbPlayer = null;
     let okFlip = 0;
+    let lastTime = 0;
 
     try {
       const savedQ = localStorage.getItem(QUIZ_KEY);
@@ -791,6 +792,7 @@
       const v = VIDEOS[currentIdx];
       quizOverlay.classList.remove("show");
       activeCp = null;
+      lastTime = 0;
       player.src = v.file;
       player.load();
       document.getElementById("nowSubj").textContent = v.subj;
@@ -811,19 +813,29 @@
     });
 
     player.addEventListener("timeupdate", () => {
-      if (!quizEnabled || quizOverlay.classList.contains("show")) return;
-      const v = VIDEOS[currentIdx];
-      if (!v.checkpoints || v.checkpoints.length === 0) return;
       const t = player.currentTime;
+      if (!quizEnabled || quizOverlay.classList.contains("show")) {
+        lastTime = t;
+        return;
+      }
+      const v = VIDEOS[currentIdx];
+      if (!v.checkpoints || v.checkpoints.length === 0) {
+        lastTime = t;
+        return;
+      }
       for (const cp of v.checkpoints) {
         const key = `${v.id}_${cp.id}`;
         if (doneCps.has(key)) continue;
         const ct = getCpTime(cp);
-        if (ct > 0 && t >= ct && t < ct + 2.5) {
+        const crossed = ct > 0 && lastTime < ct && t >= ct;
+        const inWindow = ct > 0 && t >= ct && t < ct + 2.5;
+        if (crossed || inWindow) {
+          lastTime = t;
           openCheckpoint(cp);
-          break;
+          return;
         }
       }
+      lastTime = t;
     });
 
     function openCheckpoint(cp) {
