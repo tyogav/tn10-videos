@@ -58,9 +58,9 @@ jobs:
           gdown 1tcWULs7FjcYykefeEdh2cKFVdwXhOsVR -O social-science/index.html
           gdown 1LDzZnot833h8gRhggndXOLQWeIJ-1ehD -O science/index.html
           mkdir -p maths
-          gdown 12-m7Erbgt3PXJffyhPJz0h4S378Vqghb -O maths/index.html
+          gdown 1h6Kr6qOr4jJklXmq0TglebCNB_AU6r4o -O maths/index.html
           mkdir -p tamil
-          gdown 1-Ploqc7QgC4ZBlozPPEYn7qlGonwMZha -O tamil/index.html
+          gdown 1fAV-c7Bz34gQGM82QaKXAs6TwC4L7u9L -O tamil/index.html
           rm -f social-science/.gitkeep maths/.gitkeep science/.gitkeep tamil/.gitkeep
 
       - name: Commit and push synced files
